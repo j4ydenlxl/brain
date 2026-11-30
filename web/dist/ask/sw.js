@@ -3,7 +3,7 @@
 // fetched at install, LAZY on its first fetch. A POST, anything under /api/ and any URL not listed are never
 // intercepted and never cached; activate deletes every older version's cache.
 'use strict';
-const VERSION = "937c3518695a53b53df9e1caa9ebb81a8b2c54a822dc84c291139c15c888b790";
+const VERSION = "0001d3b25f8ce840f86c65b15ed5097d5a27f36928c2995ddc3a04cab5e42e1c";
 const PREFIX = "dilation-pocket-";
 const CACHE = PREFIX + VERSION;
 const PRECACHE = [
@@ -531,7 +531,7 @@ const PRECACHE = [
   {"url":"/organism/grow/neo-core.mjs","sha256":"6031729fbbe9ae4c3560e6546bd4b193b8a40168142001003ad3e4ed14e092c3"},
   {"url":"/organism/grow/neo-kernel.mjs","sha256":"cf3f50ec7d64d0e159b9738cfca595edde21cd5c71aff3eea9815eb3aad8411e"},
   {"url":"/organism/web/pocket-era.mjs","sha256":"6c7638fd9116fd17e7b11ed6aa5282b30ec1d743f78153f8585ce2b555ef0caa"},
-  {"url":"/organism/era/tasks.json","sha256":"451fca9dcbb1ff88374aadd62cb72c4a0e6c1aac9d0ce5103118b8dff2f2fda5"}
+  {"url":"/organism/era/tasks.json","sha256":"a1868542e4b3a0988ed180fe5dec9441303481cecee59e0894116e0da86a875f"}
 ];
 const LAZY = [
   {"url":"/organism/era/tasks/10-min-sampled-avg-of-352a-compare.json","sha256":"90514b722f0cff0034559e453c8121e2ad6ecd87be7d82c91e3ccb913288da1e"},
@@ -584,6 +584,8 @@ const LAZY = [
   {"url":"/organism/era/tasks/artist-clean-of-song-clea-3b57-rev.json","sha256":"fce7f373bfa95146d5f0b949fd3a4784a7a25b24660014a4766bcd17ca8b260a"},
   {"url":"/organism/era/tasks/artist-of-song-343e.json","sha256":"8f8a4eb6f5dfb0c6fd290af20e5f94fc26bdd713b73b236f2277c8d78b361694"},
   {"url":"/organism/era/tasks/artist-of-song-343e-rev.json","sha256":"a55952bbf2b5331b16d1b4a6250eada9ce583532bdb53051bd2e29517914bf3e"},
+  {"url":"/organism/era/tasks/artist-of-song-7cb0.json","sha256":"3e2cf2d199bd306d5dd93d181e500dad800b0fb09205d77e8f4bbe8876a10036"},
+  {"url":"/organism/era/tasks/artist-of-song-7cb0-rev.json","sha256":"2880a7cc1e1621dfa7ceee6df79965e684881cb8910fe426095b246cc8d2e09d"},
   {"url":"/organism/era/tasks/artist-of-song-abad.json","sha256":"2858478ea8e3a4dab9732dcd1ffbbdffa56446662abb3d665bc937ceae8a67c1"},
   {"url":"/organism/era/tasks/artist-of-title-3684-rev.json","sha256":"c1bd35fdafb170f9799152dba4911ec4d6d3134ad9bab98bca2fcaafdfb848cc"},
   {"url":"/organism/era/tasks/artist-of-track-name-2c82.json","sha256":"86e8e46e19777ca6d38ff20d57285188a12a715e58f7f6992540c7c0766141ef"},
@@ -626,6 +628,7 @@ const LAZY = [
   {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252-smaller.json","sha256":"ef29951a1dd85f110f40cc79b5b61abbb6b43c1b5ad05240104d6bf03a58d4d5"},
   {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252-sum.json","sha256":"5db2fe2ae93ce1b757f77bc28fe9e815c071b6d430bb77c94873eb97b54c312e"},
   {"url":"/organism/era/tasks/calling-code-country.json","sha256":"6b2dd4bc559e9dc503cccbcd112cf9d267bb2aed1fce7349c6cec705d7b4154e"},
+  {"url":"/organism/era/tasks/candidate-of-song-fffd.json","sha256":"2d37d229d94337fba9e8710b7ad5e04760aa75329d4fe9b3d966f5787ff1359f"},
   {"url":"/organism/era/tasks/capital-country.json","sha256":"38b673b861a6da3b61b4db771b05d091306a153f71af1acf590b0a0e2007478c"},
   {"url":"/organism/era/tasks/car-insurance-premium-6725-compare.json","sha256":"c44520a2c9d8ee519d43eac78eb352b6afb8334d4db69e8ed62021f724b7df2e"},
   {"url":"/organism/era/tasks/car-insurance-premium-6725-larger.json","sha256":"4850a26f6c2e51f955ed2341f97972fb8fb8e264ba1a0b35ffd554f6f820b0ff"},
@@ -685,6 +688,7 @@ const LAZY = [
   {"url":"/organism/era/tasks/composition-of-manuscript-045a-rev.json","sha256":"cece8624ad37c0e703fabcea82fd265659cd926b01dc463336bdfb28b3fc0a12"},
   {"url":"/organism/era/tasks/confederation-of-country-3b7b.json","sha256":"f12176f464ada2f413658f212a234a712da614272b5b153509934cf334a8b0e3"},
   {"url":"/organism/era/tasks/confederation-of-country-8641.json","sha256":"5828440a463195069f5f85820c1023d40b74fe0bfd5e562350143ec45f7b01f6"},
+  {"url":"/organism/era/tasks/conference-of-song-name-18b1.json","sha256":"de197067124a11fe594f8b0067d85253f6b86ee5841ea6ab439bd3abb44c15aa"},
   {"url":"/organism/era/tasks/congress-of-member-da3e.json","sha256":"5decd42b94bf707a986e592c5748f210dc600b32f4f2ae6dfba21d1b4bca6c07"},
   {"url":"/organism/era/tasks/corpora-crayola-crayola-color-to-hex-code.json","sha256":"d74da44ca4927b71c22e1be3e4e7f41310b4d3f4f0ecf11049a1d092b429c549"},
   {"url":"/organism/era/tasks/corpora-crayola-hex-code-to-crayola-color.json","sha256":"01467fcd6928e1f7344c218b7a7551d14ceabd813b06ef22e5c3eacace078200"},
@@ -766,11 +770,6 @@ const LAZY = [
   {"url":"/organism/era/tasks/dividend-of-date-9f73.json","sha256":"6b455aa9ab3bce8c317dabf61641e31534dd09b6285a88bb101b558b6d892c7e"},
   {"url":"/organism/era/tasks/dividend-of-date-9f73-compare.json","sha256":"5cf2a49526fac30de89137661d7b267809bfec1f9cae3976daf41d624f7ed7c3"},
   {"url":"/organism/era/tasks/dividend-of-date-9f73-sum.json","sha256":"3ca3fef2055c17f2d41e9deeccb2dd4c9e8350f97e6dc8737894ceed946f6c28"},
-  {"url":"/organism/era/tasks/dog-breed-member.json","sha256":"ec920518e85ae36dc88be39d6559bf419e3bee51f6bd884c7f1cbb2bd288f670"},
-  {"url":"/organism/era/tasks/economy-of-model-0f23.json","sha256":"70ae849719ac99604655ae0be986ea45c2cfce7d5927415efa07a2f4765e9d77"},
-  {"url":"/organism/era/tasks/element-number.json","sha256":"27179956e6315383bd6db9ab4373f1a142b3e7e393da4ea44ca5f04e8f77f061"},
-  {"url":"/organism/era/tasks/element-symbol.json","sha256":"0f2388272e7b55693d8504ab40f689ad35ba591d24b174a7b51db343657b50d3"},
-  {"url":"/organism/era/tasks/emoji-category.json","sha256":"a2384dba3fedd5d5d57f8730105f82c5eb6a74ceaa78e4683405fc86f8048760"},
   {"url":"/organism/era/tasks/english-of-alpha3-b-75d3-rev.json","sha256":"1293be21017a9d648e5f2bfbbc34f72133c8803f4540fefc53e6dc217d80cda3"}
 ];
 const BY_URL = new Map(PRECACHE.concat(LAZY).map((f) => [f.url, f]));
