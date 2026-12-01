@@ -3,7 +3,7 @@
 // fetched at install, LAZY on its first fetch. A POST, anything under /api/ and any URL not listed are never
 // intercepted and never cached; activate deletes every older version's cache.
 'use strict';
-const VERSION = "0572dd79ddaa5c16e2b3ef07e84e989a733a6c4a66970ce32826ca19d5dcd08a";
+const VERSION = "b706b95500c2551dad3752f6d8b1ec730a0137349b530c3ec039f24201c9658c";
 const PREFIX = "dilation-pocket-";
 const CACHE = PREFIX + VERSION;
 const PRECACHE = [
@@ -533,7 +533,7 @@ const PRECACHE = [
   {"url":"/organism/grow/neo-core.mjs","sha256":"6031729fbbe9ae4c3560e6546bd4b193b8a40168142001003ad3e4ed14e092c3"},
   {"url":"/organism/grow/neo-kernel.mjs","sha256":"cf3f50ec7d64d0e159b9738cfca595edde21cd5c71aff3eea9815eb3aad8411e"},
   {"url":"/organism/web/pocket-era.mjs","sha256":"6c7638fd9116fd17e7b11ed6aa5282b30ec1d743f78153f8585ce2b555ef0caa"},
-  {"url":"/organism/era/tasks.json","sha256":"06b42f04fb299fa936a6ce77f9a610958cb931a56a5ba2eea10f9a022593b5a6"}
+  {"url":"/organism/era/tasks.json","sha256":"5a9289b72fe2db2bb5045fd3f06a654594f89fc679955b68a5d8b98e67c05b84"}
 ];
 const LAZY = [
   {"url":"/organism/era/tasks/10-min-sampled-avg-of-352a-compare.json","sha256":"90514b722f0cff0034559e453c8121e2ad6ecd87be7d82c91e3ccb913288da1e"},
@@ -553,6 +553,8 @@ const LAZY = [
   {"url":"/organism/era/tasks/act-of-dialogue-845d.json","sha256":"0cde7d1940a33d10395acd6ed0b88bde780f36d4e1c159c19bc5f40fe4aee5e2"},
   {"url":"/organism/era/tasks/act-of-dialogue-b411.json","sha256":"b6859ba37c1b16a802e8258dfeae9bed2c10924b15f30ca668f035e8c66082dd"},
   {"url":"/organism/era/tasks/act-of-dialogue-fb82.json","sha256":"5a520b1a88fa67df280b57ae2667e2869ca779b2585e22b18491ad795ae2a213"},
+  {"url":"/organism/era/tasks/adjustable-rate-5-1-hybri-04e9.json","sha256":"5781b4e224d3ce436bd259c589ba2b5a6914663e0f3377179950c059523706c8"},
+  {"url":"/organism/era/tasks/adjustable-rate-5-1-hybri-04e9-rev.json","sha256":"dcafce85d836f3a207d9b352afdc0ee8991ba195b16d5172dea62b432831c4b9"},
   {"url":"/organism/era/tasks/adult-of-title-bf78.json","sha256":"159f4910532790375e500607a6ee59f1edc1ee0082fa1ee56577e84aef123167"},
   {"url":"/organism/era/tasks/agency-name-of-program-na-df6c.json","sha256":"9595a16d2ef438e6e9c7f1cf2cc9fb1103fb39a7fcb3e50e303f4fe936b70b89"},
   {"url":"/organism/era/tasks/air-date-of-episode-title-d3a3.json","sha256":"2c2288680b6c8522b7f436983577e3faf0fa82b0c08f8d5801ea4b2cdcd9a485"},
@@ -608,6 +610,8 @@ const LAZY = [
   {"url":"/organism/era/tasks/avail-seat-km-per-wee-d42f-compare.json","sha256":"6eaa4f33d6508f2a3b52c6dcab0376b246a22d14302004efba8c0888dc0ece63"},
   {"url":"/organism/era/tasks/avail-seat-km-per-wee-d42f-smaller.json","sha256":"3627948a8504d9aa1514172f8ae2a161772568bbf7111f8fc9655f03b4641d8d"},
   {"url":"/organism/era/tasks/avail-seat-km-per-wee-d42f-sum.json","sha256":"0c641606d42326775894013a9744789a643fdf9f6e93a69e2d1e053ffcc575f7"},
+  {"url":"/organism/era/tasks/avg-milk-cow-number-of-ye-0be5.json","sha256":"52dd31bbc344d14f2d4af2246a48f5c48e5d2dad36b20460b7bceaa33077177e"},
+  {"url":"/organism/era/tasks/avg-milk-cow-number-of-ye-0be5-rev.json","sha256":"bae003a1e8bc57314537cd3f189d37c2a793284d4b65aaeb1a1847200795fdbf"},
   {"url":"/organism/era/tasks/az-phoenix-of-date-5d33.json","sha256":"052b891131652a502e6a6378663b289db261604da0e563c4b3c031d25c5840ce"},
   {"url":"/organism/era/tasks/az-phoenix-of-date-5d33-compare.json","sha256":"7a46380073f4cc14d69a6e63725f2ef49b9e29863ff4db0f631908bfee92d7cf"},
   {"url":"/organism/era/tasks/az-phoenix-of-date-5d33-larger.json","sha256":"d0da04b1b80f5f0baef861782599b839dfb4d77954991b5b8d24d8d3749ec60e"},
@@ -759,6 +763,7 @@ const LAZY = [
   {"url":"/organism/era/tasks/density-of-country-146f-compare.json","sha256":"fa359bdd0f7f6845cf67d54a9a36607e75b0ebbc304ec3708e016a1a422418de"},
   {"url":"/organism/era/tasks/density-of-country-146f-larger.json","sha256":"c6edc9a8f347259be55d552fc13a3445b881a49215a563ab8b4285e3374126d3"},
   {"url":"/organism/era/tasks/density-of-country-146f-smaller.json","sha256":"cf79c90af200cf11318a62acd7daf63fa66e527dc58ae98148f501296f3ae651"},
+  {"url":"/organism/era/tasks/department-of-energy-spen-59a1.json","sha256":"bbd7901c508034417ce11de41cdc4b3628ef778584fcbcfc9c2576a15f5aa476"},
   {"url":"/organism/era/tasks/description-es-of-descrip-9b87-rev.json","sha256":"f4e751bf3505fa6cc82adb610593e1ccdc1e3eb6b8bdedd3bdf77b68017f0703"},
   {"url":"/organism/era/tasks/description-fr-of-descrip-d60a.json","sha256":"df61efa5ba0918ef1c52e6aede3987ac7566571e74afb00bc22ffcd8eb4a7a96"},
   {"url":"/organism/era/tasks/description-fr-of-descrip-d60a-rev.json","sha256":"ddb5f2f7249284ae32722e6410f4926d6fd023e572ba4de040857051e655b289"},
@@ -770,11 +775,7 @@ const LAZY = [
   {"url":"/organism/era/tasks/description-of-title-7b38.json","sha256":"04533ed5c0d8cbde059c003e6c6a8e6154f5f309116064eb080d74df28863ffa"},
   {"url":"/organism/era/tasks/description-of-title-7b38-rev.json","sha256":"6c5ee7ed8bfee40fa50207604a076ef11b0a2143669bb5c854538fb19f710b70"},
   {"url":"/organism/era/tasks/description-of-title-a4af.json","sha256":"d389f696a99d0b89e4d2446ffb68aadb9a986911b3b449d7205fd66d188b1d70"},
-  {"url":"/organism/era/tasks/director-of-title-8f45.json","sha256":"e5c7f67953fb85428fac63079123b98b52f682d4fe7eb8e84bbad7ae24f14c6e"},
-  {"url":"/organism/era/tasks/dish-country.json","sha256":"37e12d6128d9a4231523cca81fa403bb723fb92e29f7110cbb35cef3f8e98a36"},
-  {"url":"/organism/era/tasks/district-of-member-bd64.json","sha256":"fe9228d12b341457ae3c0400eb05530e9eff17f573b254834914b3f4369a0cc9"},
-  {"url":"/organism/era/tasks/dog-breed-member.json","sha256":"ec920518e85ae36dc88be39d6559bf419e3bee51f6bd884c7f1cbb2bd288f670"},
-  {"url":"/organism/era/tasks/fr-tidytuesday-crops-1b525c-avocad-8e94b9.json","sha256":"15ddbd4fffbfea469592854fd6c3cd3d2559c00043e751a6031675f2489ca751"}
+  {"url":"/organism/era/tasks/exchange-of-act-symbol-3f79.json","sha256":"acf852f453192a381952e4c3f24e4ed1894fa416031ae2224fc5840628ef87f4"}
 ];
 const BY_URL = new Map(PRECACHE.concat(LAZY).map((f) => [f.url, f]));
 
