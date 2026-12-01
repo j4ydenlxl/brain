@@ -3,7 +3,7 @@
 // fetched at install, LAZY on its first fetch. A POST, anything under /api/ and any URL not listed are never
 // intercepted and never cached; activate deletes every older version's cache.
 'use strict';
-const VERSION = "b34fc0239f410083ea3d7eac0362eeb2f75314e9b71c4942abdfd7c1793347d7";
+const VERSION = "3398e630a0974972a11f650f2652d40f33a21cd7d0fc8cf87c6f50d35916eb57";
 const PREFIX = "dilation-pocket-";
 const CACHE = PREFIX + VERSION;
 const PRECACHE = [
@@ -533,7 +533,7 @@ const PRECACHE = [
   {"url":"/organism/grow/neo-core.mjs","sha256":"6031729fbbe9ae4c3560e6546bd4b193b8a40168142001003ad3e4ed14e092c3"},
   {"url":"/organism/grow/neo-kernel.mjs","sha256":"cf3f50ec7d64d0e159b9738cfca595edde21cd5c71aff3eea9815eb3aad8411e"},
   {"url":"/organism/web/pocket-era.mjs","sha256":"6c7638fd9116fd17e7b11ed6aa5282b30ec1d743f78153f8585ce2b555ef0caa"},
-  {"url":"/organism/era/tasks.json","sha256":"690844402a38e4f11400bebbd4345a92f99d5943ba576daad02ab5516c92d5f6"}
+  {"url":"/organism/era/tasks.json","sha256":"6496380f2509e45b3843e21b2bcf8c9bd38444cad781cfe06cf812cbae553134"}
 ];
 const LAZY = [
   {"url":"/organism/era/tasks/10-min-sampled-avg-of-352a-compare.json","sha256":"90514b722f0cff0034559e453c8121e2ad6ecd87be7d82c91e3ccb913288da1e"},
@@ -770,12 +770,9 @@ const LAZY = [
   {"url":"/organism/era/tasks/currency-country.json","sha256":"dbd4e32209206638fe3796d6d651423bff2c0ddec8c3567a5a24ec084dfb66da"},
   {"url":"/organism/era/tasks/currency-name-code.json","sha256":"6ef104fca6c7fc4e550544af9ef93ddc132fc7af573b624b2d7506331373354e"},
   {"url":"/organism/era/tasks/current-of-name-alias-0147.json","sha256":"c54f5e21db98964b1268a3704422a280ee45a00e93bef21153777893702c55db"},
-  {"url":"/organism/era/tasks/datasets-country-codes-country-to-46e779.json","sha256":"6e96886ac351aeea53cc4f1b109fd48a5f5927d830285da48760c227577b8aad"},
-  {"url":"/organism/era/tasks/datasets-currency-codes-currency-c-870ef5.json","sha256":"4701e62f6d6deb8704b6d23b30f7e79c54c96971bc59a185447ef38714f50e1f"},
-  {"url":"/organism/era/tasks/datasets-language-codes-3b2-langua-7356b4.json","sha256":"52f844d13c7279572c158043044d97fc5f7bbe7ae4a9f4bfec0aff3da759c711"},
-  {"url":"/organism/era/tasks/datasets-language-codes-3b2-three-fad5d1.json","sha256":"af0022072c353b27dd2c43b1ad7f2c6429455668c3d21824ef011c076c177d47"},
-  {"url":"/organism/era/tasks/datasets-language-codes-language-c-627a99.json","sha256":"5597b0adb206bf4f5fd776b22f3236772266d90a045bb7e44a5ba760cdcf6497"},
-  {"url":"/organism/era/tasks/fr-co2-ppm-co2-annmean-gl-eec28d-y-092d6e.json","sha256":"65c1d15e2d6723e5ff5c771fdb7d2cad2fbe64bfd0d66c39084820b6294d4e33"}
+  {"url":"/organism/era/tasks/cx-of-name-6d8c.json","sha256":"aa082b801a062ed0e311cfd3ffc7cda083c860d883730f323872a3e4b5b5b470"},
+  {"url":"/organism/era/tasks/cx-of-name-6d8c-compare.json","sha256":"bb9123a1be9d5ba3e1133783e3e62b7a76188ed609a27cb1673307b5a2dd9cc5"},
+  {"url":"/organism/era/tasks/fr-tidytuesday-crops-1b525c-avocad-8e94b9.json","sha256":"15ddbd4fffbfea469592854fd6c3cd3d2559c00043e751a6031675f2489ca751"}
 ];
 const BY_URL = new Map(PRECACHE.concat(LAZY).map((f) => [f.url, f]));
 
