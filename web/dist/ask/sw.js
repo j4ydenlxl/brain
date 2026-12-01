@@ -3,7 +3,7 @@
 // fetched at install, LAZY on its first fetch. A POST, anything under /api/ and any URL not listed are never
 // intercepted and never cached; activate deletes every older version's cache.
 'use strict';
-const VERSION = "8eb443727aa7d73feea226d58e4f12d321d98aed6876fa0a28a51810b934830c";
+const VERSION = "0572dd79ddaa5c16e2b3ef07e84e989a733a6c4a66970ce32826ca19d5dcd08a";
 const PREFIX = "dilation-pocket-";
 const CACHE = PREFIX + VERSION;
 const PRECACHE = [
@@ -16,7 +16,7 @@ const PRECACHE = [
   {"url":"/organism/act/converse.mjs","sha256":"4389c43af457157a5c0e593a27c7e63756f285017b8f66b3046210194099c717"},
   {"url":"/organism/act/thread.mjs","sha256":"431a1f2461147b15f471c9c47a6d232b2c874a4f09defa9d55bfb7ea20f7fe62"},
   {"url":"/organism/act/cells-tab.mjs","sha256":"677518a29deb43883caa786ca74a79a39aec2ea33166ee004b20d49121be7ea6"},
-  {"url":"/organism/cells.json","sha256":"34b2789b5365de78f2c32e7d3cb684f0cc2a7e777f46e9ed7936cf89dfe77cc6"},
+  {"url":"/organism/cells.json","sha256":"912ab8db0ad336fd360819014d6a7aa82777ce2303d9aa85b7706d5b3370cec8"},
   {"url":"/organism/cells/capital-of-direct-g1.mjs","sha256":"7e94693a8f38cf517b2f70dda3ec46c214683d2915f500cb7021de43b7470c47"},
   {"url":"/organism/cells/essay-ocean-salt-direct-g1.mjs","sha256":"f989dd5934c04cf552761fd096512962b0569fd6a7d5703e18c06825211b6407"},
   {"url":"/organism/cells/fragment-direct-g1.mjs","sha256":"d4506f7361b4a45a1ba70a9919b3f92b9864e8f37af4efc1156aa15d8c2578b1"},
@@ -529,10 +529,11 @@ const PRECACHE = [
   {"url":"/organism/cells/avail-seat-km-per-wee-d42f-larger-neo-g10.mjs","sha256":"18efc4fc5d62b30e742c209e085c63fdf571165b7e06bbe909717db0908f616b"},
   {"url":"/organism/cells/avail-seat-km-per-wee-d42f-neo-g10.mjs","sha256":"8ae3893a9823a73120c3382f6d0cf0b81d5da73481785efb0c00f0378b09c9a1"},
   {"url":"/organism/cells/car-insurance-premium-6725-smaller-neo-g10.mjs","sha256":"460908f7d01c51877a20c73629657e156c2f228a7281de05b805acbc6233f83e"},
+  {"url":"/organism/cells/state-code-of-state-n-73f7-sum-neo-g10.mjs","sha256":"6fae18928b92b1bb340bfd77daf640af7322041e5262e9aa99c29c814335e2ee"},
   {"url":"/organism/grow/neo-core.mjs","sha256":"6031729fbbe9ae4c3560e6546bd4b193b8a40168142001003ad3e4ed14e092c3"},
   {"url":"/organism/grow/neo-kernel.mjs","sha256":"cf3f50ec7d64d0e159b9738cfca595edde21cd5c71aff3eea9815eb3aad8411e"},
   {"url":"/organism/web/pocket-era.mjs","sha256":"6c7638fd9116fd17e7b11ed6aa5282b30ec1d743f78153f8585ce2b555ef0caa"},
-  {"url":"/organism/era/tasks.json","sha256":"a25136b437eebaa90cb310ce7127f085b7188ef07e747417ca126a281ddf7529"}
+  {"url":"/organism/era/tasks.json","sha256":"06b42f04fb299fa936a6ce77f9a610958cb931a56a5ba2eea10f9a022593b5a6"}
 ];
 const LAZY = [
   {"url":"/organism/era/tasks/10-min-sampled-avg-of-352a-compare.json","sha256":"90514b722f0cff0034559e453c8121e2ad6ecd87be7d82c91e3ccb913288da1e"},
@@ -623,6 +624,7 @@ const LAZY = [
   {"url":"/organism/era/tasks/beer-servings-of-coun-525c-smaller.json","sha256":"e87aab216b6028cebe521ecae70da2cdf546ca9963dc62bec723783943404eb8"},
   {"url":"/organism/era/tasks/beer-servings-of-coun-525c-sum.json","sha256":"033958d379be9fa4aec319e6a82cdf07bfc8cced96dad6da811f1fd005a6d57a"},
   {"url":"/organism/era/tasks/birthday-of-name-226a-rev.json","sha256":"589a176d27ae14209268ee187da77dae046e22eadce7912f035663269ba981c4"},
+  {"url":"/organism/era/tasks/blue-of-year-dc73.json","sha256":"d07e902a4e7e4d85d7926afac76fd7e2240b0b1464afb990d5e47923eee6ff91"},
   {"url":"/organism/era/tasks/ca-los-angeles-of-dat-beeb.json","sha256":"5a066d0e50fafd0b3f7e410e4627c9cdd64cadb2a8d09d72ef29a127c3db8548"},
   {"url":"/organism/era/tasks/ca-los-angeles-of-dat-beeb-compare.json","sha256":"4278f15e45a36d764935325953616de5aeb4eec65b9023ff23ad67dc7f80160b"},
   {"url":"/organism/era/tasks/ca-los-angeles-of-dat-beeb-larger.json","sha256":"f79669cba9ef6e016da7d19a598b508841858e3040357bd129a3285b48380e73"},
@@ -771,7 +773,8 @@ const LAZY = [
   {"url":"/organism/era/tasks/director-of-title-8f45.json","sha256":"e5c7f67953fb85428fac63079123b98b52f682d4fe7eb8e84bbad7ae24f14c6e"},
   {"url":"/organism/era/tasks/dish-country.json","sha256":"37e12d6128d9a4231523cca81fa403bb723fb92e29f7110cbb35cef3f8e98a36"},
   {"url":"/organism/era/tasks/district-of-member-bd64.json","sha256":"fe9228d12b341457ae3c0400eb05530e9eff17f573b254834914b3f4369a0cc9"},
-  {"url":"/organism/era/tasks/district-of-member-bd64-rev.json","sha256":"aa5ec418d6d3022f608984150fb9ab82b1f589718dcadc7c3f3fd4226251b7cb"}
+  {"url":"/organism/era/tasks/dog-breed-member.json","sha256":"ec920518e85ae36dc88be39d6559bf419e3bee51f6bd884c7f1cbb2bd288f670"},
+  {"url":"/organism/era/tasks/fr-tidytuesday-crops-1b525c-avocad-8e94b9.json","sha256":"15ddbd4fffbfea469592854fd6c3cd3d2559c00043e751a6031675f2489ca751"}
 ];
 const BY_URL = new Map(PRECACHE.concat(LAZY).map((f) => [f.url, f]));
 
