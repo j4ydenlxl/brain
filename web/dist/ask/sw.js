@@ -3,7 +3,7 @@
 // fetched at install, LAZY on its first fetch. A POST, anything under /api/ and any URL not listed are never
 // intercepted and never cached; activate deletes every older version's cache.
 'use strict';
-const VERSION = "3398e630a0974972a11f650f2652d40f33a21cd7d0fc8cf87c6f50d35916eb57";
+const VERSION = "2bac9fce0d4f71df01404f3915285b349b4929e0b01fe01d331b19457e0b3a44";
 const PREFIX = "dilation-pocket-";
 const CACHE = PREFIX + VERSION;
 const PRECACHE = [
@@ -533,7 +533,7 @@ const PRECACHE = [
   {"url":"/organism/grow/neo-core.mjs","sha256":"6031729fbbe9ae4c3560e6546bd4b193b8a40168142001003ad3e4ed14e092c3"},
   {"url":"/organism/grow/neo-kernel.mjs","sha256":"cf3f50ec7d64d0e159b9738cfca595edde21cd5c71aff3eea9815eb3aad8411e"},
   {"url":"/organism/web/pocket-era.mjs","sha256":"6c7638fd9116fd17e7b11ed6aa5282b30ec1d743f78153f8585ce2b555ef0caa"},
-  {"url":"/organism/era/tasks.json","sha256":"6496380f2509e45b3843e21b2bcf8c9bd38444cad781cfe06cf812cbae553134"}
+  {"url":"/organism/era/tasks.json","sha256":"2d03d6f9863d78b2e34909045318db7900f8ae277e8b986fe9913763e4360ec8"}
 ];
 const LAZY = [
   {"url":"/organism/era/tasks/10-min-sampled-avg-of-352a-compare.json","sha256":"90514b722f0cff0034559e453c8121e2ad6ecd87be7d82c91e3ccb913288da1e"},
@@ -648,6 +648,8 @@ const LAZY = [
   {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252-smaller.json","sha256":"ef29951a1dd85f110f40cc79b5b61abbb6b43c1b5ad05240104d6bf03a58d4d5"},
   {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252-sum.json","sha256":"5db2fe2ae93ce1b757f77bc28fe9e815c071b6d430bb77c94873eb97b54c312e"},
   {"url":"/organism/era/tasks/calling-code-country.json","sha256":"6b2dd4bc559e9dc503cccbcd112cf9d267bb2aed1fce7349c6cec705d7b4154e"},
+  {"url":"/organism/era/tasks/candidate-identification-827f.json","sha256":"1eea054fe0278619dc0dbce915e0d6b9e014f19014e63d440ae38a5927397f85"},
+  {"url":"/organism/era/tasks/candidate-identification-827f-rev.json","sha256":"b86a53ba9c256bbe12a353f207f1d5c18920109ea8aa469a01fdcc3eeecec43d"},
   {"url":"/organism/era/tasks/candidate-of-song-fffd.json","sha256":"2d37d229d94337fba9e8710b7ad5e04760aa75329d4fe9b3d966f5787ff1359f"},
   {"url":"/organism/era/tasks/capital-country.json","sha256":"38b673b861a6da3b61b4db771b05d091306a153f71af1acf590b0a0e2007478c"},
   {"url":"/organism/era/tasks/car-insurance-premium-6725-compare.json","sha256":"c44520a2c9d8ee519d43eac78eb352b6afb8334d4db69e8ed62021f724b7df2e"},
@@ -692,6 +694,12 @@ const LAZY = [
   {"url":"/organism/era/tasks/coat-type-of-breed-0e95.json","sha256":"ed56aee72c7c3da3ba4fe66aaf84457829f9c9c58cddee5fe8ac59bb7ee8b776"},
   {"url":"/organism/era/tasks/code-of-country-d8f7.json","sha256":"2a55dacadafdc1129a235cbaf964e9d6948e23389edbd5d0670fbe3eb3396140"},
   {"url":"/organism/era/tasks/code-of-country-d8f7-rev.json","sha256":"fff26556be6d0a46aa72f7c19ba84fd38036f7a0b85b82a9b14fe2f6c15f740c"},
+  {"url":"/organism/era/tasks/code-of-description-1cd1.json","sha256":"b9fa9e7cc67c24e421dc3e41786b1c1765022ef7f4d46682ae020599510c27ac"},
+  {"url":"/organism/era/tasks/code-of-description-1cd1-rev.json","sha256":"ae309f81c621667872f51bf2a6a38bd1cfa2bb98c99065ef17e07692eaa86143"},
+  {"url":"/organism/era/tasks/code-of-description-42a3.json","sha256":"f3f3be53294935980d34e132f2ea1273ef1aa60a77f74748aa686ca1d663b885"},
+  {"url":"/organism/era/tasks/code-of-description-42a3-rev.json","sha256":"b9ea3ac2be2115cf549c458f6bdcc1423a9a3cdc13f78e38419621f289c9b261"},
+  {"url":"/organism/era/tasks/code-of-description-59ac.json","sha256":"d64416679a4aadc0846a0a683ce19c8c017e35b1ee2aafa04f1cd1e07bbaccab"},
+  {"url":"/organism/era/tasks/code-of-description-59ac-rev.json","sha256":"e1879b5fcf1670813dcfdd286c98c277e16e40948b2f87ad3f833e37799cfdf4"},
   {"url":"/organism/era/tasks/code-of-description-en-3e06.json","sha256":"927408e2fd164b0495683072de114cb1944f34e46af32cffd7ff846f97ce2290"},
   {"url":"/organism/era/tasks/code-of-description-en-3e06-rev.json","sha256":"4098c1af37721ea4d77a262ce3f81bce528f9df40b058034ee2808953645b15e"},
   {"url":"/organism/era/tasks/code-of-name-bd67.json","sha256":"9c7af7bd12c2320dee73b6f84cbabb43d3688bd2e9879af5618be243ab5b3061"},
@@ -761,18 +769,8 @@ const LAZY = [
   {"url":"/organism/era/tasks/cover-artist-of-character-c0a5.json","sha256":"cca97094e73309e31ed463bc3ee523d0b220deaeafdeff136a592c6b91a4a51a"},
   {"url":"/organism/era/tasks/crayola-color-hex.json","sha256":"170719600e9803a959b6214e703cceb7c8a1e8cfc178e586ff4444770491eed5"},
   {"url":"/organism/era/tasks/creators-of-title-bfd6.json","sha256":"9f8d97ab12761d6aa2ede30737d5428ad65492fb539cf43eb8ed308216e9c0e9"},
-  {"url":"/organism/era/tasks/creators-of-title-bfd6-rev.json","sha256":"9653b9db88d5cf0805447f6e42eb910234b4eb366b678e22ef3ae9944460146d"},
-  {"url":"/organism/era/tasks/crypto-ticker-name.json","sha256":"8cda823a2d28b87990517196d8b9103e757b061a1ce7f6fc156c3d00cadbec48"},
   {"url":"/organism/era/tasks/crypto-tickers-crypto-ticker-to-cr-655025.json","sha256":"39ab2d29f8fd9d2c42b83408a3230ba4332afd14f880436f772314c110ed4fdd"},
-  {"url":"/organism/era/tasks/crypto-tickers-cryptocurrency-to-c-15a721.json","sha256":"3533dc867714e6672898346afc40b16ac7092f8726d9460116491ddad39e9bc0"},
-  {"url":"/organism/era/tasks/csiro-adjusted-sea-le-ac37.json","sha256":"b88589e88fdcb0eb6e8651419d25d8f15e900b73e619e36037fb26535142a5f5"},
-  {"url":"/organism/era/tasks/csiro-adjusted-sea-le-ac37-sum.json","sha256":"48a547563269839a101eff95061b13c175df528319988d41ebbf1932a0770c05"},
-  {"url":"/organism/era/tasks/currency-country.json","sha256":"dbd4e32209206638fe3796d6d651423bff2c0ddec8c3567a5a24ec084dfb66da"},
-  {"url":"/organism/era/tasks/currency-name-code.json","sha256":"6ef104fca6c7fc4e550544af9ef93ddc132fc7af573b624b2d7506331373354e"},
-  {"url":"/organism/era/tasks/current-of-name-alias-0147.json","sha256":"c54f5e21db98964b1268a3704422a280ee45a00e93bef21153777893702c55db"},
-  {"url":"/organism/era/tasks/cx-of-name-6d8c.json","sha256":"aa082b801a062ed0e311cfd3ffc7cda083c860d883730f323872a3e4b5b5b470"},
-  {"url":"/organism/era/tasks/cx-of-name-6d8c-compare.json","sha256":"bb9123a1be9d5ba3e1133783e3e62b7a76188ed609a27cb1673307b5a2dd9cc5"},
-  {"url":"/organism/era/tasks/fr-tidytuesday-crops-1b525c-avocad-8e94b9.json","sha256":"15ddbd4fffbfea469592854fd6c3cd3d2559c00043e751a6031675f2489ca751"}
+  {"url":"/organism/era/tasks/currency-country.json","sha256":"dbd4e32209206638fe3796d6d651423bff2c0ddec8c3567a5a24ec084dfb66da"}
 ];
 const BY_URL = new Map(PRECACHE.concat(LAZY).map((f) => [f.url, f]));
 
