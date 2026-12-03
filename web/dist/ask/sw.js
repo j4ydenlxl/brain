@@ -3,7 +3,7 @@
 // fetched at install, LAZY on its first fetch. A POST, anything under /api/ and any URL not listed are never
 // intercepted and never cached; activate deletes every older version's cache.
 'use strict';
-const VERSION = "8e30b2ab9fa1a63426b9607e8e781328e05b5563f11778f3ceb4567cf5b94277";
+const VERSION = "ed18ab5d74db9a2efd252e8042a5f444e2c7e8eed185f6301789645e8e47d66e";
 const PREFIX = "dilation-pocket-";
 const CACHE = PREFIX + VERSION;
 const PRECACHE = [
@@ -533,7 +533,7 @@ const PRECACHE = [
   {"url":"/organism/grow/neo-core.mjs","sha256":"6031729fbbe9ae4c3560e6546bd4b193b8a40168142001003ad3e4ed14e092c3"},
   {"url":"/organism/grow/neo-kernel.mjs","sha256":"cf3f50ec7d64d0e159b9738cfca595edde21cd5c71aff3eea9815eb3aad8411e"},
   {"url":"/organism/web/pocket-era.mjs","sha256":"6c7638fd9116fd17e7b11ed6aa5282b30ec1d743f78153f8585ce2b555ef0caa"},
-  {"url":"/organism/era/tasks.json","sha256":"195dbf42f9b4d79cb4944fcf915884032ff8b2de3b987161105a7cb11ea9e717"}
+  {"url":"/organism/era/tasks.json","sha256":"8869dea75888ff6e9abe4fb5cfbf0e3fab65c49cd1ec5807a2aa92f9d9d33c27"}
 ];
 const LAZY = [
   {"url":"/organism/era/tasks/10-min-sampled-avg-of-352a-compare.json","sha256":"90514b722f0cff0034559e453c8121e2ad6ecd87be7d82c91e3ccb913288da1e"},
@@ -647,6 +647,11 @@ const LAZY = [
   {"url":"/organism/era/tasks/beer-servings-of-coun-525c-larger.json","sha256":"e1839a157184e3ee9cffb04e764e41dcb40df604279d54873bb7a623dc9036cd"},
   {"url":"/organism/era/tasks/beer-servings-of-coun-525c-smaller.json","sha256":"e87aab216b6028cebe521ecae70da2cdf546ca9963dc62bec723783943404eb8"},
   {"url":"/organism/era/tasks/beer-servings-of-coun-525c-sum.json","sha256":"033958d379be9fa4aec319e6a82cdf07bfc8cced96dad6da811f1fd005a6d57a"},
+  {"url":"/organism/era/tasks/bfs-of-abk-85d0.json","sha256":"8036e33cdc94afb0f38c16c36a0995ff107a74de968401f6e45bf34147eb18c4"},
+  {"url":"/organism/era/tasks/bfs-of-abk-85d0-compare.json","sha256":"0daac4e7dfe26fd8b9a4b4ee4249a54c75b570cb75f8c32647f68851da109b27"},
+  {"url":"/organism/era/tasks/bfs-of-abk-85d0-larger.json","sha256":"834f2f348d517a228ec3e8b2609dabbb3d3ad35ecf64f741e2b235cdc16e99c4"},
+  {"url":"/organism/era/tasks/bfs-of-abk-85d0-smaller.json","sha256":"0c9abff500f6c660196ce4c0e616949d6f6adc0c0e661cc48a6f724ded550241"},
+  {"url":"/organism/era/tasks/bfs-of-abk-85d0-sum.json","sha256":"881ec2e29568cf207de1973f15e55f48803469916b5eabde6ced096c07467368"},
   {"url":"/organism/era/tasks/birthday-of-name-226a-rev.json","sha256":"589a176d27ae14209268ee187da77dae046e22eadce7912f035663269ba981c4"},
   {"url":"/organism/era/tasks/blue-of-year-dc73.json","sha256":"d07e902a4e7e4d85d7926afac76fd7e2240b0b1464afb990d5e47923eee6ff91"},
   {"url":"/organism/era/tasks/brand-of-color-a2b3.json","sha256":"e96f21f3facbd24a80022fa54921e25753ec60107c192c4c7880f89a5004325e"},
@@ -770,11 +775,7 @@ const LAZY = [
   {"url":"/organism/era/tasks/country-of-name-a56d.json","sha256":"952ddb9300d9aaae93309d57574e395ef10690eda974d4e0099dce557a792ac8"},
   {"url":"/organism/era/tasks/country-of-season-name-499c.json","sha256":"82c54b87c54f49d2a12c98fc14803bae708f4738eb20d321c668daccb8f623d5"},
   {"url":"/organism/era/tasks/country-of-title-09a9.json","sha256":"4eb9d2c153665bb53ecdd35c1ad25496a53885b766b50657fe67a5ce94d1e0d0"},
-  {"url":"/organism/era/tasks/country-of-title-09a9-rev.json","sha256":"36b1f30b6d4e2cc3380458de8b1dce2095f5861f63cd687f853f6137b6f46b09"},
-  {"url":"/organism/era/tasks/country-of-volcano-name-d399.json","sha256":"2fb35f2c93d1d71c2cc31e2d39ef6d20fe36d1e19b1d366037a31f53941183f7"},
-  {"url":"/organism/era/tasks/country-population.json","sha256":"c62ed6ec34c7864cd9fcf6e190ff8338396ebd95ea12bb40af052b969376dd0c"},
-  {"url":"/organism/era/tasks/country-population-compare.json","sha256":"8d7c0fecaf07e954abffa112606dd86a745b62acbe2b917ac42a139119475f8d"},
-  {"url":"/organism/era/tasks/court-of-title-0655-rev.json","sha256":"d27db2d1183533a0e06d3c5b52d90bc43fdc69f9cfb6f27ca101afed9edc06a4"}
+  {"url":"/organism/era/tasks/country-of-title-09a9-rev.json","sha256":"36b1f30b6d4e2cc3380458de8b1dce2095f5861f63cd687f853f6137b6f46b09"}
 ];
 const BY_URL = new Map(PRECACHE.concat(LAZY).map((f) => [f.url, f]));
 
