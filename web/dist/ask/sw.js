@@ -3,7 +3,7 @@
 // fetched at install, LAZY on its first fetch. A POST, anything under /api/ and any URL not listed are never
 // intercepted and never cached; activate deletes every older version's cache.
 'use strict';
-const VERSION = "dbd0312b3892ecfc7a64997b77277a66e23aefac7e2683de29cd1836f9ce4fef";
+const VERSION = "539bc1e6320a57d86572d277882510b209f6704a0f48fbbdd49964ce98b02fdd";
 const PREFIX = "dilation-pocket-";
 const CACHE = PREFIX + VERSION;
 const PRECACHE = [
@@ -533,7 +533,7 @@ const PRECACHE = [
   {"url":"/organism/grow/neo-core.mjs","sha256":"6031729fbbe9ae4c3560e6546bd4b193b8a40168142001003ad3e4ed14e092c3"},
   {"url":"/organism/grow/neo-kernel.mjs","sha256":"cf3f50ec7d64d0e159b9738cfca595edde21cd5c71aff3eea9815eb3aad8411e"},
   {"url":"/organism/web/pocket-era.mjs","sha256":"6c7638fd9116fd17e7b11ed6aa5282b30ec1d743f78153f8585ce2b555ef0caa"},
-  {"url":"/organism/era/tasks.json","sha256":"3f406ceadda959cf3aacc0fb8b03432a0b1dbf9135d8c08a237afd7cebb8b7c8"}
+  {"url":"/organism/era/tasks.json","sha256":"0553d118de3ca3fdeb4b97121d5b73832b6523d1aa713b27bae2b5624a25f435"}
 ];
 const LAZY = [
   {"url":"/organism/era/tasks/10-min-sampled-avg-of-352a-compare.json","sha256":"90514b722f0cff0034559e453c8121e2ad6ecd87be7d82c91e3ccb913288da1e"},
@@ -660,6 +660,7 @@ const LAZY = [
   {"url":"/organism/era/tasks/case-number-of-title-56da-rev.json","sha256":"7010a5476e18f331e6674f120817b8b64caef0c11d776b80ecb39545b8fa057d"},
   {"url":"/organism/era/tasks/category-of-medicine-name-4714.json","sha256":"1e71fac4c2ffe213e64ef2b1398b7fe1a60abc3f156610856fd195c2305f1dfd"},
   {"url":"/organism/era/tasks/category-of-name-6a65.json","sha256":"d9638ba454b041a6a83423e51fe6e7c34ff3087b74067ff62697ee164ccbca9d"},
+  {"url":"/organism/era/tasks/category-of-name-f63d.json","sha256":"3d1d8c2b92c63b8cfc2fab85d13faea6e17b2fd26f148bad32b732ea2a27b631"},
   {"url":"/organism/era/tasks/category-of-name-of-expos-2ba0.json","sha256":"0d815b078f5bc48a4de6034ca450ecaf3a0ffeb8f255dd1a247e597bbc3fd390"},
   {"url":"/organism/era/tasks/category-of-password-193f.json","sha256":"f0d0d91bf7b4641c0a9bfaa0373d798f4284956b400063215d7f70e8d703de4c"},
   {"url":"/organism/era/tasks/category-of-person-d7fa.json","sha256":"2b3bb654b9b9ce3e9f57ffd7b692703fcdaedaa1eb285ec1df99daaaaa0c0031"},
@@ -768,9 +769,8 @@ const LAZY = [
   {"url":"/organism/era/tasks/court-of-title-0655-rev.json","sha256":"d27db2d1183533a0e06d3c5b52d90bc43fdc69f9cfb6f27ca101afed9edc06a4"},
   {"url":"/organism/era/tasks/cover-artist-of-character-c0a5.json","sha256":"cca97094e73309e31ed463bc3ee523d0b220deaeafdeff136a592c6b91a4a51a"},
   {"url":"/organism/era/tasks/crayola-color-hex.json","sha256":"170719600e9803a959b6214e703cceb7c8a1e8cfc178e586ff4444770491eed5"},
-  {"url":"/organism/era/tasks/creators-of-title-bfd6.json","sha256":"9f8d97ab12761d6aa2ede30737d5428ad65492fb539cf43eb8ed308216e9c0e9"},
   {"url":"/organism/era/tasks/crypto-tickers-crypto-ticker-to-cr-655025.json","sha256":"39ab2d29f8fd9d2c42b83408a3230ba4332afd14f880436f772314c110ed4fdd"},
-  {"url":"/organism/era/tasks/currency-country.json","sha256":"dbd4e32209206638fe3796d6d651423bff2c0ddec8c3567a5a24ec084dfb66da"}
+  {"url":"/organism/era/tasks/cx-of-name-6d8c.json","sha256":"aa082b801a062ed0e311cfd3ffc7cda083c860d883730f323872a3e4b5b5b470"}
 ];
 const BY_URL = new Map(PRECACHE.concat(LAZY).map((f) => [f.url, f]));
 
