@@ -3,7 +3,7 @@
 // fetched at install, LAZY on its first fetch. A POST, anything under /api/ and any URL not listed are never
 // intercepted and never cached; activate deletes every older version's cache.
 'use strict';
-const VERSION = "eb8e2710970ce7a956525cd51f36f043956977fdf941ba8eb023a0e41c367f05";
+const VERSION = "23d87fe2a578b0fd78733418867c15307da089cf2c693af89aab6178cd319a00";
 const PREFIX = "dilation-pocket-";
 const CACHE = PREFIX + VERSION;
 const PRECACHE = [
@@ -533,7 +533,7 @@ const PRECACHE = [
   {"url":"/organism/grow/neo-core.mjs","sha256":"6031729fbbe9ae4c3560e6546bd4b193b8a40168142001003ad3e4ed14e092c3"},
   {"url":"/organism/grow/neo-kernel.mjs","sha256":"cf3f50ec7d64d0e159b9738cfca595edde21cd5c71aff3eea9815eb3aad8411e"},
   {"url":"/organism/web/pocket-era.mjs","sha256":"6c7638fd9116fd17e7b11ed6aa5282b30ec1d743f78153f8585ce2b555ef0caa"},
-  {"url":"/organism/era/tasks.json","sha256":"61a6e504b45e64925de3e0a4b4c4b66f0fc3e16f4875fd348d25fdba1bf1dcc2"}
+  {"url":"/organism/era/tasks.json","sha256":"7369bc9cb568ed4f68e3046992550c76a622a8e3cd87e8953366c355d9f1c2c7"}
 ];
 const LAZY = [
   {"url":"/organism/era/tasks/10-min-sampled-avg-of-352a-compare.json","sha256":"90514b722f0cff0034559e453c8121e2ad6ecd87be7d82c91e3ccb913288da1e"},
@@ -674,9 +674,13 @@ const LAZY = [
   {"url":"/organism/era/tasks/candidate-identification-827f.json","sha256":"1eea054fe0278619dc0dbce915e0d6b9e014f19014e63d440ae38a5927397f85"},
   {"url":"/organism/era/tasks/candidate-identification-827f-rev.json","sha256":"b86a53ba9c256bbe12a353f207f1d5c18920109ea8aa469a01fdcc3eeecec43d"},
   {"url":"/organism/era/tasks/candidate-of-song-fffd.json","sha256":"2d37d229d94337fba9e8710b7ad5e04760aa75329d4fe9b3d966f5787ff1359f"},
+  {"url":"/organism/era/tasks/canton-of-name-7085.json","sha256":"758cc4a0dfb1b638c1b1e92ea06aded06d48895ab417070e73fbe722bef785f7"},
   {"url":"/organism/era/tasks/canton-of-name-70dc.json","sha256":"3c884407ca2196f2adf80ee6d6377534f2a3432124a5ebc86e73e39131804978"},
+  {"url":"/organism/era/tasks/canton-of-name-832f.json","sha256":"1b1ac09b6f3a0b14d9c1073bfb5b0ad4b598ee18fb842b5a7e4756cf766c8c60"},
   {"url":"/organism/era/tasks/canton-of-name-971b.json","sha256":"9154cbf87c103f53f403af95e950a88877942a7e98feceb27a5f589f1da97d4b"},
   {"url":"/organism/era/tasks/canton-of-name-9ce7.json","sha256":"86867e14f502ccddfebbc3262c51798547ff2d1ff18f30a342efac25c3c3ba99"},
+  {"url":"/organism/era/tasks/canton-of-name-b974.json","sha256":"68f8fce94c45b2b6787240026a32c1674c1602018203fd7f08460f46fb135ccb"},
+  {"url":"/organism/era/tasks/canton-of-name-c43a.json","sha256":"f3b2e2ed6609bed470e25ca6c3b66454c2cdc9248306a9697f4ea4259272fc9c"},
   {"url":"/organism/era/tasks/canton-of-name-d638.json","sha256":"c20e8ca9e23215806502dac84953570609814a2d89e5e6ad1d07ab43ea78781f"},
   {"url":"/organism/era/tasks/capital-country.json","sha256":"38b673b861a6da3b61b4db771b05d091306a153f71af1acf590b0a0e2007478c"},
   {"url":"/organism/era/tasks/car-insurance-premium-6725-compare.json","sha256":"c44520a2c9d8ee519d43eac78eb352b6afb8334d4db69e8ed62021f724b7df2e"},
@@ -764,10 +768,8 @@ const LAZY = [
   {"url":"/organism/era/tasks/corpora-us-city-population-populat-ab365e.json","sha256":"a9a1a3a06f3275d9ae13d1396cfb511d00c2355a15250e8ce65dd508286face3"},
   {"url":"/organism/era/tasks/country-alpha2.json","sha256":"af8336ebdc8f341de63f44ba8fc65d467ac263a3464d1764548725f1a58ac3a8"},
   {"url":"/organism/era/tasks/country-alpha3.json","sha256":"200c3453849151c8be9188ba8caa16db08fb72ee304c2a79c352021c94b584b8"},
-  {"url":"/organism/era/tasks/country-area.json","sha256":"39c8ae975112886b76de10b1f2b5a918ee8e6f8d3df86e204970636e6dbaa4d1"},
-  {"url":"/organism/era/tasks/country-area-compare.json","sha256":"4e5aef4b2506e2387c8e4ed6d27ebd75023c6bf25a36061cd07f4bf61b570d3d"},
-  {"url":"/organism/era/tasks/country-calling-code.json","sha256":"5f49eed1b8ca02ae5a18abe8bc7ea4873e1ba888ee6b7c891baa3bcdb98d1b50"},
-  {"url":"/organism/era/tasks/fr-oil-prices-brent-year-31e1cd-pr-c75167.json","sha256":"f2eeea8826a4dbc7b780683f7512ec3faf84d18b88bb500061c102710e61177e"}
+  {"url":"/organism/era/tasks/country-of-season-name-499c.json","sha256":"82c54b87c54f49d2a12c98fc14803bae708f4738eb20d321c668daccb8f623d5"},
+  {"url":"/organism/era/tasks/current-of-former-24c2.json","sha256":"93464f7136518039308101cdaa64a48092ed578786a0249165a768f011897827"}
 ];
 const BY_URL = new Map(PRECACHE.concat(LAZY).map((f) => [f.url, f]));
 
