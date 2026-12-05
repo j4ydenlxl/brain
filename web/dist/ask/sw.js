@@ -3,7 +3,7 @@
 // fetched at install, LAZY on its first fetch. A POST, anything under /api/ and any URL not listed are never
 // intercepted and never cached; activate deletes every older version's cache.
 'use strict';
-const VERSION = "9c8332d916ff56fddee1a7f284bde11a8674a86d326276dbc9248c1f0ebdb6ec";
+const VERSION = "f5579187aa345acd971c5d4b6bd42ef5478c386c24fabd206a0e8bfd04a795f4";
 const PREFIX = "dilation-pocket-";
 const CACHE = PREFIX + VERSION;
 const PRECACHE = [
@@ -533,7 +533,7 @@ const PRECACHE = [
   {"url":"/organism/grow/neo-core.mjs","sha256":"6031729fbbe9ae4c3560e6546bd4b193b8a40168142001003ad3e4ed14e092c3"},
   {"url":"/organism/grow/neo-kernel.mjs","sha256":"cf3f50ec7d64d0e159b9738cfca595edde21cd5c71aff3eea9815eb3aad8411e"},
   {"url":"/organism/web/pocket-era.mjs","sha256":"6c7638fd9116fd17e7b11ed6aa5282b30ec1d743f78153f8585ce2b555ef0caa"},
-  {"url":"/organism/era/tasks.json","sha256":"1afc2ad99a715a3ba91083b872bd992032795e5db902e15b11834c4723a7f371"}
+  {"url":"/organism/era/tasks.json","sha256":"840ac165437ce17dfd5da56b8dd60fc00771cf0d25196d701a613ef8a4b1a623"}
 ];
 const LAZY = [
   {"url":"/organism/era/tasks/10-min-sampled-avg-of-352a-compare.json","sha256":"90514b722f0cff0034559e453c8121e2ad6ecd87be7d82c91e3ccb913288da1e"},
@@ -630,6 +630,11 @@ const LAZY = [
   {"url":"/organism/era/tasks/avail-seat-km-per-wee-d42f-compare.json","sha256":"6eaa4f33d6508f2a3b52c6dcab0376b246a22d14302004efba8c0888dc0ece63"},
   {"url":"/organism/era/tasks/avail-seat-km-per-wee-d42f-smaller.json","sha256":"3627948a8504d9aa1514172f8ae2a161772568bbf7111f8fc9655f03b4641d8d"},
   {"url":"/organism/era/tasks/avail-seat-km-per-wee-d42f-sum.json","sha256":"0c641606d42326775894013a9744789a643fdf9f6e93a69e2d1e053ffcc575f7"},
+  {"url":"/organism/era/tasks/average-covered-charg-fe14.json","sha256":"e6f1b91f3237f276f9aa87b3c6333faeed771293f0063bad5691941fcb96bf06"},
+  {"url":"/organism/era/tasks/average-covered-charg-fe14-compare.json","sha256":"43d0bdc1522b2c4f8eba459ff43792ee762e77a5ec0a2301c9932b808249c42e"},
+  {"url":"/organism/era/tasks/average-covered-charg-fe14-larger.json","sha256":"dfb2b03ba143719e563f837355883cc096c7fe3a44ee0d2590b034326f1f7b00"},
+  {"url":"/organism/era/tasks/average-covered-charg-fe14-smaller.json","sha256":"3adc6bdd3056c639cd456fa67d3cbc25f5ef0cd4fcdd92090bb85744a29bd106"},
+  {"url":"/organism/era/tasks/average-covered-charg-fe14-sum.json","sha256":"412ecc1d771f52dcb06088cd6528cc12865aa2d0264f7cf8823cbb783847088d"},
   {"url":"/organism/era/tasks/avg-milk-cow-number-of-ye-0be5.json","sha256":"52dd31bbc344d14f2d4af2246a48f5c48e5d2dad36b20460b7bceaa33077177e"},
   {"url":"/organism/era/tasks/avg-milk-cow-number-of-ye-0be5-rev.json","sha256":"bae003a1e8bc57314537cd3f189d37c2a793284d4b65aaeb1a1847200795fdbf"},
   {"url":"/organism/era/tasks/az-phoenix-of-date-5d33.json","sha256":"052b891131652a502e6a6378663b289db261604da0e563c4b3c031d25c5840ce"},
@@ -760,22 +765,7 @@ const LAZY = [
   {"url":"/organism/era/tasks/country-area-larger.json","sha256":"4c5a397d6d87dcdb8d38eef56f9b60960825282208c361fbcdbf7a967f69f0c5"},
   {"url":"/organism/era/tasks/country-area-smaller.json","sha256":"2433702e6490d8725ec8d382dd5bf97da2af48e6f5cd87f9c41e6e744ec9414b"},
   {"url":"/organism/era/tasks/country-calling-code.json","sha256":"5f49eed1b8ca02ae5a18abe8bc7ea4873e1ba888ee6b7c891baa3bcdb98d1b50"},
-  {"url":"/organism/era/tasks/country-capital.json","sha256":"bc0ea8ad1f07e39f3ffb5451ccb0380c31501017a074377c90149a3bc852f882"},
-  {"url":"/organism/era/tasks/country-continent.json","sha256":"a151216de65c6bc3f50545f9731f33ac0ee56fc9c0d8995f0a3f6a3fdafcf47b"},
-  {"url":"/organism/era/tasks/country-currency.json","sha256":"2ff3cab941d75788b7e8ab62b73cd5839ab157f189bc8c1fc4dab730d05c3d5e"},
-  {"url":"/organism/era/tasks/country-currency-code-bb199e.json","sha256":"3ce01b21d6470b58659e990eebb3256fcc1e5deb608088349e22779f8a534cf6"},
-  {"url":"/organism/era/tasks/country-currency-code-rev.json","sha256":"1ed2bdc9cd3564128613f5f21b4e3a335b7c569b06069d17e546dfb607c61176"},
-  {"url":"/organism/era/tasks/country-name-of-country-c-4749.json","sha256":"8c68786e5f11a77a861ec1516a922b50c8afd665ebe78ca6add7d6410463eedc"},
-  {"url":"/organism/era/tasks/country-name-of-country-c-4749-rev.json","sha256":"64621dbae146ab4838c4156c3a6ee8e32ae3e7b8d58dd19674774973c44b63cf"},
-  {"url":"/organism/era/tasks/country-numeric-code.json","sha256":"c3a3dd30129adc5c6648b4a2b7b7a0e3bb7af07c932c877c4707e7667e64f76f"},
-  {"url":"/organism/era/tasks/country-of-cheese-2f13.json","sha256":"91b50ff5988ff310ab542970fa28771a58291f38a2f10431cd739136b3c42745"},
-  {"url":"/organism/era/tasks/country-of-code-e7a9.json","sha256":"1de50822f9ed6bcfd8a4b026824774516cbb108cd15e784e5f4f1f2c72ed8589"},
-  {"url":"/organism/era/tasks/country-of-code-e7a9-rev.json","sha256":"3f578748cd6e6fc6ae66f992f6c5606b70f14f4edabb3d2b0a864991b8cbf5a6"},
-  {"url":"/organism/era/tasks/country-of-name-9adc.json","sha256":"b9b507465bdd5530abf68906405a4cebc3500cfba0901fd123a48c6612155452"},
-  {"url":"/organism/era/tasks/country-of-name-a56d.json","sha256":"952ddb9300d9aaae93309d57574e395ef10690eda974d4e0099dce557a792ac8"},
-  {"url":"/organism/era/tasks/country-of-season-name-499c.json","sha256":"82c54b87c54f49d2a12c98fc14803bae708f4738eb20d321c668daccb8f623d5"},
-  {"url":"/organism/era/tasks/country-of-title-09a9.json","sha256":"4eb9d2c153665bb53ecdd35c1ad25496a53885b766b50657fe67a5ce94d1e0d0"},
-  {"url":"/organism/era/tasks/country-of-title-09a9-rev.json","sha256":"36b1f30b6d4e2cc3380458de8b1dce2095f5861f63cd687f853f6137b6f46b09"}
+  {"url":"/organism/era/tasks/country-of-season-name-499c.json","sha256":"82c54b87c54f49d2a12c98fc14803bae708f4738eb20d321c668daccb8f623d5"}
 ];
 const BY_URL = new Map(PRECACHE.concat(LAZY).map((f) => [f.url, f]));
 
