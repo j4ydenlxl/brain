@@ -3,7 +3,7 @@
 // fetched at install, LAZY on its first fetch. A POST, anything under /api/ and any URL not listed are never
 // intercepted and never cached; activate deletes every older version's cache.
 'use strict';
-const VERSION = "1bde3ad959bf5464154129392bd6c090b12981ce8202fd1b2c9ecf2777dda30c";
+const VERSION = "0862fac76797a71cdf5da0d9b04738e82f446321ea51f72204717cc949621910";
 const PREFIX = "dilation-pocket-";
 const CACHE = PREFIX + VERSION;
 const PRECACHE = [
@@ -534,7 +534,7 @@ const PRECACHE = [
   {"url":"/organism/grow/neo-core.mjs","sha256":"6031729fbbe9ae4c3560e6546bd4b193b8a40168142001003ad3e4ed14e092c3"},
   {"url":"/organism/grow/neo-kernel.mjs","sha256":"cf3f50ec7d64d0e159b9738cfca595edde21cd5c71aff3eea9815eb3aad8411e"},
   {"url":"/organism/web/pocket-era.mjs","sha256":"6c7638fd9116fd17e7b11ed6aa5282b30ec1d743f78153f8585ce2b555ef0caa"},
-  {"url":"/organism/era/tasks.json","sha256":"12a2f66b523a6963b0da9fbfa421dc347862304a7cf987b632d9bc2d4fb71de9"}
+  {"url":"/organism/era/tasks.json","sha256":"3d4cbe50d5e92e59796e4b9b4932aefdad47a6b3a4b009af36fd39b844095b41"}
 ];
 const LAZY = [
   {"url":"/organism/era/tasks/10-min-sampled-avg-of-352a-compare.json","sha256":"90514b722f0cff0034559e453c8121e2ad6ecd87be7d82c91e3ccb913288da1e"},
@@ -684,6 +684,10 @@ const LAZY = [
   {"url":"/organism/era/tasks/alpha-4-of-name-81de.json","sha256":"bd952ae2f6a258386c85b71abd2ba2d80996a3b52138999160b12a6e72825944"},
   {"url":"/organism/era/tasks/alpha-4-of-name-81de-rev.json","sha256":"bb86a5dabf3aa18f2af7c00eee32240959e463c123556ec07fae07099e3fb270"},
   {"url":"/organism/era/tasks/alpha2-country.json","sha256":"df048862ee3fd4afcc647ebbc18fd1d8d20b0b10ae04a09f15fef85b390a04b7"},
+  {"url":"/organism/era/tasks/alpha2-of-name-20fc.json","sha256":"ca3b51a6a99a094ec0f6c02beb9ab0684cd7f1d622e2cea5ccd9401298892fa4"},
+  {"url":"/organism/era/tasks/alpha2-of-name-20fc-rev.json","sha256":"6dd18aa3ad1370c65479a0859620540d79bb9057063ff906ac508438216eb046"},
+  {"url":"/organism/era/tasks/alpha3-of-name-bce5.json","sha256":"61463e6358352304e47b68920f487aba370475a48e3a5aff5ce80bc6f6984a77"},
+  {"url":"/organism/era/tasks/alpha3-of-name-bce5-rev.json","sha256":"a890e895359f63de398ae215e0e5565054991052e4882952723830f2b1d17e88"},
   {"url":"/organism/era/tasks/annual-increase-of-ye-0ec2.json","sha256":"0b0b6cf541f2bbcbe6a6b51aebd1d666b7e301127e6bb4286716aa90635c552d"},
   {"url":"/organism/era/tasks/annual-increase-of-ye-0ec2-compare.json","sha256":"c0c2cf2ceaab4c685328b0d06d38ef5c947f4086409dfcadd58de58409c5bc09"},
   {"url":"/organism/era/tasks/annual-increase-of-ye-0ec2-larger.json","sha256":"3551fa2758f6bb10224cf6bb5a2dc4193c4be500140c066ad011cc210be51538"},
@@ -795,11 +799,7 @@ const LAZY = [
   {"url":"/organism/era/tasks/canton-of-name-7b93.json","sha256":"b3792de37217c288aa65bb14f9457a926ba3bf3982e8bf9fe71b3a7b6a0b69c4"},
   {"url":"/organism/era/tasks/canton-of-name-7dd2.json","sha256":"63b097a0cb5ed05ac6027395aeb2307b443fdb60f48f7a540dd9eeef3b36351e"},
   {"url":"/organism/era/tasks/canton-of-name-81e9.json","sha256":"afa9a8824d1a2baaba549f665aaf3cbea83568b119463e5ee94a2628d2bdf350"},
-  {"url":"/organism/era/tasks/canton-of-name-832f.json","sha256":"1b1ac09b6f3a0b14d9c1073bfb5b0ad4b598ee18fb842b5a7e4756cf766c8c60"},
-  {"url":"/organism/era/tasks/canton-of-name-8932.json","sha256":"0d4a4dfbb815d2feaca7046b10d227e0b834d5d3d7c2efc92f2c5332ebad7370"},
-  {"url":"/organism/era/tasks/canton-of-name-8d09.json","sha256":"93f5a4d516cac4dc1ace9863adcdb4c3d78e959db465b31b48ff674ff33aa690"},
-  {"url":"/organism/era/tasks/canton-of-name-8ff7.json","sha256":"1d1dfeb1f4a1b1ed70f5e995bebae9533141535e95fc18d5cae643394daf3ec7"},
-  {"url":"/organism/era/tasks/cumulative-recovered-of-c-fdb3.json","sha256":"9700335c44aee293042580da5e47bdff937df29ea09ab7c3d3ced80f53e2ce4d"}
+  {"url":"/organism/era/tasks/category-label-of-name-1de2.json","sha256":"f8b373310ddd102541bec2f584089c4aca10f30f9dc2254838399ccfdcb98a65"}
 ];
 const BY_URL = new Map(PRECACHE.concat(LAZY).map((f) => [f.url, f]));
 
