@@ -3,7 +3,7 @@
 // fetched at install, LAZY on its first fetch. A POST, anything under /api/ and any URL not listed are never
 // intercepted and never cached; activate deletes every older version's cache.
 'use strict';
-const VERSION = "517cb0c7fdb1386c1deb023310cebb8a59c8ae3f22e4f9c0293744dbf8b6cdd7";
+const VERSION = "1bde3ad959bf5464154129392bd6c090b12981ce8202fd1b2c9ecf2777dda30c";
 const PREFIX = "dilation-pocket-";
 const CACHE = PREFIX + VERSION;
 const PRECACHE = [
@@ -534,7 +534,7 @@ const PRECACHE = [
   {"url":"/organism/grow/neo-core.mjs","sha256":"6031729fbbe9ae4c3560e6546bd4b193b8a40168142001003ad3e4ed14e092c3"},
   {"url":"/organism/grow/neo-kernel.mjs","sha256":"cf3f50ec7d64d0e159b9738cfca595edde21cd5c71aff3eea9815eb3aad8411e"},
   {"url":"/organism/web/pocket-era.mjs","sha256":"6c7638fd9116fd17e7b11ed6aa5282b30ec1d743f78153f8585ce2b555ef0caa"},
-  {"url":"/organism/era/tasks.json","sha256":"65d8ac54428f0dcb193a46b7d2fb13f8128e53b106540fbdfaa5a7e28535b6d0"}
+  {"url":"/organism/era/tasks.json","sha256":"12a2f66b523a6963b0da9fbfa421dc347862304a7cf987b632d9bc2d4fb71de9"}
 ];
 const LAZY = [
   {"url":"/organism/era/tasks/10-min-sampled-avg-of-352a-compare.json","sha256":"90514b722f0cff0034559e453c8121e2ad6ecd87be7d82c91e3ccb913288da1e"},
@@ -546,6 +546,8 @@ const LAZY = [
   {"url":"/organism/era/tasks/18-49-rating-share-of-air-9a3d-rev.json","sha256":"38835e544da9a05811ade7da3822bc4e4505afbf91453cecefe7964d4b3955cf"},
   {"url":"/organism/era/tasks/2014-rank-of-breed-f138.json","sha256":"badf6c10856df2b3407df906c20dc86446a216060e2a3de7005ec5edf77cf070"},
   {"url":"/organism/era/tasks/2015-rank-of-breed-366c.json","sha256":"8bb8c0723eccaad9ff5034f648a56e0ad4c98bdf25108bd9c061ca6b86db1410"},
+  {"url":"/organism/era/tasks/abbrev-of-name-9f26.json","sha256":"2c2fedb77803ad9ed6b8ea34f22bc21a831dfcb16facaaf86503161876210525"},
+  {"url":"/organism/era/tasks/abbrev-of-name-9f26-rev.json","sha256":"4c6e7d51b09518d1f8d182840cfaa60fa93a9bb6c0d53f6c077a479a067b6d95"},
   {"url":"/organism/era/tasks/acres-burned-of-year-88ec.json","sha256":"2afa62a818e98063bd5bde7d70af74a325a8f61c8a1b781c9b32701eda2a9e1b"},
   {"url":"/organism/era/tasks/acres-burned-of-year-88ec-compare.json","sha256":"b7d26df3124a5b6beb95b4102b917471aacd0c638321a775c1fb9dd7f9dd37f2"},
   {"url":"/organism/era/tasks/acres-burned-of-year-88ec-larger.json","sha256":"acc6c4011da52492eab8feda8f71ab634c19b269d70a2a7010452ff61937703a"},
@@ -797,9 +799,7 @@ const LAZY = [
   {"url":"/organism/era/tasks/canton-of-name-8932.json","sha256":"0d4a4dfbb815d2feaca7046b10d227e0b834d5d3d7c2efc92f2c5332ebad7370"},
   {"url":"/organism/era/tasks/canton-of-name-8d09.json","sha256":"93f5a4d516cac4dc1ace9863adcdb4c3d78e959db465b31b48ff674ff33aa690"},
   {"url":"/organism/era/tasks/canton-of-name-8ff7.json","sha256":"1d1dfeb1f4a1b1ed70f5e995bebae9533141535e95fc18d5cae643394daf3ec7"},
-  {"url":"/organism/era/tasks/canton-of-name-90e1.json","sha256":"bfa9b15ec7cc2493c28561c84934879782d0f79a9eea1c73b8914ebd094c2745"},
-  {"url":"/organism/era/tasks/canton-of-name-92d3.json","sha256":"e5d5412903216c99ece19ec6bd4a791124bcfdd998ff11dadc159c82f69a83fc"},
-  {"url":"/organism/era/tasks/country-of-season-name-499c.json","sha256":"82c54b87c54f49d2a12c98fc14803bae708f4738eb20d321c668daccb8f623d5"}
+  {"url":"/organism/era/tasks/cumulative-recovered-of-c-fdb3.json","sha256":"9700335c44aee293042580da5e47bdff937df29ea09ab7c3d3ced80f53e2ce4d"}
 ];
 const BY_URL = new Map(PRECACHE.concat(LAZY).map((f) => [f.url, f]));
 
