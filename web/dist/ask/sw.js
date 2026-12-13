@@ -3,7 +3,7 @@
 // fetched at install, LAZY on its first fetch. A POST, anything under /api/ and any URL not listed are never
 // intercepted and never cached; activate deletes every older version's cache.
 'use strict';
-const VERSION = "c90c16e1bd576527d563fad593597c87febc34367ef3a3d2ac1e5f8158351552";
+const VERSION = "9e8f99beb12da389d1f2ed06351008869f7a29dac7f78f882d4784b08e979d15";
 const PREFIX = "dilation-pocket-";
 const CACHE = PREFIX + VERSION;
 const PRECACHE = [
@@ -534,7 +534,7 @@ const PRECACHE = [
   {"url":"/organism/grow/neo-core.mjs","sha256":"6031729fbbe9ae4c3560e6546bd4b193b8a40168142001003ad3e4ed14e092c3"},
   {"url":"/organism/grow/neo-kernel.mjs","sha256":"cf3f50ec7d64d0e159b9738cfca595edde21cd5c71aff3eea9815eb3aad8411e"},
   {"url":"/organism/web/pocket-era.mjs","sha256":"6c7638fd9116fd17e7b11ed6aa5282b30ec1d743f78153f8585ce2b555ef0caa"},
-  {"url":"/organism/era/tasks.json","sha256":"5b1e3946203ebfca56a1f6999e5c48177c15eba4b65f776605b7d4a0d238e734"}
+  {"url":"/organism/era/tasks.json","sha256":"28278980eab2679e5243dde4ee4e871fa42ecfc25e157e68c08f1de2af40951b"}
 ];
 const LAZY = [
   {"url":"/organism/era/tasks/10-min-sampled-avg-of-352a-compare.json","sha256":"90514b722f0cff0034559e453c8121e2ad6ecd87be7d82c91e3ccb913288da1e"},
@@ -746,10 +746,15 @@ const LAZY = [
   {"url":"/organism/era/tasks/az-phoenix-of-date-5d33-sum.json","sha256":"85c3462fd373fb98caf44b21bf39a52a03fa91b5df9969762ba25d639af409f0"},
   {"url":"/organism/era/tasks/az-phoenix-of-date-5d33-sum-4bf80d.json","sha256":"cc3476b3052f4e38acdcb7a5d447df64dae068d8f76c129ffb83777cae905e0a"},
   {"url":"/organism/era/tasks/az-phoenix-of-date-f2c7.json","sha256":"46d5f74a2ba51f068dbc5eb1606e35d3b25d1daddb7fa37aa4d2c97afc7256f8"},
+  {"url":"/organism/era/tasks/az-phoenix-of-date-f2c7-c2e83a.json","sha256":"87650d42b8f20d6ef101ba7105b4e5c1e3a894740b199b61d8a0d5ef5176451b"},
   {"url":"/organism/era/tasks/az-phoenix-of-date-f2c7-compare.json","sha256":"ef4040ae288b441f4b17f15cc68d3fc558659a96ab91585c8368a2efe2898f3e"},
+  {"url":"/organism/era/tasks/az-phoenix-of-date-f2c7-compare-c2e83a.json","sha256":"207a4f2764750feca7f49a4088767c6b84d964c6e04460839f6c79daa6eb8669"},
   {"url":"/organism/era/tasks/az-phoenix-of-date-f2c7-larger.json","sha256":"6338adcafc32006c5f12d5851a4070400442dea6c6a46ad0eb8a032ff2499177"},
+  {"url":"/organism/era/tasks/az-phoenix-of-date-f2c7-larger-c2e83a.json","sha256":"4e52d4db98eb12443cb4a6b10c7b7fce13ec219e79ddbe6dbebaecbc17f450fc"},
   {"url":"/organism/era/tasks/az-phoenix-of-date-f2c7-smaller.json","sha256":"fbf1a6802cc79d4863211f62b5b65cd5f221a0de53f72f7889ce87ea68738747"},
+  {"url":"/organism/era/tasks/az-phoenix-of-date-f2c7-smaller-c2e83a.json","sha256":"c8886785e81bbb0e91f58454450352c6a3a2a22efeccf294e5d7ea64d0b2462d"},
   {"url":"/organism/era/tasks/az-phoenix-of-date-f2c7-sum.json","sha256":"58763a9b4b3272bcb630cd0d2357f598d00aba599683fdfc88f2a154cf6a3b4b"},
+  {"url":"/organism/era/tasks/az-phoenix-of-date-f2c7-sum-c2e83a.json","sha256":"3697f8f70b24f6ba15533d9bdfaeba4d5069f5222d70dddc6d34bdbf67356d7f"},
   {"url":"/organism/era/tasks/beer-servings-of-coun-525c.json","sha256":"d2f17619eb119bbadb1b3bf3b1b16a7baa5317ffc237691b81922e78fad6f7d6"},
   {"url":"/organism/era/tasks/beer-servings-of-coun-525c-compare.json","sha256":"234714b908e4a4bce94d0025c88d0220adb678d784b318c63897dd2bc7d38724"},
   {"url":"/organism/era/tasks/beer-servings-of-coun-525c-larger.json","sha256":"e1839a157184e3ee9cffb04e764e41dcb40df604279d54873bb7a623dc9036cd"},
@@ -774,21 +779,12 @@ const LAZY = [
   {"url":"/organism/era/tasks/ca-los-angeles-of-dat-beeb-sum.json","sha256":"f0779c10ae9563765c4da4cfb99f21f92262a78bdcc4067d4ab0ca006b4b5e92"},
   {"url":"/organism/era/tasks/ca-los-angeles-of-dat-beeb-sum-4bf80d.json","sha256":"1c84632cb0fa849de8a266bb9a62ec4c2b11269bcf10a8626824942d6b0336c0"},
   {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252.json","sha256":"d0633f31e4f497a0079104b25458436ce3627e09dfba029d88941c1bf415b1dd"},
+  {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252-c2e83a.json","sha256":"78168815b0c9d5ad5f1a651d8f1ee7cad936e23b18d36197cdb41d0378a56961"},
   {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252-compare.json","sha256":"f4d79bf0a8f7578b2cd23b70cefea8b89bc41d9174eebf58b2bfcddf1eda6802"},
+  {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252-compare-c2e83a.json","sha256":"cd39340d4174886e71f5d82627e1fbeefa1221289b1bb6cd4a21f46afb91cddf"},
   {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252-larger.json","sha256":"7f424f0de8c7e3da89dfc2fe96785e28696425c4fca12c81248235ed83942e79"},
-  {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252-smaller.json","sha256":"ef29951a1dd85f110f40cc79b5b61abbb6b43c1b5ad05240104d6bf03a58d4d5"},
-  {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252-sum.json","sha256":"5db2fe2ae93ce1b757f77bc28fe9e815c071b6d430bb77c94873eb97b54c312e"},
-  {"url":"/organism/era/tasks/calling-code-country.json","sha256":"6b2dd4bc559e9dc503cccbcd112cf9d267bb2aed1fce7349c6cec705d7b4154e"},
-  {"url":"/organism/era/tasks/candidate-identification-827f.json","sha256":"1eea054fe0278619dc0dbce915e0d6b9e014f19014e63d440ae38a5927397f85"},
-  {"url":"/organism/era/tasks/candidate-identification-827f-rev.json","sha256":"b86a53ba9c256bbe12a353f207f1d5c18920109ea8aa469a01fdcc3eeecec43d"},
-  {"url":"/organism/era/tasks/candidate-of-song-fffd.json","sha256":"2d37d229d94337fba9e8710b7ad5e04760aa75329d4fe9b3d966f5787ff1359f"},
-  {"url":"/organism/era/tasks/canton-of-name-055a.json","sha256":"2e1a28b4eaf69bf13d60a87e597249ef5faebdcc58dd7eca64885e631346055d"},
-  {"url":"/organism/era/tasks/canton-of-name-0708.json","sha256":"579b49dfb8393a7f279704cff766c1b726fadbeae1d3bb92770f8ab65930dd60"},
-  {"url":"/organism/era/tasks/canton-of-name-07bf.json","sha256":"e203fcaaa1093bebf2fb1dea5274a51c6e321b4a2f255fb305f20db2297b592a"},
-  {"url":"/organism/era/tasks/canton-of-name-09cd.json","sha256":"e9d967ce13bfae8fca2141ba514fb6edd90d6336ad5f0484eedee2e6c5bd8dde"},
-  {"url":"/organism/era/tasks/canton-of-name-139a.json","sha256":"10c6b70ca94dba83e8cd326c30390a03a853aa6e8e4ec6621292301769322586"},
-  {"url":"/organism/era/tasks/canton-of-name-164f.json","sha256":"ad604314b73b8a6fa55272cd1008ddcca2426807466a51414689b3866136ac6d"},
-  {"url":"/organism/era/tasks/canton-of-name-2732.json","sha256":"1cad946e6aa275d5aba1322c435db5d20a21930c34a29eac8416b356b0ab4bea"}
+  {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252-larger-c2e83a.json","sha256":"0c188dd08b3a49f124b7e54d5d465c0c7806cacca6db3f0126d9fc028a8dccaa"},
+  {"url":"/organism/era/tasks/country-of-season-name-499c.json","sha256":"82c54b87c54f49d2a12c98fc14803bae708f4738eb20d321c668daccb8f623d5"}
 ];
 const BY_URL = new Map(PRECACHE.concat(LAZY).map((f) => [f.url, f]));
 
