@@ -2,30 +2,28 @@
   "task": "samayo-dish-national-dish-to-country",
   "generation": 10,
   "kernel": 2,
-  "at": "2026-11-27T22:29:05.501Z",
+  "at": "2026-12-13T10:00:45.815Z",
   "stats": {
-    "generated": 200413,
-    "distinct": 94363,
-    "kept": 2184,
-    "know": 975,
+    "generated": 162241,
+    "distinct": 105587,
+    "kept": 2200,
+    "know": 976,
     "byFamily": {
       "memory": 85,
-      "transform": 1660,
+      "transform": 1659,
       "iterate": 16,
-      "aggregate": 372,
+      "aggregate": 389,
       "sense": 51
     },
     "bySource": {
-      "parent": 1454,
-      "enum": 368,
-      "template": 361,
-      "memory": 1
+      "parent": 2134,
+      "enum": 66
     },
     "maxHeight": 6,
     "devOk": 40,
     "devN": 40,
-    "ms": 179532,
-    "cellsPerSecond": 1116,
+    "ms": 191141,
+    "cellsPerSecond": 849,
     "capped": null,
     "packs": [
       "crypto-tickers",
@@ -35,12 +33,12 @@
     "cursor": {
       "v": 1,
       "basis": "9ed6eb01ac76616e6111a25b9f85e4f9909735d6d161ef618cc6fc63c0d48c9f",
-      "round": 0,
-      "at": 107280,
+      "round": 1,
+      "at": 234603,
       "maxCost": 7,
       "done": false,
       "cost": 6,
-      "prim": "transform.padStart",
+      "prim": "aggregate.sampleStdev",
       "tpl": 2799
     }
   },
@@ -70613,6 +70611,79 @@
       }
     },
     {
+      "id": "n-addbcc10",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "item number",
+            "longest one",
+            "longest word",
+            "nth",
+            "position",
+            "separate by",
+            "split",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.text"
+            ],
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-co2-data-owid-co2-codebook-4bc0ff"
+                  },
+                  {
+                    "lit": "title"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-co2-data-owid-co2-codebook-4bc0ff"
+              },
+              {
+                "lit": "title"
+              },
+              {
+                "lit": "column"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-b0e0c0c9",
       "task": "samayo-dish-national-dish-to-country",
       "gen": 10,
@@ -91588,55 +91659,6 @@
       }
     },
     {
-      "id": "n-10136899",
-      "task": "samayo-dish-national-dish-to-country",
-      "gen": 10,
-      "parents": [],
-      "guard": [
-        [
-          "hasAny",
-          [
-            "down",
-            "item number",
-            "nth"
-          ]
-        ],
-        [
-          "words<=",
-          6
-        ]
-      ],
-      "pyramid": [
-        "render.template",
-        {
-          "lit": [
-            "The ",
-            {
-              "slot": 0
-            },
-            " of Oil Down is Grenada."
-          ]
-        },
-        [
-          "transform.nthStr",
-          [
-            "sense.content"
-          ],
-          {
-            "lit": 2
-          }
-        ]
-      ],
-      "mem": null,
-      "height": 3,
-      "size": 5,
-      "fit": {
-        "ok": 1,
-        "fired": 1,
-        "rows": 40
-      }
-    },
-    {
       "id": "n-14260ae6",
       "task": "samayo-dish-national-dish-to-country",
       "gen": 10,
@@ -93277,6 +93299,54 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-493e1b61",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "a to z",
+            "alphabetical",
+            "alphabetize",
+            "bermuda",
+            "each word",
+            "longest one",
+            "longest word",
+            "split into words"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.sortStrs",
+            [
+              "transform.words",
+              [
+                "sense.text"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 5,
       "fit": {
         "ok": 1,
@@ -96492,57 +96562,6 @@
       }
     },
     {
-      "id": "n-bd07cb6d",
-      "task": "samayo-dish-national-dish-to-country",
-      "gen": 10,
-      "parents": [],
-      "guard": [
-        [
-          "hasAny",
-          [
-            "down",
-            "each word",
-            "longest one",
-            "longest word",
-            "split into words"
-          ]
-        ],
-        [
-          "words<=",
-          6
-        ]
-      ],
-      "pyramid": [
-        "render.template",
-        {
-          "lit": [
-            "The ",
-            {
-              "slot": 0
-            },
-            " of Oil Down is Grenada."
-          ]
-        },
-        [
-          "aggregate.longest",
-          [
-            "transform.words",
-            [
-              "sense.text"
-            ]
-          ]
-        ]
-      ],
-      "mem": null,
-      "height": 4,
-      "size": 5,
-      "fit": {
-        "ok": 1,
-        "fired": 1,
-        "rows": 40
-      }
-    },
-    {
       "id": "n-bf399eab",
       "task": "samayo-dish-national-dish-to-country",
       "gen": 10,
@@ -97947,6 +97966,105 @@
       }
     },
     {
+      "id": "n-04e7a3c5",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "longest one",
+            "longest word",
+            "separate by",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.text"
+            ],
+            [
+              "aggregate.shortest",
+              [
+                "sense.words"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-06fdee58",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "longest one",
+            "longest word",
+            "separate by",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.text"
+            ],
+            [
+              "sense.before",
+              {
+                "lit": "of"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-0f1c26b8",
       "task": "samayo-dish-national-dish-to-country",
       "gen": 10,
@@ -98239,6 +98357,102 @@
       }
     },
     {
+      "id": "n-1bb659cf",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "from position",
+            "items from to",
+            "longest one",
+            "longest word"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.sliceStrs",
+            [
+              "sense.words"
+            ],
+            {
+              "lit": 5
+            },
+            [
+              "sense.wordCount"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-1bde9303",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "longest one",
+            "longest word",
+            "separate by",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.text"
+            ],
+            [
+              "sense.wordAt",
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-21750aaf",
       "task": "samayo-dish-national-dish-to-country",
       "gen": 10,
@@ -98334,6 +98548,54 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-27b18357",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "from position",
+            "items from to",
+            "longest one",
+            "longest word"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.sliceStrs",
+            [
+              "sense.content"
+            ],
+            {
+              "lit": 2
+            },
+            {
+              "lit": 5
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -98590,6 +98852,54 @@
       }
     },
     {
+      "id": "n-429c788a",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "from position",
+            "items from to",
+            "longest one",
+            "longest word"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.sliceStrs",
+            [
+              "sense.content"
+            ],
+            {
+              "lit": 2
+            },
+            [
+              "sense.wordCount"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-46664335",
       "task": "samayo-dish-national-dish-to-country",
       "gen": 10,
@@ -98630,6 +98940,102 @@
       ],
       "mem": null,
       "height": 2,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-47878ab4",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "longest one",
+            "longest word",
+            "separate by",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.after",
+              {
+                "lit": "of"
+              }
+            ],
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-4bbb471c",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "longest one",
+            "longest word",
+            "separate by",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.text"
+            ],
+            [
+              "sense.wordAt",
+              {
+                "lit": 3
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -98783,6 +99189,56 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-51847704",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "longest",
+            "longest one",
+            "longest word",
+            "separate by",
+            "split",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.text"
+            ],
+            [
+              "sense.before",
+              {
+                "lit": "country"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -99040,6 +99496,54 @@
       ],
       "mem": null,
       "height": 2,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-6168a57f",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "from position",
+            "items from to",
+            "longest one",
+            "longest word"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.sliceStrs",
+            [
+              "sense.content"
+            ],
+            {
+              "lit": 2
+            },
+            {
+              "lit": 10
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -99587,6 +100091,54 @@
       }
     },
     {
+      "id": "n-89c07f0f",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "from position",
+            "items from to",
+            "longest one",
+            "longest word"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.sliceStrs",
+            [
+              "sense.content"
+            ],
+            {
+              "lit": 2
+            },
+            {
+              "lit": 4
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-8cbce225",
       "task": "samayo-dish-national-dish-to-country",
       "gen": 10,
@@ -99849,6 +100401,152 @@
       }
     },
     {
+      "id": "n-9eefe45f",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "longest one",
+            "longest word",
+            "separate by",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.text"
+            ],
+            [
+              "aggregate.longest",
+              [
+                "sense.words"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-a3f44bf5",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "longest",
+            "longest one",
+            "longest word",
+            "separate by",
+            "split",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.after",
+              {
+                "lit": "country"
+              }
+            ],
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-af6f03a0",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "from position",
+            "items from to",
+            "longest one",
+            "longest word"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.sliceStrs",
+            [
+              "sense.words"
+            ],
+            {
+              "lit": 5
+            },
+            {
+              "lit": 10
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-b3ead5bc",
       "task": "samayo-dish-national-dish-to-country",
       "gen": 10,
@@ -99995,6 +100693,54 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-c6321d7d",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "from position",
+            "items from to",
+            "longest one",
+            "longest word"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.sliceStrs",
+            [
+              "sense.words"
+            ],
+            {
+              "lit": 5
+            },
+            {
+              "lit": 12
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -100203,6 +100949,54 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d1a8e124",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "bermuda",
+            "from position",
+            "items from to",
+            "longest one",
+            "longest word"
+          ]
+        ],
+        [
+          "has",
+          "fish"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.sliceStrs",
+            [
+              "sense.content"
+            ],
+            {
+              "lit": 2
+            },
+            {
+              "lit": 3
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -141266,6 +142060,106 @@
       }
     },
     {
+      "id": "n-10136899",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "down",
+            "item number",
+            "nth"
+          ]
+        ],
+        [
+          "words<=",
+          6
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " of Oil Down is Grenada."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-bd07cb6d",
+      "task": "samayo-dish-national-dish-to-country",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "down",
+            "each word",
+            "longest one",
+            "longest word",
+            "split into words"
+          ]
+        ],
+        [
+          "words<=",
+          6
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " of Oil Down is Grenada."
+          ]
+        },
+        [
+          "aggregate.longest",
+          [
+            "transform.words",
+            [
+              "sense.text"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-2bbe61f0",
       "task": "samayo-dish-national-dish-to-country",
       "gen": 10,
@@ -144907,6 +145801,7 @@
     "f937e699487708796ea330959d5f3b7c3a2854df3d73695c921779bab2c58094",
     "0ff4f2e94d5f20753fc6c330e0f536e3bc4fa27785939308cbe153ace9e8d7f5",
     "78a809185367027d039e8821416ed214404239a983c1b53f299ecebfb364f3f8",
-    "c9afc9f070457f9d4374924fc444ee0a1f11a467cd6556cc4c282d3c758857c6"
+    "c9afc9f070457f9d4374924fc444ee0a1f11a467cd6556cc4c282d3c758857c6",
+    "01f281c456b34e2e4b80d11adffb791de0fec3ab404efc733453709374ebd039"
   ]
 }

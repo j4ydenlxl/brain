@@ -2,41 +2,43 @@
   "task": "10-min-std-dev-of-tim-2f50-compare",
   "generation": 10,
   "kernel": 2,
-  "at": "2026-11-13T10:08:43.795Z",
+  "at": "2026-12-13T09:57:50.178Z",
   "stats": {
-    "generated": 160126,
-    "distinct": 74036,
-    "kept": 126,
-    "know": 23,
+    "generated": 201193,
+    "distinct": 79692,
+    "kept": 128,
+    "know": 25,
     "byFamily": {
-      "transform": 13,
+      "transform": 14,
       "memory": 103,
       "sense": 3,
-      "aggregate": 2,
+      "aggregate": 3,
       "compute": 5
     },
     "bySource": {
-      "parent": 126
+      "parent": 126,
+      "open": 1,
+      "template": 1
     },
     "maxHeight": 7,
     "devOk": 100,
     "devN": 100,
-    "ms": 52100,
-    "cellsPerSecond": 3073,
+    "ms": 210272,
+    "cellsPerSecond": 957,
     "capped": null,
     "packs": [
       "fr-datasets-time-series-with-error-bars-excel-54fe73"
     ],
     "cursor": {
       "v": 1,
-      "basis": "a99c60b064bfd9d3e1f10ed842dc1674cd0a54e7c7fa603157ee430087f83725",
-      "round": 2,
-      "at": 250185,
+      "basis": "368e1af1e94b0a1a3b0a355091cd34fa9a526382f72b23816ea3d3b0ca78a649",
+      "round": 0,
+      "at": 111467,
       "maxCost": 7,
       "done": false,
-      "cost": 6,
-      "prim": "compute.choose",
-      "tpl": 4568
+      "cost": 5,
+      "prim": "compute.percentChange",
+      "tpl": 3000
     }
   },
   "cells": [
@@ -59,6 +61,249 @@
               "larger",
               "lesser",
               "makes",
+              "smaller",
+              "sum"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The 10 min std dev of ",
+            {
+              "slot": 0
+            },
+            " is ",
+            {
+              "slot": 1
+            },
+            " and that of ",
+            {
+              "slot": 2
+            },
+            " is ",
+            {
+              "slot": 3
+            },
+            ", so ",
+            {
+              "slot": 4
+            },
+            " has the larger 10 min std dev."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+            },
+            {
+              "lit": "time"
+            }
+          ],
+          {
+            "lit": 1
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+              },
+              {
+                "lit": "time"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+          },
+          {
+            "lit": "time"
+          },
+          {
+            "lit": "10 min std dev"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+            },
+            {
+              "lit": "time"
+            }
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+              },
+              {
+                "lit": "time"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ],
+          {
+            "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+          },
+          {
+            "lit": "time"
+          },
+          {
+            "lit": "10 min std dev"
+          }
+        ],
+        [
+          "route.if",
+          [
+            "compare.greater",
+            [
+              "know.num",
+              [
+                "know.lookup",
+                [
+                  "transform.nthStr",
+                  [
+                    "know.find",
+                    {
+                      "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+                    },
+                    {
+                      "lit": "time"
+                    }
+                  ],
+                  {
+                    "lit": 1
+                  }
+                ],
+                {
+                  "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+                },
+                {
+                  "lit": "time"
+                },
+                {
+                  "lit": "10 min std dev"
+                }
+              ]
+            ],
+            [
+              "know.num",
+              [
+                "know.lookup",
+                [
+                  "transform.nthStr",
+                  [
+                    "know.find",
+                    {
+                      "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+                    },
+                    {
+                      "lit": "time"
+                    }
+                  ],
+                  {
+                    "lit": 2
+                  }
+                ],
+                {
+                  "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+                },
+                {
+                  "lit": "time"
+                },
+                {
+                  "lit": "10 min std dev"
+                }
+              ]
+            ]
+          ],
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+              },
+              {
+                "lit": "time"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+              },
+              {
+                "lit": "time"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 7,
+      "size": 62,
+      "fit": {
+        "ok": 100,
+        "fired": 100,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-b8bbe692",
+      "task": "10-min-std-dev-of-tim-2f50-compare",
+      "gen": 10,
+      "parents": [
+        "n-0f67521d",
+        "n-eda336c4"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "add",
+              "greater",
+              "larger",
+              "lesser",
+              "makes",
+              "sampled",
               "smaller",
               "sum"
             ]
@@ -5951,6 +6196,269 @@
       }
     },
     {
+      "id": "n-dc9d715e",
+      "task": "10-min-std-dev-of-tim-2f50-compare",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "backwards",
+            "bigger than",
+            "element",
+            "exceeds",
+            "greater than",
+            "item number",
+            "larger than",
+            "more than",
+            "nth",
+            "position",
+            "reverse",
+            "reverse order",
+            "reversed",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "versus"
+          ]
+        ],
+        [
+          "has",
+          "std"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " min std dev of ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            " and that of ",
+            {
+              "slot": 3
+            },
+            " is ",
+            {
+              "slot": 4
+            },
+            ", so ",
+            {
+              "slot": 5
+            },
+            " has the larger 10 min std dev."
+          ]
+        },
+        [
+          "aggregate.shortest",
+          [
+            "transform.reverseStrs",
+            [
+              "sense.content"
+            ]
+          ]
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+            },
+            {
+              "lit": "time"
+            }
+          ],
+          {
+            "lit": 1
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+              },
+              {
+                "lit": "time"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+          },
+          {
+            "lit": "time"
+          },
+          {
+            "lit": "10 min std dev"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+            },
+            {
+              "lit": "time"
+            }
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+              },
+              {
+                "lit": "time"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ],
+          {
+            "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+          },
+          {
+            "lit": "time"
+          },
+          {
+            "lit": "10 min std dev"
+          }
+        ],
+        [
+          "route.if",
+          [
+            "compare.greater",
+            [
+              "know.num",
+              [
+                "know.lookup",
+                [
+                  "transform.nthStr",
+                  [
+                    "know.find",
+                    {
+                      "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+                    },
+                    {
+                      "lit": "time"
+                    }
+                  ],
+                  {
+                    "lit": 1
+                  }
+                ],
+                {
+                  "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+                },
+                {
+                  "lit": "time"
+                },
+                {
+                  "lit": "10 min std dev"
+                }
+              ]
+            ],
+            [
+              "know.num",
+              [
+                "know.lookup",
+                [
+                  "transform.nthStr",
+                  [
+                    "know.find",
+                    {
+                      "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+                    },
+                    {
+                      "lit": "time"
+                    }
+                  ],
+                  {
+                    "lit": 2
+                  }
+                ],
+                {
+                  "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+                },
+                {
+                  "lit": "time"
+                },
+                {
+                  "lit": "10 min std dev"
+                }
+              ]
+            ]
+          ],
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+              },
+              {
+                "lit": "time"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-datasets-time-series-with-error-bars-excel-54fe73"
+              },
+              {
+                "lit": "time"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 7,
+      "size": 65,
+      "fit": {
+        "ok": 33,
+        "fired": 33,
+        "rows": 100
+      }
+    },
+    {
       "id": "n-128d6f3c",
       "task": "10-min-std-dev-of-tim-2f50-compare",
       "gen": 10,
@@ -10405,6 +10913,7 @@
     "46fdff2abe5aca7fa848232f3a8c31f76e4a46a928017870ec537920cfb8fe90",
     "946e618fd9cfc23fa2ba1999166527cb09532f5ccdb3b7b5d7f4c4a8eb2e014b",
     "889697f6c34994887b8bc6ca098241b4395ea7b83c848efb6b24dcc851f10f7c",
-    "b0795d9ec8bbee4b06123af02de924a0ace711c0d1a1374205e014fec8b742b2"
+    "b0795d9ec8bbee4b06123af02de924a0ace711c0d1a1374205e014fec8b742b2",
+    "2b18dc0f0682495d9115c2159cb7e89f2ce1b488db47ae54168cb498e1ffed07"
   ]
 }
