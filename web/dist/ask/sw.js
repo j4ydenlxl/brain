@@ -3,7 +3,7 @@
 // fetched at install, LAZY on its first fetch. A POST, anything under /api/ and any URL not listed are never
 // intercepted and never cached; activate deletes every older version's cache.
 'use strict';
-const VERSION = "7babbd157b79dffad9a668fe9c6fd0392eccaeda59b684a604b110831fb1a564";
+const VERSION = "dd3aa69a783d6c6edcc6233e400463bcaf15560e856f868baef474df3aad489b";
 const PREFIX = "dilation-pocket-";
 const CACHE = PREFIX + VERSION;
 const PRECACHE = [
@@ -16,7 +16,7 @@ const PRECACHE = [
   {"url":"/organism/act/converse.mjs","sha256":"4389c43af457157a5c0e593a27c7e63756f285017b8f66b3046210194099c717"},
   {"url":"/organism/act/thread.mjs","sha256":"431a1f2461147b15f471c9c47a6d232b2c874a4f09defa9d55bfb7ea20f7fe62"},
   {"url":"/organism/act/cells-tab.mjs","sha256":"677518a29deb43883caa786ca74a79a39aec2ea33166ee004b20d49121be7ea6"},
-  {"url":"/organism/cells.json","sha256":"924889d83f177f3e1b9b7c71686e527c27fc2e9d4a0a3102e4564ecf86b2e344"},
+  {"url":"/organism/cells.json","sha256":"9b1c0ecbc6092371757a3936e5878051a5688ab05ce0a1ff608b7861f7b3e779"},
   {"url":"/organism/cells/capital-of-direct-g1.mjs","sha256":"7e94693a8f38cf517b2f70dda3ec46c214683d2915f500cb7021de43b7470c47"},
   {"url":"/organism/cells/essay-ocean-salt-direct-g1.mjs","sha256":"f989dd5934c04cf552761fd096512962b0569fd6a7d5703e18c06825211b6407"},
   {"url":"/organism/cells/fragment-direct-g1.mjs","sha256":"d4506f7361b4a45a1ba70a9919b3f92b9864e8f37af4efc1156aa15d8c2578b1"},
@@ -531,10 +531,11 @@ const PRECACHE = [
   {"url":"/organism/cells/car-insurance-premium-6725-smaller-neo-g10.mjs","sha256":"460908f7d01c51877a20c73629657e156c2f228a7281de05b805acbc6233f83e"},
   {"url":"/organism/cells/state-code-of-state-n-73f7-sum-neo-g10.mjs","sha256":"6fae18928b92b1bb340bfd77daf640af7322041e5262e9aa99c29c814335e2ee"},
   {"url":"/organism/cells/fr-tidytuesday-wind-turbine-fb3aeb-30dee5-neo-g10.mjs","sha256":"8d2dbe0e0663b5f2114cb037a26f4a512a1fda54e1f89fc768f7e2350ff1de4e"},
+  {"url":"/organism/cells/fr-data-drinks-d11fc0-spirit-servi-6ca02d-neo-g10.mjs","sha256":"e73f6af0bed2579cf5430bb0e3dfedaf881db1fa7fdd39b0ecbd035c191baa7b"},
   {"url":"/organism/grow/neo-core.mjs","sha256":"6031729fbbe9ae4c3560e6546bd4b193b8a40168142001003ad3e4ed14e092c3"},
   {"url":"/organism/grow/neo-kernel.mjs","sha256":"cf3f50ec7d64d0e159b9738cfca595edde21cd5c71aff3eea9815eb3aad8411e"},
   {"url":"/organism/web/pocket-era.mjs","sha256":"6c7638fd9116fd17e7b11ed6aa5282b30ec1d743f78153f8585ce2b555ef0caa"},
-  {"url":"/organism/era/tasks.json","sha256":"c053871309de63477459a37e261fd99738afd63f32440217e837fc418a7b677f"}
+  {"url":"/organism/era/tasks.json","sha256":"8ec5c0355636b18f3acb834d70339e0a0848b264ea0c50fb37e90f5652b831e9"}
 ];
 const LAZY = [
   {"url":"/organism/era/tasks/10-min-sampled-avg-of-352a-compare.json","sha256":"90514b722f0cff0034559e453c8121e2ad6ecd87be7d82c91e3ccb913288da1e"},
@@ -689,15 +690,25 @@ const LAZY = [
   {"url":"/organism/era/tasks/alpha3-of-name-bce5.json","sha256":"61463e6358352304e47b68920f487aba370475a48e3a5aff5ce80bc6f6984a77"},
   {"url":"/organism/era/tasks/alpha3-of-name-bce5-rev.json","sha256":"a890e895359f63de398ae215e0e5565054991052e4882952723830f2b1d17e88"},
   {"url":"/organism/era/tasks/annual-increase-of-ye-0ec2.json","sha256":"0b0b6cf541f2bbcbe6a6b51aebd1d666b7e301127e6bb4286716aa90635c552d"},
+  {"url":"/organism/era/tasks/annual-increase-of-ye-0ec2-383620.json","sha256":"757b9c157e9f0578cfb1584bbcdf0b5fc0f247341da70d16127510437038c1c3"},
   {"url":"/organism/era/tasks/annual-increase-of-ye-0ec2-compare.json","sha256":"c0c2cf2ceaab4c685328b0d06d38ef5c947f4086409dfcadd58de58409c5bc09"},
+  {"url":"/organism/era/tasks/annual-increase-of-ye-0ec2-compare-383620.json","sha256":"3c8330fd1462435704ff09f069b79cf5a6ec45013fcd95f4ed139bc9405a4f82"},
   {"url":"/organism/era/tasks/annual-increase-of-ye-0ec2-larger.json","sha256":"3551fa2758f6bb10224cf6bb5a2dc4193c4be500140c066ad011cc210be51538"},
+  {"url":"/organism/era/tasks/annual-increase-of-ye-0ec2-larger-383620.json","sha256":"67bb4dbe4fb7a4152a731a11ebf24e6132684733c0987d58c3f728471fa939c4"},
   {"url":"/organism/era/tasks/annual-increase-of-ye-0ec2-smaller.json","sha256":"b6c041f4e2ef98bac890857015addcdae1b6767740731ecb4d329053b7595e86"},
+  {"url":"/organism/era/tasks/annual-increase-of-ye-0ec2-smaller-383620.json","sha256":"13fdf9dbe5dfbc7abd0bd01a4b6059ba87107e078c2295905c64efb87ca43095"},
   {"url":"/organism/era/tasks/annual-increase-of-ye-0ec2-sum.json","sha256":"c004690e37d8f2d0e5a19386d854e5d7db23e6c65d62852824241f939771d2d4"},
+  {"url":"/organism/era/tasks/annual-increase-of-ye-0ec2-sum-383620.json","sha256":"43f1075f489fc03c376dc1805dd2cb10ab2de30f9e7703998cab1e78ecd9c259"},
   {"url":"/organism/era/tasks/annual-increase-of-ye-e31a.json","sha256":"8a42bb4da118b795c4fc496c250352435506d52c9e1d76c746312ad09bd4e3a9"},
+  {"url":"/organism/era/tasks/annual-increase-of-ye-e31a-6362ea.json","sha256":"6801afd304651d19795abd98bb65c14c118846a81263643ded310e457caabc59"},
   {"url":"/organism/era/tasks/annual-increase-of-ye-e31a-compare.json","sha256":"d1329522f2f3c5cb47fc354fbbc3bcff3faf239cf5b1b333cd07b481b109a321"},
+  {"url":"/organism/era/tasks/annual-increase-of-ye-e31a-compare-6362ea.json","sha256":"6e5612bbdecd76d5e890943a64711b4cc2606141b2439653ff7dc65cdfca8abd"},
   {"url":"/organism/era/tasks/annual-increase-of-ye-e31a-larger.json","sha256":"25cdb48dbd44fbaaa02e18b298d3272c922ea50237b2a88ac50b895604a1b0ac"},
+  {"url":"/organism/era/tasks/annual-increase-of-ye-e31a-larger-6362ea.json","sha256":"323b97f59b14e364e40d79d98d4ad65b3d49ecae96ddb822ec401d25283d2666"},
   {"url":"/organism/era/tasks/annual-increase-of-ye-e31a-smaller.json","sha256":"0901776d341cb16c24050fcf7d19bc37a902b8c6595fff781f526818bb04f008"},
+  {"url":"/organism/era/tasks/annual-increase-of-ye-e31a-smaller-6362ea.json","sha256":"5996849c8668547290672423057aeb4bf828a2ce182d136174d397a00f758b01"},
   {"url":"/organism/era/tasks/annual-increase-of-ye-e31a-sum.json","sha256":"b989be54776d092d319fb90c46901a48aa760e6882ac412e68e952807763e100"},
+  {"url":"/organism/era/tasks/annual-increase-of-ye-e31a-sum-6362ea.json","sha256":"b37bc919ea1d285e221131fc96d13fcefb18dc86e951f8e841719554b72fc9d7"},
   {"url":"/organism/era/tasks/apple-frame-of-title-075b.json","sha256":"afc8f945ea3be5f3d0f49abd276d9282ff06aa6b68a20b57146993b4442fbb53"},
   {"url":"/organism/era/tasks/artist-clean-of-song-clea-3b57.json","sha256":"bf7258e81dee9f19d01c90759713e04d0259d500cbfd9838fd0fce802b0651fe"},
   {"url":"/organism/era/tasks/artist-clean-of-song-clea-3b57-rev.json","sha256":"fce7f373bfa95146d5f0b949fd3a4784a7a25b24660014a4766bcd17ca8b260a"},
@@ -776,15 +787,7 @@ const LAZY = [
   {"url":"/organism/era/tasks/ca-los-angeles-of-dat-beeb-larger-4bf80d.json","sha256":"ffea7ce980e55e83ad6fd4dc7d1a63930101b308426d68c9d672d87a3a89139d"},
   {"url":"/organism/era/tasks/ca-los-angeles-of-dat-beeb-smaller.json","sha256":"d468a1d7e2fe949863362fc4197cefe5640f2a76f4db3a0b89b67b76d2efd013"},
   {"url":"/organism/era/tasks/ca-los-angeles-of-dat-beeb-smaller-4bf80d.json","sha256":"5cb0f84e877e5be391bc380896faffc584da5cb44ac341816abbe4b5ba0fb2f1"},
-  {"url":"/organism/era/tasks/ca-los-angeles-of-dat-beeb-sum.json","sha256":"f0779c10ae9563765c4da4cfb99f21f92262a78bdcc4067d4ab0ca006b4b5e92"},
-  {"url":"/organism/era/tasks/ca-los-angeles-of-dat-beeb-sum-4bf80d.json","sha256":"1c84632cb0fa849de8a266bb9a62ec4c2b11269bcf10a8626824942d6b0336c0"},
-  {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252.json","sha256":"d0633f31e4f497a0079104b25458436ce3627e09dfba029d88941c1bf415b1dd"},
-  {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252-c2e83a.json","sha256":"78168815b0c9d5ad5f1a651d8f1ee7cad936e23b18d36197cdb41d0378a56961"},
-  {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252-compare.json","sha256":"f4d79bf0a8f7578b2cd23b70cefea8b89bc41d9174eebf58b2bfcddf1eda6802"},
-  {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252-compare-c2e83a.json","sha256":"cd39340d4174886e71f5d82627e1fbeefa1221289b1bb6cd4a21f46afb91cddf"},
-  {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252-larger.json","sha256":"7f424f0de8c7e3da89dfc2fe96785e28696425c4fca12c81248235ed83942e79"},
-  {"url":"/organism/era/tasks/ca-los-angeles-of-dat-e252-larger-c2e83a.json","sha256":"0c188dd08b3a49f124b7e54d5d465c0c7806cacca6db3f0126d9fc028a8dccaa"},
-  {"url":"/organism/era/tasks/country-of-season-name-499c.json","sha256":"82c54b87c54f49d2a12c98fc14803bae708f4738eb20d321c668daccb8f623d5"}
+  {"url":"/organism/era/tasks/fr-tidytuesday-former-countries-70-29f823.json","sha256":"b22a6958d4d24afc791fd2503ec9b98fb5769f42855076d9badfabcbe0dcdbac"}
 ];
 const BY_URL = new Map(PRECACHE.concat(LAZY).map((f) => [f.url, f]));
 
