@@ -1,0 +1,5359 @@
+{
+  "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+  "generation": 10,
+  "kernel": 2,
+  "at": "2026-12-14T10:32:50.657Z",
+  "stats": {
+    "generated": 200111,
+    "distinct": 59533,
+    "kept": 82,
+    "know": 38,
+    "byFamily": {
+      "know": 3,
+      "transform": 25,
+      "sense": 3,
+      "memory": 44,
+      "aggregate": 7
+    },
+    "bySource": {
+      "enum": 7,
+      "template": 23,
+      "open": 8,
+      "memory": 44
+    },
+    "maxHeight": 7,
+    "devOk": 40,
+    "devN": 40,
+    "ms": 181765,
+    "cellsPerSecond": 1101,
+    "capped": "ms",
+    "packs": [
+      "crypto-tickers",
+      "fr-data-drinks-d11fc0",
+      "fr-tidytuesday-internal-calls-10b0d2"
+    ],
+    "cursor": {
+      "v": 1,
+      "basis": "5d2dd62b0636847f77b63c189533b63f9c78e31aad85159f65702d76c8be598b",
+      "round": 0,
+      "at": 75056,
+      "maxCost": 7,
+      "done": false,
+      "cost": 5,
+      "prim": "iterate.powers",
+      "tpl": 3000
+    }
+  },
+  "cells": [
+    {
+      "id": "n-76c560f8",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "item number",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "servings"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 10,
+      "fit": {
+        "ok": 40,
+        "fired": 40,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-8418c827",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "item number",
+            "negate",
+            "negative",
+            "nth",
+            "opposite",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "servings"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "transform.neg",
+          [
+            "know.num",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-data-drinks-d11fc0"
+                  },
+                  {
+                    "lit": "spirit servings"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              },
+              {
+                "lit": "beer servings"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 12,
+      "fit": {
+        "ok": 40,
+        "fired": 40,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-92d4fec1",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "element",
+            "item number",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "servings"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The beer ",
+            {
+              "slot": 0
+            },
+            " is ",
+            {
+              "slot": 1
+            },
+            "."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 40,
+        "fired": 40,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9b12fd18",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [
+        "n-92d4fec1"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "has",
+            "flood"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The beer ",
+            {
+              "slot": 0
+            },
+            " is ",
+            {
+              "slot": 1
+            },
+            "."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 40,
+        "fired": 40,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-4bcaf57d",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "beer"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "what is the beer servings of 186": "The beer servings of 186 is 71.",
+          "tell me the beer servings of 192": "The beer servings of 192 is 79.",
+          "name the beer servings of 302": "The beer servings of 302 is 93.",
+          "what is the beer servings of 38": "The beer servings of 38 is 56.",
+          "tell me the beer servings of 27": "The beer servings of 27 is 106.",
+          "name the beer servings of 179": "The beer servings of 179 is 21.",
+          "what is the beer servings of 81": "The beer servings of 81 is 224.",
+          "tell me the beer servings of 65": "The beer servings of 65 is 57.",
+          "name the beer servings of 438": "The beer servings of 438 is 199.",
+          "what is the beer servings of 128": "The beer servings of 128 is 102.",
+          "tell me the beer servings of 68": "The beer servings of 68 is 238.",
+          "name the beer servings of 151": "The beer servings of 151 is 127.",
+          "what is the beer servings of 157": "The beer servings of 157 is 284.",
+          "tell me the beer servings of 61": "The beer servings of 61 is 233.",
+          "name the beer servings of 88": "The beer servings of 88 is 251.",
+          "what is the beer servings of 13": "The beer servings of 13 is 8.",
+          "tell me the beer servings of 237": "The beer servings of 237 is 206.",
+          "name the beer servings of 194": "The beer servings of 194 is 224.",
+          "what is the beer servings of 55": "The beer servings of 55 is 20.",
+          "tell me the beer servings of 216": "The beer servings of 216 is 281.",
+          "name the beer servings of 246": "The beer servings of 246 is 124.",
+          "what is the beer servings of 126": "The beer servings of 126 is 219.",
+          "tell me the beer servings of 19": "The beer servings of 19 is 32.",
+          "name the beer servings of 124": "The beer servings of 124 is 130.",
+          "what is the beer servings of 34": "The beer servings of 34 is 21.",
+          "tell me the beer servings of 56": "The beer servings of 56 is 144.",
+          "name the beer servings of 67": "The beer servings of 67 is 194.",
+          "what is the beer servings of 200": "The beer servings of 200 is 188.",
+          "tell me the beer servings of 72": "The beer servings of 72 is 261.",
+          "name the beer servings of 112": "The beer servings of 112 is 133.",
+          "what is the beer servings of 84": "The beer servings of 84 is 295.",
+          "tell me the beer servings of 29": "The beer servings of 29 is 82.",
+          "name the beer servings of 137": "The beer servings of 137 is 93.",
+          "what is the beer servings of 315": "The beer servings of 315 is 171.",
+          "tell me the beer servings of 138": "The beer servings of 138 is 245.",
+          "name the beer servings of 145": "The beer servings of 145 is 245.",
+          "what is the beer servings of 57": "The beer servings of 57 is 217.",
+          "tell me the beer servings of 147": "The beer servings of 147 is 193.",
+          "name the beer servings of 252": "The beer servings of 252 is 231.",
+          "what is the beer servings of 254": "The beer servings of 254 is 0."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 40,
+        "fired": 40,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-11d4d5fc",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "beer"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.after",
+            {
+              "lit": "servings"
+            }
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "of 186": "The beer servings of 186 is 71.",
+          "of 192": "The beer servings of 192 is 79.",
+          "of 302": "The beer servings of 302 is 93.",
+          "of 38": "The beer servings of 38 is 56.",
+          "of 27": "The beer servings of 27 is 106.",
+          "of 179": "The beer servings of 179 is 21.",
+          "of 81": "The beer servings of 81 is 224.",
+          "of 65": "The beer servings of 65 is 57.",
+          "of 438": "The beer servings of 438 is 199.",
+          "of 128": "The beer servings of 128 is 102.",
+          "of 68": "The beer servings of 68 is 238.",
+          "of 151": "The beer servings of 151 is 127.",
+          "of 157": "The beer servings of 157 is 284.",
+          "of 61": "The beer servings of 61 is 233.",
+          "of 88": "The beer servings of 88 is 251.",
+          "of 13": "The beer servings of 13 is 8.",
+          "of 237": "The beer servings of 237 is 206.",
+          "of 194": "The beer servings of 194 is 224.",
+          "of 55": "The beer servings of 55 is 20.",
+          "of 216": "The beer servings of 216 is 281.",
+          "of 246": "The beer servings of 246 is 124.",
+          "of 126": "The beer servings of 126 is 219.",
+          "of 19": "The beer servings of 19 is 32.",
+          "of 124": "The beer servings of 124 is 130.",
+          "of 34": "The beer servings of 34 is 21.",
+          "of 56": "The beer servings of 56 is 144.",
+          "of 67": "The beer servings of 67 is 194.",
+          "of 200": "The beer servings of 200 is 188.",
+          "of 72": "The beer servings of 72 is 261.",
+          "of 112": "The beer servings of 112 is 133.",
+          "of 84": "The beer servings of 84 is 295.",
+          "of 29": "The beer servings of 29 is 82.",
+          "of 137": "The beer servings of 137 is 93.",
+          "of 315": "The beer servings of 315 is 171.",
+          "of 138": "The beer servings of 138 is 245.",
+          "of 145": "The beer servings of 145 is 245.",
+          "of 57": "The beer servings of 57 is 217.",
+          "of 147": "The beer servings of 147 is 193.",
+          "of 252": "The beer servings of 252 is 231.",
+          "of 254": "The beer servings of 254 is 0."
+        }
+      },
+      "height": 3,
+      "size": 4,
+      "fit": {
+        "ok": 40,
+        "fired": 40,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-70116697",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "beer"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.after",
+            {
+              "lit": "beer"
+            }
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "servings of 186": "The beer servings of 186 is 71.",
+          "servings of 192": "The beer servings of 192 is 79.",
+          "servings of 302": "The beer servings of 302 is 93.",
+          "servings of 38": "The beer servings of 38 is 56.",
+          "servings of 27": "The beer servings of 27 is 106.",
+          "servings of 179": "The beer servings of 179 is 21.",
+          "servings of 81": "The beer servings of 81 is 224.",
+          "servings of 65": "The beer servings of 65 is 57.",
+          "servings of 438": "The beer servings of 438 is 199.",
+          "servings of 128": "The beer servings of 128 is 102.",
+          "servings of 68": "The beer servings of 68 is 238.",
+          "servings of 151": "The beer servings of 151 is 127.",
+          "servings of 157": "The beer servings of 157 is 284.",
+          "servings of 61": "The beer servings of 61 is 233.",
+          "servings of 88": "The beer servings of 88 is 251.",
+          "servings of 13": "The beer servings of 13 is 8.",
+          "servings of 237": "The beer servings of 237 is 206.",
+          "servings of 194": "The beer servings of 194 is 224.",
+          "servings of 55": "The beer servings of 55 is 20.",
+          "servings of 216": "The beer servings of 216 is 281.",
+          "servings of 246": "The beer servings of 246 is 124.",
+          "servings of 126": "The beer servings of 126 is 219.",
+          "servings of 19": "The beer servings of 19 is 32.",
+          "servings of 124": "The beer servings of 124 is 130.",
+          "servings of 34": "The beer servings of 34 is 21.",
+          "servings of 56": "The beer servings of 56 is 144.",
+          "servings of 67": "The beer servings of 67 is 194.",
+          "servings of 200": "The beer servings of 200 is 188.",
+          "servings of 72": "The beer servings of 72 is 261.",
+          "servings of 112": "The beer servings of 112 is 133.",
+          "servings of 84": "The beer servings of 84 is 295.",
+          "servings of 29": "The beer servings of 29 is 82.",
+          "servings of 137": "The beer servings of 137 is 93.",
+          "servings of 315": "The beer servings of 315 is 171.",
+          "servings of 138": "The beer servings of 138 is 245.",
+          "servings of 145": "The beer servings of 145 is 245.",
+          "servings of 57": "The beer servings of 57 is 217.",
+          "servings of 147": "The beer servings of 147 is 193.",
+          "servings of 252": "The beer servings of 252 is 231.",
+          "servings of 254": "The beer servings of 254 is 0."
+        }
+      },
+      "height": 3,
+      "size": 4,
+      "fit": {
+        "ok": 40,
+        "fired": 40,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f602bc6e",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "how many",
+            "how many numbers",
+            "item number",
+            "nth",
+            "number of values",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "servings"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "aggregate.count",
+          [
+            "iterate.countdown",
+            [
+              "know.num",
+              [
+                "know.lookup",
+                [
+                  "transform.nthStr",
+                  [
+                    "know.find",
+                    {
+                      "lit": "fr-data-drinks-d11fc0"
+                    },
+                    {
+                      "lit": "spirit servings"
+                    }
+                  ],
+                  {
+                    "lit": 1
+                  }
+                ],
+                {
+                  "lit": "fr-data-drinks-d11fc0"
+                },
+                {
+                  "lit": "spirit servings"
+                },
+                {
+                  "lit": "beer servings"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 7,
+      "size": 13,
+      "fit": {
+        "ok": 39,
+        "fired": 39,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-8156635a",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "is",
+            "item number",
+            "me",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "servings"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.words"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 16,
+      "fit": {
+        "ok": 27,
+        "fired": 27,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-70e961be",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "is",
+            "item number",
+            "me",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "servings"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "render.and",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "crypto ticker"
+            }
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 17,
+      "fit": {
+        "ok": 27,
+        "fired": 27,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-b16e7aea",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "is",
+            "item number",
+            "me",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "servings"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "render.list",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "crypto ticker"
+            }
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 17,
+      "fit": {
+        "ok": 27,
+        "fired": 27,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9f6e08be",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "backwards",
+            "element",
+            "is",
+            "item number",
+            "me",
+            "nth",
+            "position",
+            "reverse",
+            "reverse order",
+            "reversed"
+          ]
+        ],
+        [
+          "has",
+          "servings"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "render.and",
+          [
+            "transform.reverseStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 18,
+      "fit": {
+        "ok": 27,
+        "fired": 27,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-a11ea073",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "backwards",
+            "element",
+            "is",
+            "item number",
+            "me",
+            "nth",
+            "position",
+            "reverse",
+            "reverse order",
+            "reversed"
+          ]
+        ],
+        [
+          "has",
+          "servings"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "render.list",
+          [
+            "transform.reverseStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 18,
+      "fit": {
+        "ok": 27,
+        "fired": 27,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-b123ed66",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "is",
+            "item number",
+            "me",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "servings"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.words"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "render.number",
+          [
+            "know.num",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-data-drinks-d11fc0"
+                  },
+                  {
+                    "lit": "spirit servings"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              },
+              {
+                "lit": "beer servings"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 18,
+      "fit": {
+        "ok": 27,
+        "fired": 27,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-cbd5f4de",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "is",
+            "item number",
+            "me",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "servings"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "crypto ticker"
+            }
+          ],
+          {
+            "lit": 1
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 18,
+      "fit": {
+        "ok": 27,
+        "fired": 27,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d00eae0c",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "is",
+            "item number",
+            "me",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "servings"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.words"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "render.plain",
+          [
+            "know.num",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-data-drinks-d11fc0"
+                  },
+                  {
+                    "lit": "spirit servings"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              },
+              {
+                "lit": "beer servings"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 18,
+      "fit": {
+        "ok": 27,
+        "fired": 27,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-3797fafd",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "camel case",
+            "camelcase",
+            "element",
+            "is",
+            "item number",
+            "lower camel case",
+            "me",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "servings"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.camel",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 19,
+      "fit": {
+        "ok": 27,
+        "fired": 27,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-809f9698",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "class name",
+            "element",
+            "is",
+            "item number",
+            "me",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "upper camel case"
+          ]
+        ],
+        [
+          "has",
+          "servings"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.pascal",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 19,
+      "fit": {
+        "ok": 27,
+        "fired": 27,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-ce9f338b",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "alphabetize the letters",
+            "element",
+            "is",
+            "item number",
+            "letters in order",
+            "me",
+            "nth",
+            "position",
+            "sort the letters"
+          ]
+        ],
+        [
+          "has",
+          "servings"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.sortLetters",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 19,
+      "fit": {
+        "ok": 27,
+        "fired": 27,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d6aa064b",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "beer"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.after",
+            {
+              "lit": "is"
+            }
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "the beer servings of 186": "The beer servings of 186 is 71.",
+          "the beer servings of 38": "The beer servings of 38 is 56.",
+          "the beer servings of 81": "The beer servings of 81 is 224.",
+          "the beer servings of 128": "The beer servings of 128 is 102.",
+          "the beer servings of 157": "The beer servings of 157 is 284.",
+          "the beer servings of 13": "The beer servings of 13 is 8.",
+          "the beer servings of 55": "The beer servings of 55 is 20.",
+          "the beer servings of 126": "The beer servings of 126 is 219.",
+          "the beer servings of 34": "The beer servings of 34 is 21.",
+          "the beer servings of 200": "The beer servings of 200 is 188.",
+          "the beer servings of 84": "The beer servings of 84 is 295.",
+          "the beer servings of 315": "The beer servings of 315 is 171.",
+          "the beer servings of 57": "The beer servings of 57 is 217.",
+          "the beer servings of 254": "The beer servings of 254 is 0."
+        }
+      },
+      "height": 3,
+      "size": 4,
+      "fit": {
+        "ok": 14,
+        "fired": 14,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-8ac866fb",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "item number",
+            "name",
+            "nth",
+            "position"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 15,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-5960a75f",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "item number",
+            "name",
+            "nth",
+            "position"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 16,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-78f13ea9",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "class name",
+            "element",
+            "item number",
+            "name",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "upper camel case"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.pascal",
+          [
+            "sense.wordAt",
+            {
+              "lit": 3
+            }
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 16,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-143366a6",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "item number",
+            "name",
+            "nth",
+            "position"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "render.number",
+          [
+            "know.num",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-data-drinks-d11fc0"
+                  },
+                  {
+                    "lit": "spirit servings"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              },
+              {
+                "lit": "beer servings"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 18,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-2be590c4",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [
+        "n-dc3059df"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "has",
+            "flood"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "crypto ticker"
+            }
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 18,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-76a0d2b8",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "item number",
+            "name",
+            "nth",
+            "position"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "render.plain",
+          [
+            "know.num",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-data-drinks-d11fc0"
+                  },
+                  {
+                    "lit": "spirit servings"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              },
+              {
+                "lit": "beer servings"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 18,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-dc3059df",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "element",
+            "item number",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "crypto ticker"
+            }
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 18,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-42bc2d5b",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [
+        "n-5bd64f95"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "has",
+            "flood"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.camel",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 19,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-5bd64f95",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "camel case",
+            "camelcase",
+            "element",
+            "item number",
+            "lower camel case",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.camel",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 19,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-aeb0d99d",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "class name",
+            "element",
+            "item number",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "upper camel case"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.pascal",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 19,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-cc33bc85",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [
+        "n-aeb0d99d"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "has",
+            "flood"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.pascal",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 19,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-0901bd49",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [
+        "n-af4056ae"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "has",
+            "flood"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "render.list",
+          [
+            "transform.words",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 20,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-78bbbf01",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [
+        "n-f2f4e52e"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "has",
+            "flood"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "render.and",
+          [
+            "transform.words",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 20,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-af4056ae",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "each word",
+            "element",
+            "item number",
+            "nth",
+            "position",
+            "split into words",
+            "words"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "render.list",
+          [
+            "transform.words",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 20,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f2f4e52e",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "each word",
+            "element",
+            "item number",
+            "nth",
+            "position",
+            "split into words",
+            "words"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "render.and",
+          [
+            "transform.words",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 20,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-0bebdc8a",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "delete",
+            "element",
+            "item number",
+            "name",
+            "nth",
+            "position",
+            "remove",
+            "strip out",
+            "without"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.remove",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            {
+              "lit": -1
+            }
+          ],
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "beer"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-data-drinks-d11fc0"
+              },
+              {
+                "lit": "spirit servings"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-data-drinks-d11fc0"
+          },
+          {
+            "lit": "spirit servings"
+          },
+          {
+            "lit": "beer servings"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 24,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-a38396db",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "add the digits",
+            "digit sum",
+            "from base",
+            "from binary",
+            "from hex",
+            "in decimal",
+            "is",
+            "item number",
+            "nth",
+            "position",
+            "sum of the digits",
+            "to decimal"
+          ]
+        ],
+        [
+          "has",
+          "beer"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "aggregate.digitSum",
+          [
+            "compute.fromBase",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "sense.first"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-633e1b9d",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [
+        "n-c3e1350f"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "1074",
+              "18820812",
+              "1942",
+              "19420531",
+              "2024",
+              "20240307",
+              "20240406",
+              "20240714",
+              "20240804",
+              "20240824",
+              "20240930",
+              "20241109",
+              "2241",
+              "3ipm101304",
+              "546",
+              "add",
+              "agency",
+              "alias",
+              "alpha3",
+              "angeles",
+              "author",
+              "birth",
+              "birthdate",
+              "bois",
+              "bound",
+              "bureau",
+              "burned",
+              "carriages",
+              "cb",
+              "charges",
+              "cincinatti",
+              "city",
+              "close",
+              "comment",
+              "country",
+              "court",
+              "csiro",
+              "current",
+              "date",
+              "death",
+              "deathdate",
+              "degreez",
+              "discovered",
+              "dividend",
+              "division",
+              "eclipses",
+              "ee317",
+              "emissions",
+              "end",
+              "etf",
+              "expectancy",
+              "feb",
+              "forename",
+              "former",
+              "fuel",
+              "glob",
+              "glucose",
+              "gmsl",
+              "gold",
+              "greater",
+              "hectare",
+              "high",
+              "howard239",
+              "id",
+              "increase",
+              "indicator",
+              "international",
+              "irma",
+              "j2000",
+              "jan",
+              "km",
+              "labor",
+              "larger",
+              "latitude",
+              "lbs",
+              "legal",
+              "lesser",
+              "location",
+              "longitude",
+              "makes",
+              "match",
+              "mauna",
+              "mean",
+              "media",
+              "mk802",
+              "n",
+              "national",
+              "nationality",
+              "ncumul",
+              "nhem",
+              "nickname",
+              "number",
+              "observations",
+              "odi",
+              "open",
+              "opendate",
+              "opened",
+              "package",
+              "passenger",
+              "pc",
+              "phoenix",
+              "phrase",
+              "price",
+              "primary",
+              "programme",
+              "published",
+              "rank",
+              "rate",
+              "s",
+              "smaller",
+              "solid",
+              "sp500",
+              "spirit",
+              "state",
+              "station",
+              "steam",
+              "strstate",
+              "substitute",
+              "sucountry",
+              "sum",
+              "suname",
+              "sutype",
+              "tags",
+              "temp",
+              "time",
+              "title",
+              "total",
+              "type",
+              "uncertainty",
+              "usd",
+              "version",
+              "versus",
+              "w",
+              "week",
+              "wreck",
+              "yarn",
+              "year"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "aggregate.max",
+          [
+            "compute.primesUpTo",
+            [
+              "know.num",
+              [
+                "know.lookup",
+                [
+                  "transform.nthStr",
+                  [
+                    "know.find",
+                    {
+                      "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                    },
+                    {
+                      "lit": "n total"
+                    }
+                  ],
+                  {
+                    "lit": 1
+                  }
+                ],
+                {
+                  "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                },
+                {
+                  "lit": "n total"
+                },
+                {
+                  "lit": "n unique"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 7,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-c1782212",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "add the digits",
+            "area of a circle",
+            "area with radius",
+            "beer",
+            "circle area",
+            "digit sum",
+            "element",
+            "item number",
+            "nth",
+            "position",
+            "sum of the digits"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "aggregate.digitSum",
+          [
+            "compute.circleArea",
+            [
+              "know.num",
+              [
+                "know.lookup",
+                [
+                  "transform.nthStr",
+                  [
+                    "know.find",
+                    {
+                      "lit": "fr-data-drinks-d11fc0"
+                    },
+                    {
+                      "lit": "spirit servings"
+                    }
+                  ],
+                  {
+                    "lit": 1
+                  }
+                ],
+                {
+                  "lit": "fr-data-drinks-d11fc0"
+                },
+                {
+                  "lit": "spirit servings"
+                },
+                {
+                  "lit": "beer servings"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 7,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-c3e1350f",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "biggest",
+            "element",
+            "greatest",
+            "highest",
+            "item number",
+            "largest",
+            "maximum",
+            "nth",
+            "position",
+            "prime numbers less than",
+            "primes below",
+            "primes under",
+            "primes up to"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "aggregate.max",
+          [
+            "compute.primesUpTo",
+            [
+              "know.num",
+              [
+                "know.lookup",
+                [
+                  "transform.nthStr",
+                  [
+                    "know.find",
+                    {
+                      "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                    },
+                    {
+                      "lit": "n total"
+                    }
+                  ],
+                  {
+                    "lit": 1
+                  }
+                ],
+                {
+                  "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                },
+                {
+                  "lit": "n total"
+                },
+                {
+                  "lit": "n unique"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 7,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d0a161be",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "add the digits",
+            "digit sum",
+            "is",
+            "item number",
+            "nth",
+            "position",
+            "root of",
+            "sqrt",
+            "square root",
+            "sum of the digits"
+          ]
+        ],
+        [
+          "has",
+          "beer"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "aggregate.digitSum",
+          [
+            "compute.sqrt",
+            [
+              "know.num",
+              [
+                "know.lookup",
+                [
+                  "transform.nthStr",
+                  [
+                    "know.find",
+                    {
+                      "lit": "fr-data-drinks-d11fc0"
+                    },
+                    {
+                      "lit": "spirit servings"
+                    }
+                  ],
+                  {
+                    "lit": 1
+                  }
+                ],
+                {
+                  "lit": "fr-data-drinks-d11fc0"
+                },
+                {
+                  "lit": "spirit servings"
+                },
+                {
+                  "lit": "beer servings"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 7,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f2e19aa9",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [
+        "n-c1782212"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "charges",
+              "country",
+              "date",
+              "deathdate",
+              "phoenix"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "aggregate.digitSum",
+          [
+            "compute.circleArea",
+            [
+              "know.num",
+              [
+                "know.lookup",
+                [
+                  "transform.nthStr",
+                  [
+                    "know.find",
+                    {
+                      "lit": "fr-data-drinks-d11fc0"
+                    },
+                    {
+                      "lit": "spirit servings"
+                    }
+                  ],
+                  {
+                    "lit": 1
+                  }
+                ],
+                {
+                  "lit": "fr-data-drinks-d11fc0"
+                },
+                {
+                  "lit": "spirit servings"
+                },
+                {
+                  "lit": "beer servings"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 7,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-00b604ed",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "name",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "name the beer servings of 179": "The beer servings of 179 is 21."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-10f8ccf8",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "tell me the beer servings of 68": "The beer servings of 68 is 238."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-1492c622",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "what is the beer servings of 128": "The beer servings of 128 is 102."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-268f3dcf",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "what is the beer servings of 84": "The beer servings of 84 is 295."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-3a024cb1",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "tell me the beer servings of 19": "The beer servings of 19 is 32."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-3a8289f8",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "tell me the beer servings of 56": "The beer servings of 56 is 144."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-43067d1f",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "what is the beer servings of 38": "The beer servings of 38 is 56."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-447c00d6",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "tell me the beer servings of 72": "The beer servings of 72 is 261."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-511a0231",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "name",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "name the beer servings of 151": "The beer servings of 151 is 127."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-52d8ee96",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "what is the beer servings of 157": "The beer servings of 157 is 284."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-52fce392",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "tell me the beer servings of 192": "The beer servings of 192 is 79."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-5f8f49ca",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "tell me the beer servings of 147": "The beer servings of 147 is 193."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-64a2ede7",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "tell me the beer servings of 138": "The beer servings of 138 is 245."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-65ac9aee",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "tell me the beer servings of 65": "The beer servings of 65 is 57."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-6d51fd2f",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "tell me the beer servings of 27": "The beer servings of 27 is 106."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-761e8360",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "what is the beer servings of 57": "The beer servings of 57 is 217."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-7943baae",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "what is the beer servings of 34": "The beer servings of 34 is 21."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-79b1471a",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "what is the beer servings of 81": "The beer servings of 81 is 224."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-7cd4d828",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "what is the beer servings of 315": "The beer servings of 315 is 171."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-80459f76",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "name",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "name the beer servings of 145": "The beer servings of 145 is 245."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-8da9b841",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "name",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "name the beer servings of 438": "The beer servings of 438 is 199."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-90221273",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "what is the beer servings of 186": "The beer servings of 186 is 71."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-935b9f8a",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "name",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "name the beer servings of 246": "The beer servings of 246 is 124."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-971d15dd",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "what is the beer servings of 200": "The beer servings of 200 is 188."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9734de53",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "what is the beer servings of 13": "The beer servings of 13 is 8."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-a065fcdc",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "name",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "name the beer servings of 112": "The beer servings of 112 is 133."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-a248594b",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "name",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "name the beer servings of 124": "The beer servings of 124 is 130."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-a318da82",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "name",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "name the beer servings of 67": "The beer servings of 67 is 194."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-a8cb1c71",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "what is the beer servings of 55": "The beer servings of 55 is 20."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-af235cbe",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "name",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "name the beer servings of 194": "The beer servings of 194 is 224."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-b660d627",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "what is the beer servings of 126": "The beer servings of 126 is 219."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-c283dc85",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "tell me the beer servings of 216": "The beer servings of 216 is 281."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-c59069cd",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "tell me the beer servings of 61": "The beer servings of 61 is 233."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-cfdfb6b0",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "name",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "name the beer servings of 88": "The beer servings of 88 is 251."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d1bc012a",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "name",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "name the beer servings of 302": "The beer servings of 302 is 93."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-dc1779e9",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "what is the beer servings of 254": "The beer servings of 254 is 0."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-dc4adc20",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "tell me the beer servings of 237": "The beer servings of 237 is 206."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-e440c095",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "name",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "name the beer servings of 137": "The beer servings of 137 is 93."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f0753714",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "tell me the beer servings of 29": "The beer servings of 29 is 82."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f0c0224f",
+      "task": "fr-data-drinks-d11fc0-spirit-servi-6ca02d",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "beer",
+            "name",
+            "servings"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.lookup",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "name the beer servings of 252": "The beer servings of 252 is 231."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    }
+  ],
+  "stages": [
+    "d945a861d5ec0d46b2a2b7eee4719bcdb30821d336e7364cf9ce52e40291483e"
+  ]
+}
