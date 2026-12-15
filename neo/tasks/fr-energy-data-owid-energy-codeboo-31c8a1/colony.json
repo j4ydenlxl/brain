@@ -2,27 +2,30 @@
   "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
   "generation": 10,
   "kernel": 2,
-  "at": "2026-11-17T12:07:53.282Z",
+  "at": "2026-12-15T00:21:31.453Z",
   "stats": {
-    "generated": 200009,
-    "distinct": 117705,
-    "kept": 439,
-    "know": 203,
+    "generated": 200120,
+    "distinct": 115712,
+    "kept": 520,
+    "know": 259,
     "byFamily": {
-      "transform": 336,
-      "sense": 34,
-      "memory": 65,
-      "know": 4
+      "transform": 334,
+      "sense": 110,
+      "memory": 66,
+      "know": 9,
+      "aggregate": 1
     },
     "bySource": {
-      "parent": 380,
-      "enum": 59
+      "parent": 417,
+      "template": 82,
+      "enum": 20,
+      "memory": 1
     },
     "maxHeight": 5,
     "devOk": 40,
     "devN": 40,
-    "ms": 210976,
-    "cellsPerSecond": 948,
+    "ms": 228208,
+    "cellsPerSecond": 877,
     "capped": null,
     "packs": [
       "crypto-tickers",
@@ -31,14 +34,14 @@
     ],
     "cursor": {
       "v": 1,
-      "basis": "a0826a0b1bc73c8fa1c2a57ad0a5592d8f1f0eea10992631dcfd45fe3ff9e745",
+      "basis": "2efd264d791e285797b4d5bd35d556f687d09bac81dc049f0d067435f5edcc3f",
       "round": 0,
-      "at": 71917,
+      "at": 75072,
       "maxCost": 7,
       "done": false,
-      "cost": 6,
-      "prim": "transform.div",
-      "tpl": 1986
+      "cost": 5,
+      "prim": "aggregate.sampleStdev",
+      "tpl": 3000
     }
   },
   "cells": [
@@ -2214,6 +2217,58 @@
       }
     },
     {
+      "id": "n-af9675d1",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "generated"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "for"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "title"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of total electricity produced in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 2,
+      "size": 4,
+      "fit": {
+        "ok": 5,
+        "fired": 5,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-6162068e",
       "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
       "gen": 10,
@@ -3183,6 +3238,231 @@
       "mem": null,
       "height": 4,
       "size": 8,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9b6ef54b",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "person"
+        ],
+        [
+          "has",
+          "bioenergy"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "title"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured in kilowatt-hours ",
+            {
+              "slot": 1
+            },
+            " ",
+            {
+              "slot": 2
+            },
+            ".."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.longest",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "crypto ticker"
+            }
+          ]
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 9,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-a22380a9",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "person"
+        ],
+        [
+          "has",
+          "bioenergy"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "title"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured in kilowatt-hours ",
+            {
+              "slot": 1
+            },
+            " ",
+            {
+              "slot": 2
+            },
+            ".."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "crypto ticker"
+            }
+          ],
+          {
+            "lit": 1
+          }
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 10,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-8550dd6e",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "per"
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "gas"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured in kilowatt-hours ",
+            {
+              "slot": 2
+            },
+            " person.."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "crypto ticker"
+            }
+          ],
+          {
+            "lit": -1
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 11,
       "fit": {
         "ok": 3,
         "fired": 3,
@@ -5790,6 +6070,65 @@
       }
     },
     {
+      "id": "n-37e4be66",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "per"
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "gas"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured in kilowatt-hours per person.."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 2,
+      "size": 6,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-3480c7c1",
       "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
       "gen": 10,
@@ -7775,6 +8114,526 @@
       }
     },
     {
+      "id": "n-1180ad3c",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "code",
+            "element",
+            "item number",
+            "nth",
+            "position",
+            "year"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is ",
+            {
+              "slot": 1
+            },
+            "."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-energy-data-owid-energy-codebook-18744a"
+              },
+              {
+                "lit": "column"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-energy-data-owid-energy-codebook-18744a"
+          },
+          {
+            "lit": "column"
+          },
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-604eeeaf",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "per"
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "consumption"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured in kilowatt-hours ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            ".."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "crypto ticker"
+            }
+          ],
+          {
+            "lit": -1
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.lastWord"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-649107cd",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "per"
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "consumption"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured in kilowatt-hours ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            ".."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.pascal",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            {
+              "lit": -1
+            }
+          ]
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-7a020f0b",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "per"
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "consumption"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured in kilowatt-hours ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            ".."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.camel",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            {
+              "lit": -1
+            }
+          ]
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9007dcee",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "per"
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "consumption"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured in kilowatt-hours ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            ".."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "crypto ticker"
+            }
+          ],
+          {
+            "lit": -1
+          }
+        ],
+        [
+          "transform.camel",
+          [
+            "sense.lastWord"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9240d459",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "per"
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "consumption"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured in kilowatt-hours ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            ".."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "crypto ticker"
+            }
+          ],
+          {
+            "lit": -1
+          }
+        ],
+        [
+          "transform.upper",
+          [
+            "sense.lastWord"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-94401590",
       "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
       "gen": 10,
@@ -8027,6 +8886,94 @@
         ],
         [
           "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-fdafda05",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "per"
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "consumption"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured in kilowatt-hours ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            ".."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "crypto ticker"
+            }
+          ],
+          {
+            "lit": -1
+          }
+        ],
+        [
+          "transform.pascal",
+          [
+            "sense.lastWord"
+          ]
         ]
       ],
       "mem": null,
@@ -8767,6 +9714,97 @@
       }
     },
     {
+      "id": "n-a01a8d03",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "per"
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "consumption"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured in kilowatt-hours ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            ".."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "render.and",
+          [
+            "transform.words",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 14,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-a1863963",
       "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
       "gen": 10,
@@ -8850,6 +9888,188 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 14,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-a76addd2",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "per"
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "consumption"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured in kilowatt-hours ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            ".."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "crypto ticker"
+            }
+          ],
+          {
+            "lit": -1
+          }
+        ],
+        [
+          "render.and",
+          [
+            "transform.words",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 14,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-af3cfe47",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "per"
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "consumption"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured in kilowatt-hours ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            ".."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "crypto ticker"
+            }
+          ],
+          {
+            "lit": -1
+          }
+        ],
+        [
+          "render.list",
+          [
+            "transform.words",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
       "size": 14,
       "fit": {
         "ok": 2,
@@ -9032,6 +10252,97 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 14,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d485c842",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "per"
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "consumption"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured in kilowatt-hours ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            ".."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "render.list",
+          [
+            "transform.words",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 14,
       "fit": {
         "ok": 2,
@@ -11794,6 +13105,117 @@
       }
     },
     {
+      "id": "n-b31c2b9e",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "percentage"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Figures are based on gross generation and do not account for cross-border electricity supply.."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 2,
+      "size": 6,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-e372a4d5",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "name"
+        ],
+        [
+          "has",
+          "primary"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "comes"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured in terawatt-hours, using the substitution method.."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 2,
+      "size": 6,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-2c2a0c0a",
       "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
       "gen": 10,
@@ -11841,6 +13263,72 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 7,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-3a5b3df7",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "per"
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "consumption"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured in kilowatt-hours per ",
+            {
+              "slot": 2
+            },
+            ".."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 2,
       "size": 7,
       "fit": {
         "ok": 2,
@@ -11976,6 +13464,58 @@
       "fit": {
         "ok": 2,
         "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-01911aec",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "year"
+        ],
+        [
+          "has",
+          "description"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description of Year is ",
+            {
+              "slot": 0
+            },
+            " of observation.."
+          ]
+        },
+        [
+          "render.list",
+          [
+            "know.find",
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
         "rows": 40
       }
     },
@@ -12410,6 +13950,64 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-930eb009",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "year"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is ",
+            {
+              "slot": 1
+            },
+            " of observation.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "render.and",
+          [
+            "know.find",
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
       "size": 8,
       "fit": {
         "ok": 1,
@@ -12916,6 +14514,73 @@
       }
     },
     {
+      "id": "n-3f26500b",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "item number",
+            "nth",
+            "position",
+            "year"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is ",
+            {
+              "slot": 1
+            },
+            " of observation.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            }
+          ],
+          {
+            "lit": 1
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-851dcf67",
       "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
       "gen": 10,
@@ -12979,6 +14644,1119 @@
       "mem": null,
       "height": 3,
       "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f2d75387",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "element",
+            "item number",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of the total ",
+            {
+              "slot": 1
+            },
+            " energy, using the substitution method.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "cryptocurrency"
+            }
+          ],
+          {
+            "lit": -1
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-0fe046b4",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of the total ",
+            {
+              "slot": 1
+            },
+            " energy, using the substitution method.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": -1
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-1e2cd250",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "item number",
+            "lower case",
+            "lowercase",
+            "nth",
+            "position",
+            "small letters",
+            "year"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is ",
+            {
+              "slot": 1
+            },
+            " of observation.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.lower",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-energy-data-owid-energy-codebook-18744a"
+              },
+              {
+                "lit": "title"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-910eb706",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "total"
+          ]
+        ],
+        [
+          "has",
+          "description"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description of Total electricity generation as share of primary energy is Measured as a percentage of ",
+            {
+              "slot": 0
+            },
+            ", direct ",
+            {
+              "slot": 1
+            },
+            " ",
+            {
+              "slot": 2
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "cryptocurrency"
+            }
+          ],
+          {
+            "lit": 1
+          }
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9e884170",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "item number",
+            "nth",
+            "position",
+            "total"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of total, direct ",
+            {
+              "slot": 1
+            },
+            " ",
+            {
+              "slot": 2
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "cryptocurrency"
+            }
+          ],
+          {
+            "lit": 1
+          }
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d70783e1",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "class name",
+            "element",
+            "item number",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "upper camel case"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of the total ",
+            {
+              "slot": 1
+            },
+            " energy, using the substitution method.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.pascal",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": -1
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f0245bcc",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "camel case",
+            "camelcase",
+            "element",
+            "item number",
+            "lower camel case",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of the total ",
+            {
+              "slot": 1
+            },
+            " energy, using the substitution method.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.camel",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": -1
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-fee8432a",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case",
+            "year"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is ",
+            {
+              "slot": 1
+            },
+            " of observation.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-energy-data-owid-energy-codebook-18744a"
+              },
+              {
+                "lit": "title"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-16f45436",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "element",
+            "item number",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured as a percentage of the total ",
+            {
+              "slot": 2
+            },
+            " energy, using the substitution method.."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "cryptocurrency"
+            }
+          ],
+          {
+            "lit": 1
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 11,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-250d7a6e",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "total"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct ",
+            {
+              "slot": 2
+            },
+            " energy consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "cryptocurrency"
+            }
+          ],
+          {
+            "lit": 1
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 11,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-289b53ce",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "coal",
+            "item number",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "description"
+        ],
+        [
+          "has",
+          "electricity"
+        ],
+        [
+          "words<=",
+          9
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description of Electricity generation from coal is ",
+            {
+              "slot": 0
+            },
+            "."
+          ]
+        },
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-energy-data-owid-energy-codebook-18744a"
+              },
+              {
+                "lit": "title"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-energy-data-owid-energy-codebook-18744a"
+          },
+          {
+            "lit": "title"
+          },
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 11,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-381d320a",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "item number",
+            "lowcarbon",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "description"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description of Primary energy consumption from low-carbon sources is ",
+            {
+              "slot": 0
+            },
+            "."
+          ]
+        },
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-energy-data-owid-energy-codebook-18744a"
+              },
+              {
+                "lit": "title"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-energy-data-owid-energy-codebook-18744a"
+          },
+          {
+            "lit": "title"
+          },
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 11,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-3a26801e",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "code",
+            "item number",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "description"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description of ISO code is ",
+            {
+              "slot": 0
+            },
+            "."
+          ]
+        },
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-energy-data-owid-energy-codebook-18744a"
+              },
+              {
+                "lit": "title"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-energy-data-owid-energy-codebook-18744a"
+          },
+          {
+            "lit": "title"
+          },
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 11,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-815628af",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuel",
+            "item number",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "description"
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description of Annual percentage change in biofuel consumption is ",
+            {
+              "slot": 0
+            },
+            "."
+          ]
+        },
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-energy-data-owid-energy-codebook-18744a"
+              },
+              {
+                "lit": "title"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-energy-data-owid-energy-codebook-18744a"
+          },
+          {
+            "lit": "title"
+          },
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 11,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-a2e26f78",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "element",
+            "item number",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured as a percentage of the total ",
+            {
+              "slot": 2
+            },
+            " energy, using the substitution method.."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "cryptocurrency"
+            }
+          ],
+          {
+            "lit": -1
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 11,
       "fit": {
         "ok": 1,
         "fired": 1,
@@ -13210,6 +15988,89 @@
       "mem": null,
       "height": 3,
       "size": 11,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-262b2ce9",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured as a percentage of the total ",
+            {
+              "slot": 2
+            },
+            " energy, using the substitution method.."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 12,
       "fit": {
         "ok": 1,
         "fired": 1,
@@ -13598,6 +16459,173 @@
       }
     },
     {
+      "id": "n-5742f6a9",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "class name",
+            "element",
+            "item number",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "upper camel case"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured as a percentage of the total ",
+            {
+              "slot": 2
+            },
+            " energy, using the substitution method.."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.pascal",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": -1
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 12,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-5c25c249",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "camel case",
+            "camelcase",
+            "element",
+            "item number",
+            "lower camel case",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured as a percentage of the total ",
+            {
+              "slot": 2
+            },
+            " energy, using the substitution method.."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.camel",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": -1
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 12,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-8bc9cccd",
       "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
       "gen": 10,
@@ -13670,6 +16698,256 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 12,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-8d849125",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured as a percentage of the total ",
+            {
+              "slot": 2
+            },
+            " energy, using the substitution method.."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": -1
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 12,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-8eb9a1db",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "class name",
+            "element",
+            "item number",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "upper camel case"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured as a percentage of the total ",
+            {
+              "slot": 2
+            },
+            " energy, using the substitution method.."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.pascal",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 12,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-8ee7b779",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "camel case",
+            "camelcase",
+            "element",
+            "item number",
+            "lower camel case",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured as a percentage of the total ",
+            {
+              "slot": 2
+            },
+            " energy, using the substitution method.."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.camel",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
       "size": 12,
       "fit": {
         "ok": 1,
@@ -13928,6 +17206,640 @@
       }
     },
     {
+      "id": "n-cad0eb56",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "total"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "cryptocurrency"
+            }
+          ],
+          {
+            "lit": 1
+          }
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 12,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-e1818f2f",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "total"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "cryptocurrency"
+            }
+          ],
+          {
+            "lit": -1
+          }
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 12,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f68b61b8",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "all caps",
+            "biofuels",
+            "capital letters",
+            "capitals",
+            "element",
+            "item number",
+            "nth",
+            "position",
+            "upper case",
+            "uppercase"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured as a percentage of the total ",
+            {
+              "slot": 2
+            },
+            " energy, using the substitution method.."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.upper",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 12,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-0ea52d84",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "swap case",
+            "toggle case",
+            "total"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": -1
+            }
+          ]
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-168269b2",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "class name",
+            "element",
+            "item number",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "total",
+            "upper camel case"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.pascal",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": -1
+            }
+          ]
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-1e07c604",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "all caps",
+            "capital letters",
+            "capitals",
+            "element",
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "total",
+            "upper case",
+            "uppercase"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "cryptocurrency"
+            }
+          ],
+          {
+            "lit": 1
+          }
+        ],
+        [
+          "transform.upper",
+          [
+            "sense.lastWord"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-1fa71e03",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "camel case",
+            "camelcase",
+            "element",
+            "item number",
+            "lower camel case",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "total"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.camel",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": -1
+            }
+          ]
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-44fc605e",
       "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
       "gen": 10,
@@ -14002,6 +17914,88 @@
               "lit": 1
             }
           ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-53476e36",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "item number",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "has",
+          "description"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " of Share of primary energy consumption that comes from biofuels is ",
+            {
+              "slot": 1
+            },
+            "."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-energy-data-owid-energy-codebook-18744a"
+              },
+              {
+                "lit": "title"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-energy-data-owid-energy-codebook-18744a"
+          },
+          {
+            "lit": "title"
+          },
+          {
+            "lit": "description"
+          }
         ]
       ],
       "mem": null,
@@ -14101,6 +18095,193 @@
       }
     },
     {
+      "id": "n-866185c4",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "class name",
+            "element",
+            "item number",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "total",
+            "upper camel case"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "cryptocurrency"
+            }
+          ],
+          {
+            "lit": 1
+          }
+        ],
+        [
+          "transform.pascal",
+          [
+            "sense.lastWord"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-90481366",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "swap case",
+            "toggle case",
+            "total"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-9123b832",
       "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
       "gen": 10,
@@ -14188,6 +18369,193 @@
       }
     },
     {
+      "id": "n-9cb9932f",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "class name",
+            "element",
+            "item number",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "total",
+            "upper camel case"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.pascal",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-b23f5c50",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "camel case",
+            "camelcase",
+            "element",
+            "item number",
+            "lower camel case",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "total"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "cryptocurrency"
+            }
+          ],
+          {
+            "lit": 1
+          }
+        ],
+        [
+          "transform.camel",
+          [
+            "sense.lastWord"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-c2d0ee2e",
       "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
       "gen": 10,
@@ -14262,6 +18630,365 @@
               "lit": 1
             }
           ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-cb2c350d",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "all caps",
+            "capital letters",
+            "capitals",
+            "element",
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "total",
+            "upper case",
+            "uppercase"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.upper",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-cbbf5ce1",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "swap case",
+            "toggle case",
+            "total"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "cryptocurrency"
+            }
+          ],
+          {
+            "lit": 1
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.lastWord"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-da006416",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "emissions",
+            "item number",
+            "nth",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " of Lifecycle emissions from electricity generation is ",
+            {
+              "slot": 1
+            },
+            "."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "know.lookup",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-energy-data-owid-energy-codebook-18744a"
+              },
+              {
+                "lit": "title"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          {
+            "lit": "fr-energy-data-owid-energy-codebook-18744a"
+          },
+          {
+            "lit": "title"
+          },
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f116876e",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "camel case",
+            "camelcase",
+            "element",
+            "item number",
+            "lower camel case",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "total"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.camel",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ],
+        [
+          "sense.lastWord"
         ]
       ],
       "mem": null,
@@ -14695,6 +19422,196 @@
           {
             "lit": "description"
           }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9bace2df",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "each word",
+            "element",
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split into words",
+            "total"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "cryptocurrency"
+            }
+          ],
+          {
+            "lit": 1
+          }
+        ],
+        [
+          "render.list",
+          [
+            "transform.words",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9d1fdd6c",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "each word",
+            "element",
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split into words",
+            "total"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "transform.nthStr",
+          [
+            "know.find",
+            {
+              "lit": "crypto-tickers"
+            },
+            {
+              "lit": "cryptocurrency"
+            }
+          ],
+          {
+            "lit": 1
+          }
+        ],
+        [
+          "render.and",
+          [
+            "transform.words",
+            [
+              "sense.lastWord"
+            ]
+          ]
         ]
       ],
       "mem": null,
@@ -20123,6 +25040,49 @@
       }
     },
     {
+      "id": "n-2804e46b",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "demand"
+        ],
+        [
+          "words>=",
+          13
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description of Net electricity imports as a share of demand is Electricity imports minus exports, measured as a percentage of total electricity ",
+            {
+              "slot": 0
+            },
+            " in the country or region.."
+          ]
+        },
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 2,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-29db590d",
       "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
       "gen": 10,
@@ -21530,6 +26490,858 @@
       }
     },
     {
+      "id": "n-0a709fdc",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "lowcarbon"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured in terawatt-hours, using the substitution method.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 2,
+      "size": 4,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-449be7eb",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "coal"
+        ],
+        [
+          "has",
+          "electricity"
+        ],
+        [
+          "words<=",
+          9
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured in terawatt-hours.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 2,
+      "size": 4,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9d6d3307",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "code"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is ISO 3166-1 alpha-3 three-letter country codes.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 2,
+      "size": 4,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-dec734f7",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "biofuel"
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Includes biogasoline (such as ethanol) and biodiesel. Volumes have been adjusted for energy content.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 2,
+      "size": 4,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f3a7b967",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "year"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Year of observation.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 2,
+      "size": 4,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f7c76f42",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "demand"
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Electricity imports minus exports, measured as a percentage of total electricity demand in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 2,
+      "size": 4,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-48cc8f65",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "year"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is ",
+            {
+              "slot": 1
+            },
+            " of observation.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 2,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-af7ad59e",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "demand"
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Electricity imports minus exports, measured as a percentage of total electricity ",
+            {
+              "slot": 1
+            },
+            " in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 2,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-27a4ddd8",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "demand",
+            "invert case",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Electricity imports minus exports, measured as a percentage of total electricity ",
+            {
+              "slot": 1
+            },
+            " in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.lastWord"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-3dbdd9ac",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "camel case",
+            "camelcase",
+            "demand",
+            "lower camel case"
+          ]
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Electricity imports minus exports, measured as a percentage of total electricity ",
+            {
+              "slot": 1
+            },
+            " in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.camel",
+          [
+            "sense.lastWord"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-53ef185f",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "class name",
+            "demand",
+            "pascal case",
+            "pascalcase",
+            "upper camel case"
+          ]
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Electricity imports minus exports, measured as a percentage of total electricity ",
+            {
+              "slot": 1
+            },
+            " in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.pascal",
+          [
+            "sense.lastWord"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-5a0da9b9",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "biofuels"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured as a percentage of the total primary energy, using the substitution method.."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 2,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-5aa0fe37",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "camel case",
+            "camelcase",
+            "lower camel case",
+            "year"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is ",
+            {
+              "slot": 1
+            },
+            " of observation.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.camel",
+          [
+            "sense.lastWord"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-72d579b9",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "class name",
+            "pascal case",
+            "pascalcase",
+            "upper camel case",
+            "year"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is ",
+            {
+              "slot": 1
+            },
+            " of observation.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.pascal",
+          [
+            "sense.lastWord"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9d3bd832",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "emissions"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured in megatonnes of CO₂ equivalents.."
+          ]
+        },
+        [
+          "sense.wordAt",
+          {
+            "lit": 3
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 2,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-e1afecbd",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "all caps",
+            "capital letters",
+            "capitals",
+            "demand",
+            "upper case",
+            "uppercase"
+          ]
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Electricity imports minus exports, measured as a percentage of total electricity ",
+            {
+              "slot": 1
+            },
+            " in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.upper",
+          [
+            "sense.lastWord"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-e8277379",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "has",
+          "year"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is ",
+            {
+              "slot": 1
+            },
+            " of observation.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "of"
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 2,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-08ba8329",
       "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
       "gen": 10,
@@ -22203,6 +28015,74 @@
       }
     },
     {
+      "id": "n-acb2de6e",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "total"
+          ]
+        ],
+        [
+          "has",
+          "as"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Measured as a percentage of ",
+            {
+              "slot": 1
+            },
+            ", direct primary ",
+            {
+              "slot": 2
+            },
+            " consumption in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "aggregate.shortest",
+          [
+            "sense.content"
+          ]
+        ],
+        [
+          "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 7,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-bb0eb683",
       "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
       "gen": 10,
@@ -22315,6 +28195,124 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 7,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-bec630e7",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "demand",
+            "each word",
+            "split into words"
+          ]
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Electricity imports minus exports, measured as a percentage of total electricity ",
+            {
+              "slot": 1
+            },
+            " in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "render.and",
+          [
+            "transform.words",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-c05c2487",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "demand",
+            "each word",
+            "split into words"
+          ]
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The description ",
+            {
+              "slot": 0
+            },
+            " is Electricity imports minus exports, measured as a percentage of total electricity ",
+            {
+              "slot": 1
+            },
+            " in the country or region.."
+          ]
+        },
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "render.list",
+          [
+            "transform.words",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
       "size": 7,
       "fit": {
         "ok": 1,
@@ -31477,98 +37475,6 @@
       }
     },
     {
-      "id": "n-a0ca5d4d",
-      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
-      "gen": 10,
-      "parents": [],
-      "guard": [
-        [
-          "hasAny",
-          [
-            "biofuels",
-            "each word",
-            "element",
-            "item number",
-            "nth",
-            "split into words",
-            "words"
-          ]
-        ],
-        [
-          "has",
-          "name"
-        ]
-      ],
-      "pyramid": [
-        "render.template",
-        {
-          "lit": [
-            "The ",
-            {
-              "slot": 0
-            },
-            " ",
-            {
-              "slot": 1
-            },
-            " is Measured as a percentage of the total ",
-            {
-              "slot": 2
-            },
-            " ",
-            {
-              "slot": 3
-            },
-            ", using the substitution method.."
-          ]
-        },
-        [
-          "render.list",
-          [
-            "transform.words",
-            [
-              "sense.wordAt",
-              {
-                "lit": 3
-              }
-            ]
-          ]
-        ],
-        [
-          "sense.after",
-          {
-            "lit": "description"
-          }
-        ],
-        [
-          "transform.nthStr",
-          [
-            "sense.content"
-          ],
-          {
-            "lit": 4
-          }
-        ],
-        [
-          "transform.nthStr",
-          [
-            "sense.content"
-          ],
-          {
-            "lit": 5
-          }
-        ]
-      ],
-      "mem": null,
-      "height": 4,
-      "size": 14,
-      "fit": {
-        "ok": 1,
-        "fired": 1,
-        "rows": 40
-      }
-    },
-    {
       "id": "n-a67f1ac6",
       "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
       "gen": 10,
@@ -31935,98 +37841,6 @@
       ],
       "mem": null,
       "height": 3,
-      "size": 14,
-      "fit": {
-        "ok": 1,
-        "fired": 1,
-        "rows": 40
-      }
-    },
-    {
-      "id": "n-f77acc16",
-      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
-      "gen": 10,
-      "parents": [],
-      "guard": [
-        [
-          "hasAny",
-          [
-            "biofuels",
-            "each word",
-            "element",
-            "item number",
-            "nth",
-            "split into words",
-            "words"
-          ]
-        ],
-        [
-          "has",
-          "name"
-        ]
-      ],
-      "pyramid": [
-        "render.template",
-        {
-          "lit": [
-            "The ",
-            {
-              "slot": 0
-            },
-            " ",
-            {
-              "slot": 1
-            },
-            " is Measured as a percentage of the total ",
-            {
-              "slot": 2
-            },
-            " ",
-            {
-              "slot": 3
-            },
-            ", using the substitution method.."
-          ]
-        },
-        [
-          "render.and",
-          [
-            "transform.words",
-            [
-              "sense.wordAt",
-              {
-                "lit": 3
-              }
-            ]
-          ]
-        ],
-        [
-          "sense.after",
-          {
-            "lit": "description"
-          }
-        ],
-        [
-          "transform.nthStr",
-          [
-            "sense.content"
-          ],
-          {
-            "lit": 4
-          }
-        ],
-        [
-          "transform.nthStr",
-          [
-            "sense.content"
-          ],
-          {
-            "lit": 5
-          }
-        ]
-      ],
-      "mem": null,
-      "height": 4,
       "size": 14,
       "fit": {
         "ok": 1,
@@ -35122,6 +40936,51 @@
       }
     },
     {
+      "id": "n-a36edee8",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "code",
+            "description",
+            "iso"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ],
+        [
+          "has",
+          "description"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "memory.nearest",
+          [
+            "sense.text"
+          ]
+        ]
+      ],
+      "mem": {
+        "table": {
+          "what is the description of ISO code": "The description of ISO code is ISO 3166-1 alpha-3 three-letter country codes.."
+        }
+      },
+      "height": 3,
+      "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-a3a8c6ea",
       "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
       "gen": 10,
@@ -35530,6 +41389,190 @@
       },
       "height": 3,
       "size": 3,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-a0ca5d4d",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "each word",
+            "element",
+            "item number",
+            "nth",
+            "split into words",
+            "words"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured as a percentage of the total ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            ", using the substitution method.."
+          ]
+        },
+        [
+          "render.list",
+          [
+            "transform.words",
+            [
+              "sense.wordAt",
+              {
+                "lit": 3
+              }
+            ]
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 5
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f77acc16",
+      "task": "fr-energy-data-owid-energy-codeboo-31c8a1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "each word",
+            "element",
+            "item number",
+            "nth",
+            "split into words",
+            "words"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is Measured as a percentage of the total ",
+            {
+              "slot": 2
+            },
+            " ",
+            {
+              "slot": 3
+            },
+            ", using the substitution method.."
+          ]
+        },
+        [
+          "render.and",
+          [
+            "transform.words",
+            [
+              "sense.wordAt",
+              {
+                "lit": 3
+              }
+            ]
+          ]
+        ],
+        [
+          "sense.after",
+          {
+            "lit": "description"
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 5
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 14,
       "fit": {
         "ok": 1,
         "fired": 1,
@@ -36946,6 +42989,7 @@
     "0cb8e543b85200a88d3d1dbd248623e673354f09f2ffd52e3d0be0c5864bd0c2",
     "554b0242aae6d8250f27c64e26a0eb8f8f220f7fd6a5e3b52bf0a0a721688dcd",
     "7fe667ff7ce5173fe142321ec283e6a44a1f4025d80e630bc59c4e1d77eaf091",
-    "7957d1a0f2853e5aed5a7897b04f2a44f8ab108c40edc41f0733d246ae347001"
+    "7957d1a0f2853e5aed5a7897b04f2a44f8ab108c40edc41f0733d246ae347001",
+    "a61d9860468d88a8a9c30bca50f6284324b815734961bceb312864a479718ec6"
   ]
 }
