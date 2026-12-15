@@ -2,10 +2,10 @@
   "task": "price-of-date-fb2a-larger-f5945c",
   "generation": 10,
   "kernel": 2,
-  "at": "2026-11-21T10:37:40.907Z",
+  "at": "2026-12-15T03:53:21.483Z",
   "stats": {
-    "generated": 162154,
-    "distinct": 82195,
+    "generated": 200207,
+    "distinct": 75284,
     "kept": 104,
     "know": 2,
     "byFamily": {
@@ -19,22 +19,22 @@
     "maxHeight": 4,
     "devOk": 100,
     "devN": 100,
-    "ms": 65150,
-    "cellsPerSecond": 2489,
+    "ms": 191080,
+    "cellsPerSecond": 1048,
     "capped": null,
     "packs": [
       "fr-gold-prices-monthly-4e6a16"
     ],
     "cursor": {
       "v": 1,
-      "basis": "ff8503e8c0e620ab23c9ea667ee96aee4171ce94f8eba69834ec6f4dd015c925",
-      "round": 1,
-      "at": 234351,
+      "basis": "1a548bb452727f3c5aa51a2b6c900753625b5a04f28c5266b4c5a116929953c2",
+      "round": 0,
+      "at": 109535,
       "maxCost": 7,
       "done": false,
-      "cost": 6,
-      "prim": "iterate.rangeFrom",
-      "tpl": 3422
+      "cost": 5,
+      "prim": "aggregate.sumSquares",
+      "tpl": 3000
     }
   },
   "cells": [
@@ -313,7 +313,7 @@
       }
     },
     {
-      "id": "n-88b8ba0f",
+      "id": "n-f1ad5ac9",
       "task": "price-of-date-fb2a-larger-f5945c",
       "gen": 10,
       "parents": [
@@ -328,12 +328,17 @@
               "20000503",
               "20001215",
               "add",
+              "angeles",
               "compare",
+              "indicator",
               "larger",
               "lesser",
               "makes",
+              "other",
+              "phoenix",
               "smaller",
-              "sum"
+              "sum",
+              "wounds"
             ]
           ]
         ]
@@ -4085,12 +4090,87 @@
         "fired": 1,
         "rows": 100
       }
+    },
+    {
+      "id": "n-88b8ba0f",
+      "task": "price-of-date-fb2a-larger-f5945c",
+      "gen": 10,
+      "parents": [
+        "n-7e5b8f81"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "20000503",
+              "20001215",
+              "add",
+              "compare",
+              "larger",
+              "lesser",
+              "makes",
+              "smaller",
+              "sum"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "transform.padStart",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-gold-prices-monthly-4e6a16"
+              },
+              {
+                "lit": "date"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ],
+          [
+            "sense.second"
+          ],
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-gold-prices-monthly-4e6a16"
+              },
+              {
+                "lit": "price"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 100
+      }
     }
   ],
   "stages": [
     "07dba676dc5dccf40a5097798e1ca4ad115150bb45adb1715cf093a5e1dfa791",
     "38da6989064fa113979980fe71b5c69305a37f96c95cec2c4c9c346c3fe5be24",
     "66617aa33197123b8ce616e0b77e98d261c2354e96b9fc2429b1a53ae8bac373",
-    "4facafb21ea0907f3c0fbeea79f842a2bf59b8ba23aba06a57be29543f933996"
+    "4facafb21ea0907f3c0fbeea79f842a2bf59b8ba23aba06a57be29543f933996",
+    "4969964570cc373b34023a0120b3dc481bd8d77040dd068f2796f625550e2b85"
   ]
 }
