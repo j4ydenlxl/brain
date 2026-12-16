@@ -2,24 +2,25 @@
   "task": "fr-tidytuesday-countries-585efe-na-242ec9",
   "generation": 10,
   "kernel": 2,
-  "at": "2026-11-23T00:40:26.202Z",
+  "at": "2026-12-16T19:48:26.523Z",
   "stats": {
-    "generated": 160000,
-    "distinct": 101217,
-    "kept": 1152,
-    "know": 874,
+    "generated": 161152,
+    "distinct": 97552,
+    "kept": 1206,
+    "know": 904,
     "byFamily": {
       "transform": 1094,
-      "aggregate": 58
+      "aggregate": 112
     },
     "bySource": {
-      "enum": 1152
+      "parent": 1102,
+      "enum": 104
     },
     "maxHeight": 6,
     "devOk": 36,
     "devN": 40,
-    "ms": 197505,
-    "cellsPerSecond": 810,
+    "ms": 203389,
+    "cellsPerSecond": 792,
     "capped": null,
     "packs": [
       "crypto-tickers",
@@ -28,14 +29,14 @@
     ],
     "cursor": {
       "v": 1,
-      "basis": "331f43ece5dfdbc06a2253bd7169053fce738dd1d9c03db78988ca634fc31375",
+      "basis": "aaab16d672229b7632b862dca711fc32febc5a772ceca8a1071d5b98eb3ae65f",
       "round": 1,
-      "at": 230177,
+      "at": 238536,
       "maxCost": 7,
       "done": false,
-      "cost": 7,
-      "prim": "aggregate.vowels",
-      "tpl": 1401
+      "cost": 6,
+      "prim": "compare.between",
+      "tpl": 2753
     }
   },
   "cells": [
@@ -8407,6 +8408,71 @@
       }
     },
     {
+      "id": "n-f9ee30e5",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "arab",
+            "australia",
+            "belize",
+            "christmas",
+            "city",
+            "digit count",
+            "first n",
+            "georgia",
+            "grenadines",
+            "how many digits",
+            "longest one",
+            "longest word",
+            "mongolia",
+            "number of digits",
+            "puerto",
+            "turkmenistan"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            [
+              "aggregate.digitCount",
+              [
+                "sense.wordCount"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 10,
+        "fired": 10,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-6be8e58b",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -8476,6 +8542,78 @@
       }
     },
     {
+      "id": "n-7b58af9b",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "arab",
+            "australia",
+            "belize",
+            "christmas",
+            "city",
+            "georgia",
+            "grenadines",
+            "how many vowels",
+            "item number",
+            "longest one",
+            "longest word",
+            "mongolia",
+            "nth",
+            "number of vowels",
+            "puerto",
+            "turkmenistan",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "iterate.repeat",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                },
+                {
+                  "lit": "package"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "aggregate.vowels",
+              [
+                "sense.lastWord"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 10,
+        "fired": 10,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-adf80a63",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -8537,6 +8675,78 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 10,
+      "fit": {
+        "ok": 10,
+        "fired": 10,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-e631babc",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "arab",
+            "australia",
+            "belize",
+            "christmas",
+            "city",
+            "georgia",
+            "grenadines",
+            "how many vowels",
+            "item number",
+            "longest one",
+            "longest word",
+            "mongolia",
+            "nth",
+            "number of vowels",
+            "puerto",
+            "turkmenistan",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "iterate.repeat",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "aggregate.vowels",
+              [
+                "sense.lastWord"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 10,
       "fit": {
         "ok": 10,
@@ -15034,6 +15244,60 @@
       }
     },
     {
+      "id": "n-f82d0130",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "arab",
+            "australia",
+            "belize",
+            "christmas",
+            "city",
+            "georgia",
+            "grenadines",
+            "longest one",
+            "longest word",
+            "mongolia",
+            "puerto",
+            "separate by",
+            "split by",
+            "turkmenistan"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.text"
+            ],
+            {
+              "lit": "official"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 10,
+        "fired": 10,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-05dbfff4",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -15449,6 +15713,66 @@
       }
     },
     {
+      "id": "n-d199468c",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "add the digits",
+            "arab",
+            "australia",
+            "belize",
+            "christmas",
+            "city",
+            "digit sum",
+            "first n",
+            "georgia",
+            "grenadines",
+            "mongolia",
+            "puerto",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "sum of the digits",
+            "turkmenistan"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.shortest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.content"
+            ],
+            [
+              "aggregate.digitSum",
+              [
+                "sense.wordCount"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 10,
+        "fired": 10,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-f3f48b89",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -15799,6 +16123,198 @@
       "mem": null,
       "height": 4,
       "size": 7,
+      "fit": {
+        "ok": 9,
+        "fired": 9,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-10828263",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "add the digits",
+            "australia",
+            "belize",
+            "christmas",
+            "city",
+            "digit sum",
+            "first n",
+            "georgia",
+            "grenadines",
+            "longest one",
+            "longest word",
+            "mongolia",
+            "puerto",
+            "sum of the digits",
+            "turkmenistan"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            [
+              "aggregate.digitSum",
+              [
+                "sense.wordCount"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 9,
+        "fired": 9,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-77e0000b",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "australia",
+            "belize",
+            "christmas",
+            "city",
+            "consonant count",
+            "first n",
+            "georgia",
+            "grenadines",
+            "how many consonants",
+            "longest one",
+            "longest word",
+            "mongolia",
+            "number of consonants",
+            "puerto",
+            "turkmenistan"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            [
+              "aggregate.consonants",
+              [
+                "sense.lastWord"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 9,
+        "fired": 9,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d3aa419e",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "australia",
+            "belize",
+            "christmas",
+            "city",
+            "first n",
+            "georgia",
+            "grenadines",
+            "how many vowels",
+            "longest one",
+            "longest word",
+            "mongolia",
+            "number of vowels",
+            "puerto",
+            "turkmenistan",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            [
+              "aggregate.vowels",
+              [
+                "sense.lastWord"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
       "fit": {
         "ok": 9,
         "fired": 9,
@@ -21466,6 +21982,76 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 10,
+      "fit": {
+        "ok": 8,
+        "fired": 8,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-a3d9c8c8",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "australia",
+            "belize",
+            "christmas",
+            "georgia",
+            "grenadines",
+            "how many vowels",
+            "item number",
+            "longest one",
+            "longest word",
+            "mongolia",
+            "nth",
+            "number of vowels",
+            "puerto",
+            "turkmenistan",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "iterate.repeat",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ],
+            [
+              "aggregate.vowels",
+              [
+                "sense.lastWord"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 10,
       "fit": {
         "ok": 8,
@@ -29480,6 +30066,82 @@
       }
     },
     {
+      "id": "n-407a1258",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "australia",
+            "belize",
+            "character count",
+            "city",
+            "first n",
+            "georgia",
+            "how many characters",
+            "item number",
+            "longest one",
+            "longest word",
+            "mongolia",
+            "nth",
+            "number of characters",
+            "puerto",
+            "turkmenistan"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            [
+              "aggregate.chars",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-countries-585efe"
+                  },
+                  {
+                    "lit": "alpha 2"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 12,
+      "fit": {
+        "ok": 7,
+        "fired": 7,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-2f239bbd",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -33197,6 +33859,59 @@
       }
     },
     {
+      "id": "n-f8930857",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "arab",
+            "belize",
+            "city",
+            "georgia",
+            "longest one",
+            "longest word",
+            "mongolia",
+            "puerto",
+            "separate by",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.text"
+            ],
+            [
+              "aggregate.longest",
+              [
+                "sense.words"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 6,
+        "fired": 6,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-a26d6e94",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -33509,6 +34224,78 @@
       ],
       "mem": null,
       "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 5,
+        "fired": 5,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-60d3f71d",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "arab",
+            "christmas",
+            "element",
+            "first n",
+            "georgia",
+            "grenadines",
+            "how many words",
+            "item number",
+            "nth",
+            "number of words",
+            "position",
+            "puerto",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "take",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.shortest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.content"
+            ],
+            [
+              "aggregate.words",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-countries-585efe"
+                  },
+                  {
+                    "lit": "name"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
       "size": 10,
       "fit": {
         "ok": 5,
@@ -36225,6 +37012,61 @@
       }
     },
     {
+      "id": "n-54830e9d",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "arab",
+            "australia",
+            "city",
+            "grenadines",
+            "longest one",
+            "longest word",
+            "puerto",
+            "separate by",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.text"
+            ],
+            [
+              "aggregate.shortest",
+              [
+                "sense.words"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 5,
+        "fired": 5,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-8331081f",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -38070,6 +38912,90 @@
       }
     },
     {
+      "id": "n-44391698",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christmas",
+            "city",
+            "element",
+            "georgia",
+            "item number",
+            "longest",
+            "longest one",
+            "longest word",
+            "mongolia",
+            "most common letter",
+            "most frequent letter",
+            "nth",
+            "position",
+            "separate by",
+            "split",
+            "split by",
+            "which letter appears most"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                },
+                {
+                  "lit": "package"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "aggregate.commonLetter",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-countries-585efe"
+                  },
+                  {
+                    "lit": "name"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 14,
+      "fit": {
+        "ok": 4,
+        "fired": 4,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-7d77f107",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -38137,6 +39063,90 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 14,
+      "fit": {
+        "ok": 4,
+        "fired": 4,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9602490a",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christmas",
+            "city",
+            "element",
+            "georgia",
+            "item number",
+            "mongolia",
+            "most common letter",
+            "most frequent letter",
+            "nth",
+            "position",
+            "separate by",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split",
+            "split by",
+            "which letter appears most"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.shortest",
+          [
+            "transform.split",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                },
+                {
+                  "lit": "package"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "aggregate.commonLetter",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-countries-585efe"
+                  },
+                  {
+                    "lit": "name"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
       "size": 14,
       "fit": {
         "ok": 4,
@@ -38407,6 +39417,60 @@
       "mem": null,
       "height": 4,
       "size": 5,
+      "fit": {
+        "ok": 4,
+        "fired": 4,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-1a82d4ff",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christmas",
+            "city",
+            "digit count",
+            "first n",
+            "georgia",
+            "grenadines",
+            "how many digits",
+            "number of digits",
+            "shortest",
+            "shortest one",
+            "shortest word"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.shortest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.content"
+            ],
+            [
+              "aggregate.digitCount",
+              [
+                "sense.wordCount"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
       "fit": {
         "ok": 4,
         "fired": 4,
@@ -38927,6 +39991,63 @@
       }
     },
     {
+      "id": "n-361554dc",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "arab",
+            "christmas",
+            "first n",
+            "grenadines",
+            "number of items",
+            "shortest",
+            "shortest one",
+            "shortest word"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.shortest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.content"
+            ],
+            [
+              "aggregate.countStrs",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-1a2ec2c7",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -39418,6 +40539,141 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 10,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-8ccbf6d8",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "city",
+            "georgia",
+            "item number",
+            "mongolia",
+            "most common letter",
+            "most frequent letter",
+            "nth",
+            "separate by",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split by",
+            "which letter appears most"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.shortest",
+          [
+            "transform.split",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                },
+                {
+                  "lit": "package"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "aggregate.commonLetter",
+              [
+                "sense.lastWord"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-c85a3080",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "city",
+            "georgia",
+            "item number",
+            "longest one",
+            "longest word",
+            "mongolia",
+            "most common letter",
+            "most frequent letter",
+            "nth",
+            "separate by",
+            "split by",
+            "which letter appears most"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                },
+                {
+                  "lit": "package"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "aggregate.commonLetter",
+              [
+                "sense.lastWord"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 10,
       "fit": {
         "ok": 3,
@@ -43669,6 +44925,172 @@
       }
     },
     {
+      "id": "n-144ff5d1",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christmas",
+            "first n",
+            "grenadines",
+            "longest one",
+            "longest word",
+            "number of items"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.content"
+            ],
+            [
+              "aggregate.countStrs",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-3308909d",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christmas",
+            "first n",
+            "grenadines",
+            "number of items",
+            "shortest",
+            "shortest one",
+            "shortest word"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.shortest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.words"
+            ],
+            [
+              "aggregate.countStrs",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-ea10da68",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christmas",
+            "first n",
+            "grenadines",
+            "longest one",
+            "longest word",
+            "number of items"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.words"
+            ],
+            [
+              "aggregate.countStrs",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-1044c5b6",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -44107,6 +45529,72 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 10,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-11b81699",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "arab",
+            "british",
+            "first n",
+            "how many vowels",
+            "item number",
+            "nth",
+            "number of vowels",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.shortest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.content"
+            ],
+            [
+              "aggregate.vowels",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "crypto-tickers"
+                  },
+                  {
+                    "lit": "crypto ticker"
+                  }
+                ],
+                {
+                  "lit": 2
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
       "size": 10,
       "fit": {
         "ok": 2,
@@ -44625,6 +46113,71 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 10,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-c116875b",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christmas",
+            "consonant count",
+            "first n",
+            "grenadines",
+            "how many consonants",
+            "item number",
+            "longest one",
+            "longest word",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.words"
+            ],
+            [
+              "aggregate.consonants",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "crypto-tickers"
+                  },
+                  {
+                    "lit": "crypto ticker"
+                  }
+                ],
+                {
+                  "lit": -1
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
       "size": 10,
       "fit": {
         "ok": 2,
@@ -48878,6 +50431,55 @@
       }
     },
     {
+      "id": "n-1370fac9",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christmas",
+            "grenadines",
+            "longest one",
+            "longest word",
+            "separate by",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.after",
+              {
+                "lit": "name"
+              }
+            ],
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-256fbb1e",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -49305,6 +50907,105 @@
             ],
             [
               "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-973a524f",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christmas",
+            "grenadines",
+            "separate by",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.shortest",
+          [
+            "transform.split",
+            [
+              "sense.text"
+            ],
+            [
+              "sense.after",
+              {
+                "lit": "name"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9bce98d6",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christmas",
+            "grenadines",
+            "longest one",
+            "longest word",
+            "separate by",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.text"
+            ],
+            [
+              "sense.after",
+              {
+                "lit": "name"
+              }
             ]
           ]
         ]
@@ -49790,6 +51491,56 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f1721677",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christmas",
+            "grenadines",
+            "separate by",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.shortest",
+          [
+            "transform.split",
+            [
+              "sense.after",
+              {
+                "lit": "name"
+              }
+            ],
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
       "size": 6,
       "fit": {
         "ok": 2,
@@ -58120,6 +59871,140 @@
       }
     },
     {
+      "id": "n-0cab93ff",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "element",
+            "first n",
+            "grenadines",
+            "how many consonants",
+            "item number",
+            "longest",
+            "longest one",
+            "longest word",
+            "nth",
+            "number of consonants",
+            "position",
+            "take"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.words"
+            ],
+            [
+              "aggregate.consonants",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-countries-585efe"
+                  },
+                  {
+                    "lit": "name"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-17ae3c5b",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "grenadines",
+            "how many vowels",
+            "item number",
+            "longest",
+            "longest one",
+            "longest word",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "iterate.repeat",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-countries-585efe"
+                },
+                {
+                  "lit": "name"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "aggregate.vowels",
+              [
+                "sense.lastWord"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-1d26b2c1",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -58300,6 +60185,75 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-2f0ce0aa",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "grenadines",
+            "item number",
+            "longest",
+            "longest one",
+            "longest word",
+            "nth",
+            "position",
+            "separate by",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-countries-585efe"
+                },
+                {
+                  "lit": "name"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "aggregate.shortest",
+              [
+                "sense.words"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 10,
       "fit": {
         "ok": 1,
@@ -58558,6 +60512,74 @@
       }
     },
     {
+      "id": "n-465f23c5",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christmas",
+            "element",
+            "first n",
+            "how many words",
+            "item number",
+            "longest",
+            "longest one",
+            "longest word",
+            "nth",
+            "number of words",
+            "position",
+            "take",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.words"
+            ],
+            [
+              "aggregate.words",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-countries-585efe"
+                  },
+                  {
+                    "lit": "name"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-46e5eae7",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -58612,6 +60634,72 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-4a1fc3b6",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "grenadines",
+            "item number",
+            "nth",
+            "position",
+            "separate by",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.shortest",
+          [
+            "transform.split",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-countries-585efe"
+                },
+                {
+                  "lit": "name"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "aggregate.shortest",
+              [
+                "sense.words"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 10,
       "fit": {
         "ok": 1,
@@ -59256,6 +61344,74 @@
       }
     },
     {
+      "id": "n-73f80749",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "first n",
+            "grenadines",
+            "how many vowels",
+            "item number",
+            "longest",
+            "longest one",
+            "longest word",
+            "nth",
+            "number of vowels",
+            "position",
+            "take",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.words"
+            ],
+            [
+              "aggregate.vowels",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-countries-585efe"
+                  },
+                  {
+                    "lit": "name"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-786ec917",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -59369,6 +61525,145 @@
               {
                 "lit": 2
               }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-83389d0e",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "british",
+            "item number",
+            "most common letter",
+            "most frequent letter",
+            "nth",
+            "separate by",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split by",
+            "which letter appears most"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ],
+        [
+          "has",
+          "indian"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.shortest",
+          [
+            "transform.split",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                },
+                {
+                  "lit": "package"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "aggregate.commonLetter",
+              [
+                "sense.text"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-850b0a7e",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "british",
+            "item number",
+            "longest one",
+            "longest word",
+            "most common letter",
+            "most frequent letter",
+            "nth",
+            "separate by",
+            "split by",
+            "which letter appears most"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ],
+        [
+          "has",
+          "indian"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                },
+                {
+                  "lit": "package"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "aggregate.commonLetter",
+              [
+                "sense.text"
+              ]
             ]
           ]
         ]
@@ -59695,6 +61990,68 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-922818c8",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "grenadines",
+            "item number",
+            "longest one",
+            "longest word",
+            "nth",
+            "separate by",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.after",
+              {
+                "lit": "name"
+              }
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                },
+                {
+                  "lit": "package"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 10,
       "fit": {
         "ok": 1,
@@ -60390,6 +62747,71 @@
               {
                 "lit": 3
               }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-cf617edb",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "city",
+            "item number",
+            "longest one",
+            "longest word",
+            "nth",
+            "separate by",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                },
+                {
+                  "lit": "package"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "aggregate.shortest",
+              [
+                "sense.content"
+              ]
             ]
           ]
         ]
@@ -62286,6 +64708,76 @@
       "mem": null,
       "height": 5,
       "size": 11,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-6bcd8138",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "city",
+            "consonant count",
+            "first n",
+            "how many consonants",
+            "item number",
+            "longest one",
+            "longest word",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            [
+              "aggregate.consonants",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "crypto-tickers"
+                  },
+                  {
+                    "lit": "crypto ticker"
+                  }
+                ],
+                {
+                  "lit": 2
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 12,
       "fit": {
         "ok": 1,
         "fired": 1,
@@ -73914,6 +76406,54 @@
       }
     },
     {
+      "id": "n-99206abe",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "capital letters",
+            "each word",
+            "grenadines",
+            "longest one",
+            "longest word",
+            "split into words",
+            "upper case",
+            "uppercase"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.words",
+            [
+              "transform.upper",
+              [
+                "sense.text"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-994faa51",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -75887,6 +78427,55 @@
       }
     },
     {
+      "id": "n-160ae24b",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "grenadines",
+            "separate by",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.shortest",
+          [
+            "transform.split",
+            [
+              "sense.lastWord"
+            ],
+            [
+              "aggregate.shortest",
+              [
+                "sense.words"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-1e58a20d",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -75975,6 +78564,153 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-2a42b4a5",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "grenadines",
+            "how many vowels",
+            "longest one",
+            "longest word",
+            "number of vowels",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "iterate.repeat",
+            [
+              "sense.lastWord"
+            ],
+            [
+              "aggregate.vowels",
+              [
+                "sense.lastWord"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-2bf8edb2",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "grenadines",
+            "longest one",
+            "longest word",
+            "separate by",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.text"
+            ],
+            [
+              "sense.before",
+              {
+                "lit": "of"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-2d161d97",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "character count",
+            "first n",
+            "grenadines",
+            "how many characters",
+            "longest one",
+            "longest word",
+            "number of characters"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.content"
+            ],
+            [
+              "aggregate.chars",
+              [
+                "sense.lastWord"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -76215,6 +78951,56 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-3cab5d75",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "first n",
+            "grenadines",
+            "how many consonants",
+            "longest one",
+            "longest word",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.content"
+            ],
+            [
+              "aggregate.consonants",
+              [
+                "sense.lastWord"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -76608,6 +79394,54 @@
       }
     },
     {
+      "id": "n-5b2e536f",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "from position",
+            "grenadines",
+            "items from to",
+            "longest one",
+            "longest word"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.sliceStrs",
+            [
+              "sense.words"
+            ],
+            [
+              "sense.wordCount"
+            ],
+            {
+              "lit": 10
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-5d5760f0",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -76645,6 +79479,57 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-5f6e7543",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "grenadines",
+            "longest one",
+            "longest word",
+            "separate by",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.text"
+            ],
+            [
+              "aggregate.shortest",
+              [
+                "sense.content"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -76701,6 +79586,57 @@
       }
     },
     {
+      "id": "n-6b9356ee",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "grenadines",
+            "longest one",
+            "longest word",
+            "separate by",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split by"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.split",
+            [
+              "sense.lastWord"
+            ],
+            [
+              "aggregate.shortest",
+              [
+                "sense.words"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-759216f2",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -76740,6 +79676,56 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-78393409",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christmas",
+            "first n",
+            "how many vowels",
+            "longest one",
+            "longest word",
+            "number of vowels",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.words"
+            ],
+            [
+              "aggregate.vowels",
+              [
+                "sense.lastWord"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -77512,6 +80498,57 @@
       }
     },
     {
+      "id": "n-b0368bac",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "add the digits",
+            "digit sum",
+            "first n",
+            "grenadines",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "sum of the digits"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.shortest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.words"
+            ],
+            [
+              "aggregate.digitSum",
+              [
+                "sense.wordCount"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-b0f8e391",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -77646,6 +80683,56 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-b9efb629",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "character count",
+            "first n",
+            "grenadines",
+            "how many characters",
+            "longest one",
+            "longest word",
+            "number of characters"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.words"
+            ],
+            [
+              "aggregate.chars",
+              [
+                "sense.lastWord"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -77799,6 +80886,106 @@
       }
     },
     {
+      "id": "n-c406fe5d",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christmas",
+            "digit count",
+            "first n",
+            "how many digits",
+            "longest one",
+            "longest word",
+            "number of digits"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.content"
+            ],
+            [
+              "aggregate.digitCount",
+              [
+                "sense.wordCount"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-c7415920",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "add the digits",
+            "digit sum",
+            "first n",
+            "grenadines",
+            "longest one",
+            "longest word",
+            "sum of the digits"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.content"
+            ],
+            [
+              "aggregate.digitSum",
+              [
+                "sense.wordCount"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-ca811371",
       "task": "fr-tidytuesday-countries-585efe-na-242ec9",
       "gen": 10,
@@ -77881,6 +81068,56 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-ce63aae3",
+      "task": "fr-tidytuesday-countries-585efe-na-242ec9",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "add the digits",
+            "digit sum",
+            "first n",
+            "grenadines",
+            "longest one",
+            "longest word",
+            "sum of the digits"
+          ]
+        ],
+        [
+          "has",
+          "official"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "aggregate.longest",
+          [
+            "transform.takeStrs",
+            [
+              "sense.words"
+            ],
+            [
+              "aggregate.digitSum",
+              [
+                "sense.wordCount"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -78360,6 +81597,7 @@
     }
   ],
   "stages": [
-    "ecb8ed3cc5282fbf598673dcafc305c594a99e8be928148784ef36873c6cea3e"
+    "ecb8ed3cc5282fbf598673dcafc305c594a99e8be928148784ef36873c6cea3e",
+    "3b6cfb6510199569718f5fd231b3a4ca09bd9096fef38094fa75db8084be14a0"
   ]
 }
