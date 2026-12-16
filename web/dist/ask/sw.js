@@ -3,7 +3,7 @@
 // fetched at install, LAZY on its first fetch. A POST, anything under /api/ and any URL not listed are never
 // intercepted and never cached; activate deletes every older version's cache.
 'use strict';
-const VERSION = "f5711f5a0a6b11bd93154252c1b31201ddcadaf24cb3e0b84778a7cdfe77fa0b";
+const VERSION = "75d8b86e9ecade9da24c6e1f21a98065187c2556796b21e626d7746726c3f37c";
 const PREFIX = "dilation-pocket-";
 const CACHE = PREFIX + VERSION;
 const PRECACHE = [
@@ -16,7 +16,7 @@ const PRECACHE = [
   {"url":"/organism/act/converse.mjs","sha256":"4389c43af457157a5c0e593a27c7e63756f285017b8f66b3046210194099c717"},
   {"url":"/organism/act/thread.mjs","sha256":"431a1f2461147b15f471c9c47a6d232b2c874a4f09defa9d55bfb7ea20f7fe62"},
   {"url":"/organism/act/cells-tab.mjs","sha256":"677518a29deb43883caa786ca74a79a39aec2ea33166ee004b20d49121be7ea6"},
-  {"url":"/organism/cells.json","sha256":"802200f2f439782b0853c73ba710533f17191aa8816c3f9aba944dd7edcf8a76"},
+  {"url":"/organism/cells.json","sha256":"7a78cef52f4a2193e4f009a030d2c336c86adaef920c9c88708ae4a313e82840"},
   {"url":"/organism/cells/capital-of-direct-g1.mjs","sha256":"7e94693a8f38cf517b2f70dda3ec46c214683d2915f500cb7021de43b7470c47"},
   {"url":"/organism/cells/essay-ocean-salt-direct-g1.mjs","sha256":"f989dd5934c04cf552761fd096512962b0569fd6a7d5703e18c06825211b6407"},
   {"url":"/organism/cells/fragment-direct-g1.mjs","sha256":"d4506f7361b4a45a1ba70a9919b3f92b9864e8f37af4efc1156aa15d8c2578b1"},
@@ -533,10 +533,11 @@ const PRECACHE = [
   {"url":"/organism/cells/fr-tidytuesday-wind-turbine-fb3aeb-30dee5-neo-g10.mjs","sha256":"8d2dbe0e0663b5f2114cb037a26f4a512a1fda54e1f89fc768f7e2350ff1de4e"},
   {"url":"/organism/cells/fr-data-drinks-d11fc0-spirit-servi-6ca02d-neo-g10.mjs","sha256":"e73f6af0bed2579cf5430bb0e3dfedaf881db1fa7fdd39b0ecbd035c191baa7b"},
   {"url":"/organism/cells/state-code-of-state-n-73f7-smaller-neo-g10.mjs","sha256":"ebaf1985d63b05eaa73d4d335f82a7838a17070acdc4760505b76f7563542e69"},
+  {"url":"/organism/cells/fr-tidytuesday-holiday-movies-cdef-0dfcb1-neo-g10.mjs","sha256":"40463e05c52f6c317cd000161ff99648225294865ea6ad44d0ccf7889ce6e941"},
   {"url":"/organism/grow/neo-core.mjs","sha256":"6031729fbbe9ae4c3560e6546bd4b193b8a40168142001003ad3e4ed14e092c3"},
   {"url":"/organism/grow/neo-kernel.mjs","sha256":"cf3f50ec7d64d0e159b9738cfca595edde21cd5c71aff3eea9815eb3aad8411e"},
   {"url":"/organism/web/pocket-era.mjs","sha256":"6c7638fd9116fd17e7b11ed6aa5282b30ec1d743f78153f8585ce2b555ef0caa"},
-  {"url":"/organism/era/tasks.json","sha256":"f5942fd119a7d5239746a7bb0f9d1601f1becbcbedce8873fa93c71aaf40310b"}
+  {"url":"/organism/era/tasks.json","sha256":"02a5c5cbc70f4919eaabf805e3ac24c53870a941fe2223cf51360af7fe54b922"}
 ];
 const LAZY = [
   {"url":"/organism/era/tasks/10-min-sampled-avg-of-352a-compare.json","sha256":"90514b722f0cff0034559e453c8121e2ad6ecd87be7d82c91e3ccb913288da1e"},
