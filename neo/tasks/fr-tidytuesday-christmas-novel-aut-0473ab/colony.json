@@ -2,30 +2,30 @@
   "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
   "generation": 10,
   "kernel": 2,
-  "at": "2026-12-15T13:57:53.615Z",
+  "at": "2026-12-19T17:04:50.846Z",
   "stats": {
-    "generated": 160976,
-    "distinct": 111971,
-    "kept": 1179,
-    "know": 749,
+    "generated": 161287,
+    "distinct": 131932,
+    "kept": 1288,
+    "know": 825,
     "byFamily": {
       "memory": 48,
       "aggregate": 415,
       "transform": 401,
       "sense": 1,
       "know": 3,
-      "compute": 236,
+      "compute": 345,
       "iterate": 75
     },
     "bySource": {
-      "parent": 868,
-      "enum": 311
+      "parent": 1178,
+      "enum": 110
     },
     "maxHeight": 6,
     "devOk": 23,
     "devN": 23,
-    "ms": 219628,
-    "cellsPerSecond": 733,
+    "ms": 224069,
+    "cellsPerSecond": 720,
     "capped": null,
     "packs": [
       "crypto-tickers",
@@ -35,12 +35,12 @@
     "cursor": {
       "v": 1,
       "basis": "5a4001c10a66ba66b9adaeaddbfdf819d895c2f50f380239f22cff236c6b1402",
-      "round": 1,
-      "at": 228304,
+      "round": 2,
+      "at": 348671,
       "maxCost": 7,
       "done": false,
       "cost": 6,
-      "prim": "compare.atLeast",
+      "prim": "compute.daysInMonth",
       "tpl": 2720
     }
   },
@@ -11374,6 +11374,66 @@
       }
     },
     {
+      "id": "n-51d60cd9",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "brady",
+            "c",
+            "combinations",
+            "how many vowels",
+            "longest one",
+            "longest word",
+            "n choose k",
+            "number of vowels",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.vowels",
+            [
+              "aggregate.longest",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-00c6e9ae",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -12512,6 +12572,76 @@
       }
     },
     {
+      "id": "n-00e3188f",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "count of",
+            "element",
+            "everett",
+            "finley",
+            "how many times",
+            "how often",
+            "item number",
+            "n choose k",
+            "nth",
+            "occurrences",
+            "position",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.occurrences",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                },
+                {
+                  "lit": "author"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-0311edc1",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -12625,6 +12755,78 @@
                 ],
                 {
                   "lit": -1
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-458c3cb6",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "brady",
+            "c",
+            "choose",
+            "combinations",
+            "digit count",
+            "element",
+            "how many digits",
+            "how many vowels",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of digits",
+            "number of vowels",
+            "position",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.digitCount",
+            [
+              "aggregate.vowels",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
                 }
               ]
             ]
@@ -12768,6 +12970,150 @@
       }
     },
     {
+      "id": "n-746e203a",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "butler",
+            "choose",
+            "combinations",
+            "digit count",
+            "element",
+            "how many digits",
+            "how many vowels",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of digits",
+            "number of vowels",
+            "position",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.digitCount",
+            [
+              "aggregate.vowels",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-81ef0925",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "element",
+            "everett",
+            "finley",
+            "how many vowels",
+            "item number",
+            "most common letter",
+            "most frequent letter",
+            "n choose k",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count",
+            "ways to choose",
+            "which letter appears most"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.vowels",
+            [
+              "aggregate.commonLetter",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-8240835a",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -12895,6 +13241,141 @@
       ],
       "mem": null,
       "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-b6ea2950",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "brady",
+            "c",
+            "choose",
+            "combinations",
+            "count of",
+            "element",
+            "how many times",
+            "how often",
+            "item number",
+            "n choose k",
+            "nth",
+            "occurrences",
+            "position",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.occurrences",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                },
+                {
+                  "lit": "author"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-b7b84475",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "at which position",
+            "binomial coefficient",
+            "combinations",
+            "everett",
+            "finley",
+            "item number",
+            "n choose k",
+            "nth",
+            "position of",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.indexOf",
+            [
+              "sense.text"
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 10,
       "fit": {
         "ok": 2,
@@ -13221,6 +13702,76 @@
       }
     },
     {
+      "id": "n-dd008128",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "butler",
+            "choose",
+            "combinations",
+            "count of",
+            "element",
+            "how many times",
+            "how often",
+            "item number",
+            "n choose k",
+            "nth",
+            "occurrences",
+            "position",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.occurrences",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                },
+                {
+                  "lit": "author"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-dec4ea0f",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -13421,6 +13972,78 @@
       }
     },
     {
+      "id": "n-f88f6340",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "digit count",
+            "element",
+            "everett",
+            "finley",
+            "how many digits",
+            "how many vowels",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of digits",
+            "number of vowels",
+            "position",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.digitCount",
+            [
+              "aggregate.vowels",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-85bea632",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -13549,6 +14172,1008 @@
       "mem": null,
       "height": 5,
       "size": 11,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-0e857658",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "butler",
+            "choose",
+            "combinations",
+            "element",
+            "how many words",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of words",
+            "position",
+            "ways to choose",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.words",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "alias"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-106430fc",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "butler",
+            "choose",
+            "combinations",
+            "element",
+            "how many vowels",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.vowels",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "aliases"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-27cdb9ae",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "everett",
+            "finley",
+            "how many words",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of words",
+            "ways to choose",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.words",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "crypto-tickers"
+                  },
+                  {
+                    "lit": "crypto ticker"
+                  }
+                ],
+                {
+                  "lit": -1
+                }
+              ],
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-6fa267ef",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "everett",
+            "finley",
+            "how many words",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of words",
+            "ways to choose",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.words",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "crypto-tickers"
+                  },
+                  {
+                    "lit": "crypto ticker"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-6fc79979",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "element",
+            "everett",
+            "finley",
+            "how many vowels",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.vowels",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "alias"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-749e8a01",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "butler",
+            "choose",
+            "combinations",
+            "consonant count",
+            "element",
+            "how many consonants",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of consonants",
+            "position",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.consonants",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "aliases"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-79993f40",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "consonant count",
+            "element",
+            "everett",
+            "finley",
+            "how many consonants",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of consonants",
+            "position",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.consonants",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "alias"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-88d6ac9d",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "butler",
+            "combinations",
+            "how many words",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of words",
+            "ways to choose",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.words",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "crypto-tickers"
+                  },
+                  {
+                    "lit": "crypto ticker"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-9d7b565a",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "butler",
+            "choose",
+            "combinations",
+            "element",
+            "how many words",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of words",
+            "position",
+            "ways to choose",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.words",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "aliases"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-abea0137",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "element",
+            "everett",
+            "finley",
+            "how many words",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of words",
+            "position",
+            "ways to choose",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.words",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "alias"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-d34856f8",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "brady",
+            "c",
+            "combinations",
+            "how many words",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of words",
+            "ways to choose",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.words",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "crypto-tickers"
+                  },
+                  {
+                    "lit": "crypto ticker"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-ddc0e2e4",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "butler",
+            "choose",
+            "combinations",
+            "consonant count",
+            "element",
+            "how many consonants",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of consonants",
+            "position",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.consonants",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "alias"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-fe98f326",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "butler",
+            "choose",
+            "combinations",
+            "element",
+            "how many vowels",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.vowels",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "alias"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
       "fit": {
         "ok": 2,
         "fired": 2,
@@ -15769,6 +17394,61 @@
       }
     },
     {
+      "id": "n-4a6f35f2",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "brady",
+            "c",
+            "combinations",
+            "consonant count",
+            "how many consonants",
+            "n choose k",
+            "number of consonants",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.consonants",
+            [
+              "aggregate.shortest",
+              [
+                "sense.words"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-51fbd4ab",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -15854,6 +17534,61 @@
             },
             [
               "aggregate.vowels",
+              [
+                "sense.lastWord"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-5f7f773b",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "butler",
+            "combinations",
+            "consonant count",
+            "how many consonants",
+            "most common letter",
+            "most frequent letter",
+            "n choose k",
+            "number of consonants",
+            "ways to choose",
+            "which letter appears most"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.consonants",
+            [
+              "aggregate.commonLetter",
               [
                 "sense.lastWord"
               ]
@@ -16010,6 +17745,61 @@
             {
               "lit": 1920
             }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-6aead4ea",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "butler",
+            "combinations",
+            "how many vowels",
+            "n choose k",
+            "number of vowels",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.vowels",
+            [
+              "aggregate.shortest",
+              [
+                "sense.words"
+              ]
+            ]
           ]
         ]
       ],
@@ -16229,6 +18019,61 @@
       }
     },
     {
+      "id": "n-7c6072d5",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "consonant count",
+            "everett",
+            "finley",
+            "how many consonants",
+            "n choose k",
+            "number of consonants",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.consonants",
+            [
+              "aggregate.shortest",
+              [
+                "sense.words"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-872e6c2d",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -16264,6 +18109,61 @@
               "aggregate.digitCount",
               [
                 "sense.wordCount"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-95bffcc0",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "everett",
+            "finley",
+            "how many vowels",
+            "n choose k",
+            "number of vowels",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.vowels",
+            [
+              "aggregate.shortest",
+              [
+                "sense.words"
               ]
             ]
           ]
@@ -16373,6 +18273,61 @@
             {
               "lit": 1937
             }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-a88f190e",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "butler",
+            "combinations",
+            "consonant count",
+            "how many consonants",
+            "n choose k",
+            "number of consonants",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.consonants",
+            [
+              "aggregate.shortest",
+              [
+                "sense.words"
+              ]
+            ]
           ]
         ]
       ],
@@ -16576,6 +18531,61 @@
               "aggregate.digitCount",
               [
                 "sense.wordCount"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-b968450a",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "everett",
+            "finley",
+            "how many vowels",
+            "most common letter",
+            "most frequent letter",
+            "n choose k",
+            "number of vowels",
+            "vowel count",
+            "ways to choose",
+            "which letter appears most"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.vowels",
+            [
+              "aggregate.commonLetter",
+              [
+                "sense.lastWord"
               ]
             ]
           ]
@@ -17140,6 +19150,61 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-f4663d76",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "brady",
+            "c",
+            "combinations",
+            "consonant count",
+            "how many consonants",
+            "most common letter",
+            "most frequent letter",
+            "n choose k",
+            "number of consonants",
+            "ways to choose",
+            "which letter appears most"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.consonants",
+            [
+              "aggregate.commonLetter",
+              [
+                "sense.lastWord"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 6,
       "fit": {
         "ok": 2,
@@ -20364,6 +22429,66 @@
       }
     },
     {
+      "id": "n-1f03263a",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "c",
+            "combinations",
+            "consonant count",
+            "how many consonants",
+            "n choose k",
+            "number of consonants",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.consonants",
+            [
+              "aggregate.shortest",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-1f37bfe8",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -20465,6 +22590,66 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-20cf696e",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "consonant count",
+            "finley",
+            "how many consonants",
+            "n choose k",
+            "number of consonants",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.consonants",
+            [
+              "aggregate.shortest",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 8,
       "fit": {
         "ok": 1,
@@ -21777,6 +23962,66 @@
       }
     },
     {
+      "id": "n-674e046f",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "butler",
+            "combinations",
+            "how many vowels",
+            "n choose k",
+            "number of vowels",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.vowels",
+            [
+              "aggregate.shortest",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-6ab28741",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -22224,6 +24469,66 @@
       }
     },
     {
+      "id": "n-8a54b6b3",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "c",
+            "combinations",
+            "how many vowels",
+            "n choose k",
+            "number of vowels",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.vowels",
+            [
+              "aggregate.shortest",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-8b0ca9ac",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -22513,6 +24818,62 @@
       }
     },
     {
+      "id": "n-99b91f3e",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "combinations",
+            "how many times in the list",
+            "n choose k",
+            "occurrences in the list",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.countIn",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ],
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-9a7d4aa9",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -22738,6 +25099,66 @@
       }
     },
     {
+      "id": "n-b999ba60",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "finley",
+            "how many vowels",
+            "n choose k",
+            "number of vowels",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.vowels",
+            [
+              "aggregate.shortest",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-bec913de",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -22935,6 +25356,70 @@
             },
             [
               "aggregate.countStrs",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-c8106853",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "dyke",
+            "how many vowels",
+            "n choose k",
+            "number of vowels",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.vowels",
+            [
+              "aggregate.shortest",
               [
                 "know.find",
                 {
@@ -23237,6 +25722,125 @@
       }
     },
     {
+      "id": "n-e6afedf9",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "butler",
+            "combinations",
+            "consonant count",
+            "how many consonants",
+            "n choose k",
+            "number of consonants",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.consonants",
+            [
+              "aggregate.shortest",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-e7462ac6",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "butler",
+            "combinations",
+            "how many vowels",
+            "longest one",
+            "longest word",
+            "n choose k",
+            "number of vowels",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.vowels",
+            [
+              "aggregate.longest",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-ec04cc2c",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -23267,6 +25871,124 @@
             },
             [
               "aggregate.countStrs",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-ece5851f",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "finley",
+            "how many vowels",
+            "longest one",
+            "longest word",
+            "n choose k",
+            "number of vowels",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.vowels",
+            [
+              "aggregate.longest",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-ed3a7879",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "c",
+            "combinations",
+            "consonant count",
+            "how many consonants",
+            "longest one",
+            "longest word",
+            "n choose k",
+            "number of consonants",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.consonants",
+            [
+              "aggregate.longest",
               [
                 "know.find",
                 {
@@ -23724,6 +26446,65 @@
             },
             [
               "aggregate.countStrs",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-fce448c9",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "butler",
+            "combinations",
+            "consonant count",
+            "how many consonants",
+            "longest one",
+            "longest word",
+            "n choose k",
+            "number of consonants",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.consonants",
+            [
+              "aggregate.longest",
               [
                 "know.find",
                 {
@@ -37712,6 +40493,70 @@
       }
     },
     {
+      "id": "n-0319c525",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "dyke",
+            "how many times in the list",
+            "item number",
+            "n choose k",
+            "nth",
+            "occurrences in the list",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.countIn",
+            [
+              "sense.content"
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-041f76fb",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -37895,6 +40740,70 @@
       }
     },
     {
+      "id": "n-068291bf",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "combinations",
+            "how many times in the list",
+            "item number",
+            "n choose k",
+            "nth",
+            "occurrences in the list",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.countIn",
+            [
+              "sense.content"
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-069e375e",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -38016,6 +40925,70 @@
       ],
       "mem": null,
       "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-0ab01bd0",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "brady",
+            "combinations",
+            "how many times in the list",
+            "item number",
+            "n choose k",
+            "nth",
+            "occurrences in the list",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.countIn",
+            [
+              "sense.content"
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 10,
       "fit": {
         "ok": 1,
@@ -38266,6 +41239,75 @@
       ],
       "mem": null,
       "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-116b1d55",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "count of",
+            "element",
+            "how many times",
+            "how often",
+            "item number",
+            "m",
+            "n choose k",
+            "nth",
+            "occurrences",
+            "position",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.occurrences",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                },
+                {
+                  "lit": "author"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 10,
       "fit": {
         "ok": 1,
@@ -39787,6 +42829,70 @@
       }
     },
     {
+      "id": "n-31e363f8",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "at which position",
+            "binomial coefficient",
+            "combinations",
+            "everett",
+            "item number",
+            "n choose k",
+            "nth",
+            "position of",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.indexOf",
+            [
+              "sense.text"
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-3293b946",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -40290,6 +43396,141 @@
       }
     },
     {
+      "id": "n-43acaa23",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "brady",
+            "combinations",
+            "how many times in the list",
+            "item number",
+            "n choose k",
+            "nth",
+            "occurrences in the list",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.countIn",
+            [
+              "sense.content"
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-4579f2f7",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "add the digits",
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "consonant count",
+            "digit sum",
+            "element",
+            "everett",
+            "how many consonants",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of consonants",
+            "position",
+            "sum of the digits",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.digitSum",
+            [
+              "aggregate.consonants",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-47f44b49",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -40396,6 +43637,77 @@
                 ],
                 {
                   "lit": 2
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-4929ae78",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "add the digits",
+            "binomial coefficient",
+            "boyd",
+            "choose",
+            "combinations",
+            "consonant count",
+            "digit sum",
+            "element",
+            "how many consonants",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of consonants",
+            "position",
+            "sum of the digits",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.digitSum",
+            [
+              "aggregate.consonants",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
                 }
               ]
             ]
@@ -40898,6 +44210,81 @@
                 ],
                 {
                   "lit": -1
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-5174eb36",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "consonant count",
+            "digit count",
+            "dyke",
+            "element",
+            "how many consonants",
+            "how many digits",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of consonants",
+            "number of digits",
+            "position",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.digitCount",
+            [
+              "aggregate.consonants",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
                 }
               ]
             ]
@@ -41652,6 +45039,81 @@
                 ],
                 {
                   "lit": -1
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-669f7f63",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "digit count",
+            "dyke",
+            "element",
+            "how many digits",
+            "how many vowels",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of digits",
+            "number of vowels",
+            "position",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.digitCount",
+            [
+              "aggregate.vowels",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
                 }
               ]
             ]
@@ -42680,6 +46142,71 @@
       }
     },
     {
+      "id": "n-7beb7977",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "combinations",
+            "how many times",
+            "how often",
+            "item number",
+            "n choose k",
+            "nth",
+            "occurrences",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.occurrences",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ],
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-7d77b048",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -43311,6 +46838,77 @@
       }
     },
     {
+      "id": "n-8a972fb5",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "consonant count",
+            "digit count",
+            "element",
+            "finley",
+            "how many consonants",
+            "how many digits",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of consonants",
+            "number of digits",
+            "position",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.digitCount",
+            [
+              "aggregate.consonants",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-8ad0c5d2",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -43551,6 +47149,138 @@
       ],
       "mem": null,
       "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-94eb5b6b",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "at which position",
+            "binomial coefficient",
+            "boyd",
+            "combinations",
+            "item number",
+            "n choose k",
+            "nth",
+            "position of",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.indexOf",
+            [
+              "sense.text"
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-958d9aa5",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "at which position",
+            "binomial coefficient",
+            "combinations",
+            "dyke",
+            "item number",
+            "n choose k",
+            "nth",
+            "position of",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.indexOf",
+            [
+              "sense.text"
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 10,
       "fit": {
         "ok": 1,
@@ -47187,6 +50917,70 @@
       }
     },
     {
+      "id": "n-d5adbe48",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "at which position",
+            "binomial coefficient",
+            "brady",
+            "combinations",
+            "item number",
+            "n choose k",
+            "nth",
+            "position of",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.indexOf",
+            [
+              "sense.text"
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-d8e78878",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -47751,6 +51545,70 @@
       ],
       "mem": null,
       "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-e311f48e",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "everett",
+            "how many times in the list",
+            "item number",
+            "n choose k",
+            "nth",
+            "occurrences in the list",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.countIn",
+            [
+              "sense.content"
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 10,
       "fit": {
         "ok": 1,
@@ -48446,6 +52304,70 @@
       ],
       "mem": null,
       "height": 6,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-f043b63d",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "combinations",
+            "how many times in the list",
+            "item number",
+            "n choose k",
+            "nth",
+            "occurrences in the list",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.countIn",
+            [
+              "sense.content"
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 10,
       "fit": {
         "ok": 1,
@@ -50089,6 +54011,174 @@
       }
     },
     {
+      "id": "n-0e985953",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "brady",
+            "choose",
+            "combinations",
+            "consonant count",
+            "element",
+            "how many consonants",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of consonants",
+            "position",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.consonants",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "alias"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-0f48a480",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "element",
+            "how many vowels",
+            "item number",
+            "m",
+            "n choose k",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "g"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "jean"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.vowels",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "alias"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-0f9f9c93",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -50167,6 +54257,83 @@
       }
     },
     {
+      "id": "n-13e96937",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "brady",
+            "choose",
+            "combinations",
+            "element",
+            "how many words",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of words",
+            "position",
+            "ways to choose",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.words",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "aliases"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-19154682",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -50231,6 +54398,161 @@
       ],
       "mem": null,
       "height": 5,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-1e1f3713",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "brady",
+            "choose",
+            "combinations",
+            "element",
+            "how many vowels",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.vowels",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "alias"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-28342169",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "dyke",
+            "how many words",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of words",
+            "ways to choose",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.words",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "crypto-tickers"
+                  },
+                  {
+                    "lit": "crypto ticker"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
       "size": 13,
       "fit": {
         "ok": 1,
@@ -50559,6 +54881,83 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-390f3f58",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "brady",
+            "choose",
+            "combinations",
+            "consonant count",
+            "element",
+            "how many consonants",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of consonants",
+            "position",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.consonants",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "aliases"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
       "size": 13,
       "fit": {
         "ok": 1,
@@ -51012,6 +55411,80 @@
       }
     },
     {
+      "id": "n-525e2be9",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "butler",
+            "combinations",
+            "how many words",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of words",
+            "ways to choose",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.words",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "crypto-tickers"
+                  },
+                  {
+                    "lit": "crypto ticker"
+                  }
+                ],
+                {
+                  "lit": -1
+                }
+              ],
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-52c3298a",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -51384,6 +55857,83 @@
       ],
       "mem": null,
       "height": 5,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-73cd62e2",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "brady",
+            "choose",
+            "combinations",
+            "element",
+            "how many vowels",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.vowels",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "aliases"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
       "size": 13,
       "fit": {
         "ok": 1,
@@ -51998,6 +56548,83 @@
       }
     },
     {
+      "id": "n-9e00b03b",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "brady",
+            "choose",
+            "combinations",
+            "element",
+            "how many words",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of words",
+            "position",
+            "ways to choose",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.words",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "alias"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-a4d0e37f",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -52400,6 +57027,97 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-bc7c8db7",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "element",
+            "how many words",
+            "item number",
+            "m",
+            "n choose k",
+            "nth",
+            "number of words",
+            "position",
+            "ways to choose",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "g"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "jean"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.words",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "alias"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
       "size": 13,
       "fit": {
         "ok": 1,
@@ -52945,6 +57663,97 @@
       }
     },
     {
+      "id": "n-e2387a45",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "consonant count",
+            "element",
+            "how many consonants",
+            "item number",
+            "m",
+            "n choose k",
+            "nth",
+            "number of consonants",
+            "position",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "g"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "jean"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.consonants",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+                  },
+                  {
+                    "lit": "author"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-tidytuesday-gutenberg-authors-5f83ea"
+              },
+              {
+                "lit": "author"
+              },
+              {
+                "lit": "alias"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-f1595aee",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -53184,6 +57993,80 @@
       }
     },
     {
+      "id": "n-f746b4ce",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "c",
+            "combinations",
+            "how many words",
+            "item number",
+            "n choose k",
+            "nth",
+            "number of words",
+            "ways to choose",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.words",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "crypto-tickers"
+                  },
+                  {
+                    "lit": "crypto ticker"
+                  }
+                ],
+                {
+                  "lit": -1
+                }
+              ],
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              },
+              {
+                "lit": "cryptocurrency"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-f752b3cd",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -53255,6 +58138,883 @@
       "mem": null,
       "height": 4,
       "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-0d4480fe",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "count of",
+            "element",
+            "how many times",
+            "how often",
+            "item number",
+            "m",
+            "n choose k",
+            "nth",
+            "occurrences",
+            "position",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.occurrences",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                },
+                {
+                  "lit": "author"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-2233ff3e",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "c",
+            "combinations",
+            "how many times",
+            "how often",
+            "item number",
+            "n choose k",
+            "nth",
+            "occurrences",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.occurrences",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-23ebc69e",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "brady",
+            "choose",
+            "combinations",
+            "count of",
+            "element",
+            "how many times",
+            "how often",
+            "item number",
+            "n choose k",
+            "nth",
+            "occurrences",
+            "position",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.occurrences",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                },
+                {
+                  "lit": "author"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-27693daa",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "at which position",
+            "binomial coefficient",
+            "combinations",
+            "dyke",
+            "index of",
+            "item number",
+            "n choose k",
+            "nth",
+            "position of",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.indexOf",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-4b47b122",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "everett",
+            "how many times",
+            "how often",
+            "item number",
+            "n choose k",
+            "nth",
+            "occurrences",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.occurrences",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-58352f0e",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "boyd",
+            "choose",
+            "combinations",
+            "count of",
+            "element",
+            "how many times",
+            "how often",
+            "item number",
+            "n choose k",
+            "nth",
+            "occurrences",
+            "position",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.occurrences",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                },
+                {
+                  "lit": "author"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-5d26f0c6",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "at which position",
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "dyke",
+            "element",
+            "index of",
+            "item number",
+            "n choose k",
+            "nth",
+            "position",
+            "position of",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.indexOf",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                },
+                {
+                  "lit": "author"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-6d7afae9",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "at which position",
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "dyke",
+            "element",
+            "index of",
+            "item number",
+            "n choose k",
+            "nth",
+            "position",
+            "position of",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.indexOf",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                },
+                {
+                  "lit": "author"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-78ff5303",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "butler",
+            "combinations",
+            "how many times",
+            "how often",
+            "item number",
+            "n choose k",
+            "nth",
+            "occurrences",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.occurrences",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-792eb129",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "how many times",
+            "how often",
+            "item number",
+            "m",
+            "n choose k",
+            "nth",
+            "occurrences",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "williamson"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.occurrences",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-8126f07c",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "count of",
+            "element",
+            "how many times",
+            "how often",
+            "item number",
+            "m",
+            "n choose k",
+            "nth",
+            "occurrences",
+            "position",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.occurrences",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-christmas-novel-authors-967bab"
+                },
+                {
+                  "lit": "author"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 14,
       "fit": {
         "ok": 1,
         "fired": 1,
@@ -53336,6 +59096,160 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-9685f4bf",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "at which position",
+            "binomial coefficient",
+            "boyd",
+            "combinations",
+            "index of",
+            "item number",
+            "n choose k",
+            "nth",
+            "position of",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.indexOf",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-b7057c3b",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "at which position",
+            "binomial coefficient",
+            "brady",
+            "combinations",
+            "index of",
+            "item number",
+            "n choose k",
+            "nth",
+            "position of",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.indexOf",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 14,
       "fit": {
         "ok": 1,
@@ -55899,6 +61813,55 @@
           },
           [
             "aggregate.digitCount",
+            [
+              "sense.wordCount"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-03cce550",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "as a percentage",
+            "m",
+            "to the second power",
+            "what percent",
+            "what percentage"
+          ]
+        ],
+        [
+          "has",
+          "williamson"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.asPercent",
+          {
+            "lit": 1933
+          },
+          [
+            "transform.square",
             [
               "sense.wordCount"
             ]
@@ -60475,6 +66438,51 @@
       }
     },
     {
+      "id": "n-9df69f03",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "as a percentage",
+            "c",
+            "to the second power",
+            "what percent",
+            "what percentage"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.asPercent",
+          {
+            "lit": 1920
+          },
+          [
+            "transform.square",
+            [
+              "sense.wordCount"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-9f3cce50",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -63383,6 +69391,115 @@
       }
     },
     {
+      "id": "n-046ded20",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "butler",
+            "combinations",
+            "how many vowels",
+            "n choose k",
+            "number of vowels",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.vowels",
+            [
+              "sense.wordAt",
+              {
+                "lit": 3
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-05b3b325",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "character count",
+            "combinations",
+            "how many characters",
+            "m",
+            "n choose k",
+            "number of characters",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "williamson"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.chars",
+            [
+              "aggregate.shortest",
+              [
+                "sense.words"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-0763fdbf",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -63583,6 +69700,60 @@
       }
     },
     {
+      "id": "n-16b95b18",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "c",
+            "character count",
+            "combinations",
+            "how many characters",
+            "n choose k",
+            "number of characters",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.chars",
+            [
+              "aggregate.shortest",
+              [
+                "sense.words"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-1fb19e1a",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -63628,6 +69799,58 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-20d179b0",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "alice",
+            "binomial coefficient",
+            "combinations",
+            "how many lines",
+            "line count",
+            "lines of code",
+            "n choose k",
+            "number of lines",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.lines",
+            [
+              "sense.after",
+              {
+                "lit": "is"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -64146,6 +70369,64 @@
       }
     },
     {
+      "id": "n-405f8c6a",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "dyke",
+            "how many vowels",
+            "n choose k",
+            "number of vowels",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.vowels",
+            [
+              "aggregate.shortest",
+              [
+                "sense.content"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-42d1755e",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -64510,6 +70791,118 @@
       }
     },
     {
+      "id": "n-57dc9f66",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "consonant count",
+            "how many consonants",
+            "m",
+            "n choose k",
+            "number of consonants",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "williamson"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.consonants",
+            [
+              "aggregate.shortest",
+              [
+                "sense.content"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-598eb43e",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "c",
+            "combinations",
+            "consonant count",
+            "how many consonants",
+            "n choose k",
+            "number of consonants",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.consonants",
+            [
+              "aggregate.shortest",
+              [
+                "sense.content"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-606a827d",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -64790,6 +71183,112 @@
             ],
             [
               "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-6ae33fe3",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "c",
+            "combinations",
+            "how many vowels",
+            "n choose k",
+            "number of vowels",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.vowels",
+            [
+              "sense.wordAt",
+              {
+                "lit": 3
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-6bb713af",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "how many vowels",
+            "m",
+            "n choose k",
+            "number of vowels",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "williamson"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.vowels",
+            [
+              "sense.wordAt",
+              {
+                "lit": 3
+              }
             ]
           ]
         ]
@@ -65111,6 +71610,60 @@
       }
     },
     {
+      "id": "n-747d4cf8",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "brady",
+            "combinations",
+            "how many vowels",
+            "n choose k",
+            "number of vowels",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.vowels",
+            [
+              "aggregate.shortest",
+              [
+                "sense.words"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-749c1225",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -65367,6 +71920,58 @@
       }
     },
     {
+      "id": "n-7a659669",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "alice",
+            "binomial coefficient",
+            "combinations",
+            "count of",
+            "how many times",
+            "how often",
+            "n choose k",
+            "occurrences",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.occurrences",
+            [
+              "sense.lastWord"
+            ],
+            [
+              "sense.roman"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-7d775cf3",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -65504,6 +72109,64 @@
               "aggregate.chars",
               [
                 "sense.lastWord"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-8020caa1",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "consonant count",
+            "dyke",
+            "how many consonants",
+            "n choose k",
+            "number of consonants",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.consonants",
+            [
+              "aggregate.shortest",
+              [
+                "sense.words"
               ]
             ]
           ]
@@ -66237,6 +72900,64 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-98ee75f5",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "character count",
+            "combinations",
+            "how many characters",
+            "m",
+            "n choose k",
+            "number of characters",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "williamson"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.chars",
+            [
+              "aggregate.shortest",
+              [
+                "sense.content"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -67345,6 +74066,57 @@
       }
     },
     {
+      "id": "n-c5bb4735",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "c",
+            "combinations",
+            "consonant count",
+            "how many consonants",
+            "n choose k",
+            "number of consonants",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.consonants",
+            [
+              "sense.wordAt",
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-c8dd272f",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -67386,6 +74158,61 @@
       ],
       "mem": null,
       "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-c9d57ac8",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "consonant count",
+            "how many consonants",
+            "m",
+            "n choose k",
+            "number of consonants",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "williamson"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.consonants",
+            [
+              "sense.wordAt",
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -67439,6 +74266,58 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-cbd37de5",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "butler",
+            "combinations",
+            "how many lines",
+            "line count",
+            "lines of code",
+            "n choose k",
+            "number of lines",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.lines",
+            [
+              "sense.after",
+              {
+                "lit": "is"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -67548,6 +74427,57 @@
       }
     },
     {
+      "id": "n-ce970333",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "c",
+            "convert",
+            "equals",
+            "how many",
+            "is how many",
+            "shortest",
+            "shortest one",
+            "shortest word"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.convert",
+          {
+            "lit": 1920
+          },
+          [
+            "sense.roman"
+          ],
+          [
+            "aggregate.shortest",
+            [
+              "sense.words"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-d0d0a2bf",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -67589,6 +74519,58 @@
       ],
       "mem": null,
       "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-d1775715",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "c",
+            "combinations",
+            "how many lines",
+            "line count",
+            "lines of code",
+            "n choose k",
+            "number of lines",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.lines",
+            [
+              "sense.after",
+              {
+                "lit": "is"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
       "size": 6,
       "fit": {
         "ok": 1,
@@ -67913,6 +74895,60 @@
       }
     },
     {
+      "id": "n-db4be1f0",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "c",
+            "character count",
+            "combinations",
+            "how many characters",
+            "n choose k",
+            "number of characters",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1920
+          },
+          [
+            "aggregate.chars",
+            [
+              "aggregate.shortest",
+              [
+                "sense.content"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
       "id": "n-db5ee39e",
       "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
       "gen": 10,
@@ -68098,6 +75134,109 @@
             ],
             [
               "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-e585b580",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "alice",
+            "at which position",
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "index of",
+            "n choose k",
+            "position of",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1933
+          },
+          [
+            "aggregate.indexOf",
+            [
+              "sense.lastWord"
+            ],
+            [
+              "sense.roman"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-e8047d35",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "finley",
+            "how many vowels",
+            "n choose k",
+            "number of vowels",
+            "vowel count",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.vowels",
+            [
+              "sense.wordAt",
+              {
+                "lit": 3
+              }
             ]
           ]
         ]
@@ -68542,6 +75681,108 @@
             [
               "sense.text"
             ],
+            [
+              "sense.wordAt",
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-fd298516",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "combinations",
+            "consonant count",
+            "finley",
+            "how many consonants",
+            "n choose k",
+            "number of consonants",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1909
+          },
+          [
+            "aggregate.consonants",
+            [
+              "sense.wordAt",
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 6,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 23
+      }
+    },
+    {
+      "id": "n-feaf7077",
+      "task": "fr-tidytuesday-christmas-novel-aut-0473ab",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "butler",
+            "combinations",
+            "consonant count",
+            "how many consonants",
+            "n choose k",
+            "number of consonants",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "deathdate"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          {
+            "lit": 1937
+          },
+          [
+            "aggregate.consonants",
             [
               "sense.wordAt",
               {
@@ -76348,6 +83589,7 @@
   "stages": [
     "334135eb6b83452680892dbbc34e1bdc267fbf61cf3f3a9ba432c11d384b29f0",
     "c3d53067c068aafa8fb2fecc19576f2a82b1df2e29efcababa16404baea6c382",
-    "419fd0e100c4308bd98871f4d2f9233db57e96e883126230fbcf80c7afef61ca"
+    "419fd0e100c4308bd98871f4d2f9233db57e96e883126230fbcf80c7afef61ca",
+    "b7c47b1c43eeede559556d609bf3bd5ecb65a6ea124176e9967982e17ee3f490"
   ]
 }
