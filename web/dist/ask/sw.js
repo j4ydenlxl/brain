@@ -3,7 +3,7 @@
 // fetched at install, LAZY on its first fetch. A POST, anything under /api/ and any URL not listed are never
 // intercepted and never cached; activate deletes every older version's cache.
 'use strict';
-const VERSION = "75c71a285d6cdfcd5871a2a81083c125dfeef46fbeba568554eb2a65a88766cf";
+const VERSION = "58512b379402501faaa09ee43caaf883b5e387b372ea77efa0ac0908ed6e26b6";
 const PREFIX = "dilation-pocket-";
 const CACHE = PREFIX + VERSION;
 const PRECACHE = [
@@ -16,7 +16,7 @@ const PRECACHE = [
   {"url":"/organism/act/converse.mjs","sha256":"4389c43af457157a5c0e593a27c7e63756f285017b8f66b3046210194099c717"},
   {"url":"/organism/act/thread.mjs","sha256":"431a1f2461147b15f471c9c47a6d232b2c874a4f09defa9d55bfb7ea20f7fe62"},
   {"url":"/organism/act/cells-tab.mjs","sha256":"677518a29deb43883caa786ca74a79a39aec2ea33166ee004b20d49121be7ea6"},
-  {"url":"/organism/cells.json","sha256":"0da0fa1e3a1f83558473cdaa25867fcb0576fc8b4e761e7fb27d83698c1a74d8"},
+  {"url":"/organism/cells.json","sha256":"9bcdf9b90085901ef3a33a782ff394b03888519be42d070e4e5677e543a2b885"},
   {"url":"/organism/cells/capital-of-direct-g1.mjs","sha256":"7e94693a8f38cf517b2f70dda3ec46c214683d2915f500cb7021de43b7470c47"},
   {"url":"/organism/cells/essay-ocean-salt-direct-g1.mjs","sha256":"f989dd5934c04cf552761fd096512962b0569fd6a7d5703e18c06825211b6407"},
   {"url":"/organism/cells/fragment-direct-g1.mjs","sha256":"d4506f7361b4a45a1ba70a9919b3f92b9864e8f37af4efc1156aa15d8c2578b1"},
@@ -535,10 +535,11 @@ const PRECACHE = [
   {"url":"/organism/cells/state-code-of-state-n-73f7-smaller-neo-g10.mjs","sha256":"ebaf1985d63b05eaa73d4d335f82a7838a17070acdc4760505b76f7563542e69"},
   {"url":"/organism/cells/fr-tidytuesday-holiday-movies-cdef-0dfcb1-neo-g10.mjs","sha256":"40463e05c52f6c317cd000161ff99648225294865ea6ad44d0ccf7889ce6e941"},
   {"url":"/organism/cells/state-code-of-state-n-73f7-larger-neo-g10.mjs","sha256":"e160dc1b2d7cee5c20e53995d8d17775fd7ef93e25f2a435f861b0332b6e5862"},
+  {"url":"/organism/cells/population-of-year-61d1-sum-neo-g10.mjs","sha256":"965fd7cd5cf9ad259eeafd7551c575678d03845a98356fd6cc38a7b32292ff15"},
   {"url":"/organism/grow/neo-core.mjs","sha256":"6031729fbbe9ae4c3560e6546bd4b193b8a40168142001003ad3e4ed14e092c3"},
   {"url":"/organism/grow/neo-kernel.mjs","sha256":"cf3f50ec7d64d0e159b9738cfca595edde21cd5c71aff3eea9815eb3aad8411e"},
   {"url":"/organism/web/pocket-era.mjs","sha256":"6c7638fd9116fd17e7b11ed6aa5282b30ec1d743f78153f8585ce2b555ef0caa"},
-  {"url":"/organism/era/tasks.json","sha256":"4d6483ce472fce3df909adef9ab4e916eb9c8a9763c3f14096895b500e4e85d3"}
+  {"url":"/organism/era/tasks.json","sha256":"24700ccb121972d56287354555879e0caeb683b3a1cc5ae3f987ab70542b7423"}
 ];
 const LAZY = [
   {"url":"/organism/era/tasks/10-min-sampled-avg-of-352a-compare.json","sha256":"90514b722f0cff0034559e453c8121e2ad6ecd87be7d82c91e3ccb913288da1e"},
