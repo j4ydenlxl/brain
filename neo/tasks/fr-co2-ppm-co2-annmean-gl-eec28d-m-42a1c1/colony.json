@@ -2,30 +2,29 @@
   "task": "fr-co2-ppm-co2-annmean-gl-eec28d-m-42a1c1",
   "generation": 10,
   "kernel": 2,
-  "at": "2026-12-15T10:38:33.807Z",
+  "at": "2026-12-20T12:49:34.521Z",
   "stats": {
-    "generated": 200034,
-    "distinct": 72724,
-    "kept": 108,
-    "know": 73,
+    "generated": 160437,
+    "distinct": 66592,
+    "kept": 110,
+    "know": 75,
     "byFamily": {
       "memory": 35,
       "know": 8,
       "sense": 3,
-      "transform": 49,
+      "transform": 51,
       "compute": 13
     },
     "bySource": {
-      "parent": 104,
-      "memory": 1,
-      "open": 2,
-      "enum": 1
+      "parent": 108,
+      "enum": 1,
+      "template": 1
     },
-    "maxHeight": 6,
+    "maxHeight": 7,
     "devOk": 31,
     "devN": 31,
-    "ms": 214456,
-    "cellsPerSecond": 933,
+    "ms": 189137,
+    "cellsPerSecond": 848,
     "capped": null,
     "packs": [
       "crypto-tickers",
@@ -35,13 +34,13 @@
     "cursor": {
       "v": 1,
       "basis": "93441a89de6cb0cc9ef181cde90d211526e7d2ac8cf32844a4b4f4bd6e9076b8",
-      "round": 0,
-      "at": 113619,
+      "round": 1,
+      "at": 254212,
       "maxCost": 7,
       "done": false,
-      "cost": 5,
-      "prim": "transform.mod",
-      "tpl": 3000
+      "cost": 6,
+      "prim": "aggregate.indexOf",
+      "tpl": 4029
     }
   },
   "cells": [
@@ -6754,6 +6753,84 @@
       }
     },
     {
+      "id": "n-8570055c",
+      "task": "fr-co2-ppm-co2-annmean-gl-eec28d-m-42a1c1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "add the digits",
+            "digit sum",
+            "element",
+            "item number",
+            "me",
+            "multiplicative inverse",
+            "nth",
+            "one over",
+            "position",
+            "reciprocal",
+            "sum of the digits"
+          ]
+        ],
+        [
+          "has",
+          "uncertainty"
+        ]
+      ],
+      "pyramid": [
+        "render.decimals",
+        [
+          "transform.reciprocal",
+          [
+            "aggregate.digitSum",
+            [
+              "know.num",
+              [
+                "know.lookup",
+                [
+                  "transform.nthStr",
+                  [
+                    "know.find",
+                    {
+                      "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                    },
+                    {
+                      "lit": "n unique"
+                    }
+                  ],
+                  {
+                    "lit": -1
+                  }
+                ],
+                {
+                  "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                },
+                {
+                  "lit": "n unique"
+                },
+                {
+                  "lit": "n total"
+                }
+              ]
+            ]
+          ]
+        ],
+        {
+          "lit": 2
+        }
+      ],
+      "mem": null,
+      "height": 7,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 31
+      }
+    },
+    {
       "id": "n-8841da1c",
       "task": "fr-co2-ppm-co2-annmean-gl-eec28d-m-42a1c1",
       "gen": 10,
@@ -7098,6 +7175,140 @@
       "mem": null,
       "height": 5,
       "size": 21,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 31
+      }
+    },
+    {
+      "id": "n-ad639a3d",
+      "task": "fr-co2-ppm-co2-annmean-gl-eec28d-m-42a1c1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "delete",
+            "element",
+            "invert case",
+            "item number",
+            "multiplicative inverse",
+            "name",
+            "nth",
+            "one over",
+            "position",
+            "reciprocal",
+            "remove",
+            "strip out",
+            "swap case",
+            "toggle case",
+            "without"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            ".07."
+          ]
+        },
+        [
+          "transform.remove",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-tidytuesday-internal-calls-10b0d2"
+              },
+              {
+                "lit": "package"
+              }
+            ],
+            {
+              "lit": -1
+            }
+          ],
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-tidytuesday-internal-calls-10b0d2"
+              },
+              {
+                "lit": "n unique"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "uncertainty"
+            }
+          ]
+        ],
+        [
+          "render.number",
+          [
+            "transform.reciprocal",
+            [
+              "know.num",
+              [
+                "know.lookup",
+                [
+                  "transform.nthStr",
+                  [
+                    "know.find",
+                    {
+                      "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                    },
+                    {
+                      "lit": "n unique"
+                    }
+                  ],
+                  {
+                    "lit": 1
+                  }
+                ],
+                {
+                  "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                },
+                {
+                  "lit": "n unique"
+                },
+                {
+                  "lit": "n total"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 7,
+      "size": 28,
       "fit": {
         "ok": 1,
         "fired": 1,
@@ -8164,6 +8375,7 @@
     "8bd3ecc1c693805d2c07d699bee441370f897989536738042e0a230fd80dce8d",
     "59a337b85aaf47e85b2a607ab697a7c5968d8e5d53ab3aa3e3ff5987d4caa693",
     "addf7663d510c6714a67167165872e09de9bc8ed79dc9497cb4bdb38dd876005",
-    "39c8ee7cc1fb9575a7b30b17f3ae68f631f2ec9664e9867b175e886a195332f0"
+    "39c8ee7cc1fb9575a7b30b17f3ae68f631f2ec9664e9867b175e886a195332f0",
+    "d871ed294a67c3772480ee7b425a17c6f73d2a3d3543f65c80ffb0d567b5d81f"
   ]
 }
