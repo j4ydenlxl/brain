@@ -2,47 +2,46 @@
   "task": "mean-cumulative-mass-5faa-smaller",
   "generation": 10,
   "kernel": 2,
-  "at": "2026-11-18T13:13:40.855Z",
+  "at": "2026-12-22T16:32:25.785Z",
   "stats": {
-    "generated": 155124,
-    "distinct": 34325,
+    "generated": 91252,
+    "distinct": 86866,
     "kept": 186,
-    "know": 48,
+    "know": 47,
     "byFamily": {
       "route": 7,
-      "transform": 51,
+      "transform": 48,
       "compare": 3,
       "memory": 102,
+      "compute": 4,
       "series": 1,
       "aggregate": 17,
-      "iterate": 4,
-      "compute": 1
+      "iterate": 4
     },
     "bySource": {
       "parent": 171,
-      "open": 3,
       "enum": 4,
-      "template": 8
+      "open": 11
     },
     "maxHeight": 8,
     "devOk": 100,
     "devN": 100,
-    "ms": 160927,
-    "cellsPerSecond": 964,
+    "ms": 181812,
+    "cellsPerSecond": 502,
     "capped": "ms",
     "packs": [
       "fr-glacier-mass-balance-glaciers-86f5e7"
     ],
     "cursor": {
       "v": 1,
-      "basis": "b37c45166b5eada8de753e11d35ed197e7a6ba2d556d09b869046407218a7b54",
+      "basis": "b8a7df4fe55c05efbb2d57323b5db6660c59b51069a676eb4b095849e57b9f92",
       "round": 1,
-      "at": 264179,
+      "at": 170404,
       "maxCost": 7,
       "done": false,
-      "cost": 6,
-      "prim": "iterate.rangeFrom",
-      "tpl": 3244
+      "cost": 5,
+      "prim": "iterate.powers",
+      "tpl": 6000
     }
   },
   "cells": [
@@ -1108,7 +1107,7 @@
       }
     },
     {
-      "id": "n-6fce61ab",
+      "id": "n-a03242fd",
       "task": "mean-cumulative-mass-5faa-smaller",
       "gen": 10,
       "parents": [],
@@ -1116,11 +1115,16 @@
         [
           "hasAny",
           [
-            "above",
             "balance",
-            "bigger than",
-            "greater than",
-            "more than"
+            "biggest",
+            "diagonal",
+            "greatest",
+            "highest",
+            "hypotenuse",
+            "largest",
+            "maximum",
+            "pythagoras",
+            "pythagorean"
           ]
         ],
         [
@@ -1153,89 +1157,26 @@
         ]
       ],
       "pyramid": [
-        "render.listNums",
+        "render.number",
         [
-          "transform.above",
+          "compute.hypot",
           [
-            "sense.numbers"
+            "sense.howMany"
           ],
           [
-            "sense.first"
+            "aggregate.max",
+            [
+              "sense.numbers"
+            ]
           ]
         ]
       ],
       "mem": null,
-      "height": 3,
-      "size": 4,
+      "height": 4,
+      "size": 5,
       "fit": {
-        "ok": 51,
-        "fired": 51,
-        "rows": 100
-      }
-    },
-    {
-      "id": "n-b5764621",
-      "task": "mean-cumulative-mass-5faa-smaller",
-      "gen": 10,
-      "parents": [],
-      "guard": [
-        [
-          "hasAny",
-          [
-            "above",
-            "balance",
-            "bigger than",
-            "greater than",
-            "more than"
-          ]
-        ],
-        [
-          "not",
-          [
-            "has",
-            "of"
-          ]
-        ],
-        [
-          "not",
-          [
-            "has",
-            "larger"
-          ]
-        ],
-        [
-          "not",
-          [
-            "has",
-            "greater"
-          ]
-        ],
-        [
-          "not",
-          [
-            "has",
-            "compare"
-          ]
-        ]
-      ],
-      "pyramid": [
-        "render.listNums",
-        [
-          "transform.above",
-          [
-            "sense.numbers"
-          ],
-          [
-            "sense.second"
-          ]
-        ]
-      ],
-      "mem": null,
-      "height": 3,
-      "size": 4,
-      "fit": {
-        "ok": 49,
-        "fired": 49,
+        "ok": 100,
+        "fired": 100,
         "rows": 100
       }
     },
@@ -2432,6 +2373,112 @@
       }
     },
     {
+      "id": "n-056b1405",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "balance",
+            "biggest",
+            "greatest",
+            "highest",
+            "largest",
+            "lowest terms",
+            "maximum",
+            "reduce the fraction",
+            "simplest form",
+            "simplify the fraction"
+          ]
+        ],
+        [
+          "has",
+          "smaller"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "compute.fraction",
+          [
+            "aggregate.max",
+            [
+              "sense.listNums"
+            ]
+          ],
+          {
+            "lit": 1
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 33,
+        "fired": 33,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-fb12fe7f",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biggest",
+            "convert to base",
+            "greatest",
+            "highest",
+            "in base",
+            "in binary",
+            "in octal",
+            "is",
+            "largest",
+            "maximum",
+            "to binary",
+            "to hex"
+          ]
+        ],
+        [
+          "has",
+          "balance"
+        ],
+        [
+          "has",
+          "smaller"
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "compute.toBase",
+          [
+            "aggregate.max",
+            [
+              "sense.numbers"
+            ]
+          ],
+          [
+            "sense.wordCount"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 33,
+        "fired": 33,
+        "rows": 100
+      }
+    },
+    {
       "id": "n-6aa4e7b0",
       "task": "mean-cumulative-mass-5faa-smaller",
       "gen": 10,
@@ -2936,102 +2983,7 @@
       }
     },
     {
-      "id": "n-44148705",
-      "task": "mean-cumulative-mass-5faa-smaller",
-      "gen": 10,
-      "parents": [
-        "n-28bf298e"
-      ],
-      "guard": [
-        [
-          "not",
-          [
-            "hasAny",
-            [
-              "add",
-              "bound",
-              "compare",
-              "discards",
-              "feb",
-              "glob",
-              "gmsl",
-              "greater",
-              "increase",
-              "jan",
-              "larger",
-              "loa",
-              "makes",
-              "nhem",
-              "observations",
-              "rate",
-              "recreational",
-              "sum"
-            ]
-          ]
-        ]
-      ],
-      "pyramid": [
-        "render.str",
-        [
-          "transform.caesar",
-          [
-            "transform.nthStr",
-            [
-              "know.find",
-              {
-                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
-              },
-              {
-                "lit": "year"
-              }
-            ],
-            {
-              "lit": 1
-            }
-          ],
-          [
-            "know.num",
-            [
-              "know.lookup",
-              [
-                "transform.nthStr",
-                [
-                  "know.find",
-                  {
-                    "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
-                  },
-                  {
-                    "lit": "year"
-                  }
-                ],
-                {
-                  "lit": 2
-                }
-              ],
-              {
-                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
-              },
-              {
-                "lit": "year"
-              },
-              {
-                "lit": "mean cumulative mass balance"
-              }
-            ]
-          ]
-        ]
-      ],
-      "mem": null,
-      "height": 6,
-      "size": 17,
-      "fit": {
-        "ok": 4,
-        "fired": 4,
-        "rows": 100
-      }
-    },
-    {
-      "id": "n-f4a341a4",
+      "id": "n-b211f296",
       "task": "mean-cumulative-mass-5faa-smaller",
       "gen": 10,
       "parents": [
@@ -3045,6 +2997,8 @@
             [
               "1963jun",
               "add",
+              "burned",
+              "co2",
               "compare",
               "discards",
               "dividend",
@@ -3053,11 +3007,12 @@
               "greater",
               "increase",
               "jan",
+              "labor",
               "larger",
-              "loa",
               "makes",
               "nhem",
               "number",
+              "population",
               "rate",
               "recreational",
               "sp500",
@@ -3102,6 +3057,104 @@
                 ],
                 {
                   "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              },
+              {
+                "lit": "mean cumulative mass balance"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 17,
+      "fit": {
+        "ok": 4,
+        "fired": 4,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-b8806e2d",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [
+        "n-28bf298e"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "add",
+              "bound",
+              "burned",
+              "co2",
+              "compare",
+              "discards",
+              "feb",
+              "glob",
+              "gmsl",
+              "greater",
+              "increase",
+              "jan",
+              "labor",
+              "larger",
+              "makes",
+              "nhem",
+              "number",
+              "population",
+              "rate",
+              "recreational",
+              "sum"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "transform.caesar",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          [
+            "know.num",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                  },
+                  {
+                    "lit": "year"
+                  }
+                ],
+                {
+                  "lit": 2
                 }
               ],
               {
@@ -3361,7 +3414,7 @@
       }
     },
     {
-      "id": "n-e833454e",
+      "id": "n-9397b13c",
       "task": "mean-cumulative-mass-5faa-smaller",
       "gen": 10,
       "parents": [
@@ -3374,20 +3427,23 @@
             "hasAny",
             [
               "add",
-              "adjusted",
               "bound",
+              "burned",
+              "co2",
               "compare",
+              "csiro",
               "discards",
               "feb",
               "glob",
               "gmsl",
               "greater",
               "increase",
+              "labor",
               "larger",
               "lesser",
-              "loa",
               "makes",
-              "observations",
+              "number",
+              "population",
               "rate",
               "recreational",
               "sum",
@@ -3537,7 +3593,7 @@
       }
     },
     {
-      "id": "n-09d3201f",
+      "id": "n-2a398266",
       "task": "mean-cumulative-mass-5faa-smaller",
       "gen": 10,
       "parents": [
@@ -3551,9 +3607,12 @@
             [
               "1958oct",
               "add",
-              "adjusted",
               "bound",
+              "burned",
+              "city",
+              "co2",
               "compare",
+              "csiro",
               "date",
               "discards",
               "dividend",
@@ -3561,25 +3620,32 @@
               "feb",
               "glob",
               "greater",
+              "importantvote",
               "increase",
               "jan",
+              "labor",
               "larger",
-              "loa",
               "makes",
+              "mono",
               "name",
               "nationality",
               "nhem",
-              "observations",
+              "number",
               "player",
+              "population",
               "price",
-              "rank",
               "rate",
+              "raw",
               "recreational",
               "solid",
+              "song",
               "sp500",
               "sum",
+              "temp",
+              "title",
               "total",
-              "uncertainty"
+              "uncertainty",
+              "unres"
             ]
           ]
         ]
@@ -3792,7 +3858,7 @@
       }
     },
     {
-      "id": "n-a91e3659",
+      "id": "n-ae6dced7",
       "task": "mean-cumulative-mass-5faa-smaller",
       "gen": 10,
       "parents": [
@@ -3806,6 +3872,8 @@
             [
               "add",
               "bound",
+              "burned",
+              "co2",
               "compare",
               "discards",
               "dividend",
@@ -3814,15 +3882,18 @@
               "gmsl",
               "greater",
               "jan",
+              "labor",
               "larger",
               "makes",
               "number",
+              "population",
               "price",
               "rate",
               "recreational",
               "solid",
               "sp500",
-              "sum"
+              "sum",
+              "temp"
             ]
           ]
         ]
@@ -3869,95 +3940,6 @@
       "mem": null,
       "height": 6,
       "size": 13,
-      "fit": {
-        "ok": 2,
-        "fired": 2,
-        "rows": 100
-      }
-    },
-    {
-      "id": "n-1cdf70cf",
-      "task": "mean-cumulative-mass-5faa-smaller",
-      "gen": 10,
-      "parents": [
-        "n-1d2a6adc"
-      ],
-      "guard": [
-        [
-          "not",
-          [
-            "hasAny",
-            [
-              "9th",
-              "add",
-              "compare",
-              "discards",
-              "feb",
-              "glob",
-              "greater",
-              "jan",
-              "larger",
-              "rate",
-              "recreational",
-              "sum"
-            ]
-          ]
-        ]
-      ],
-      "pyramid": [
-        "render.str",
-        [
-          "transform.norm",
-          [
-            "transform.nthStr",
-            [
-              "know.find",
-              {
-                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
-              },
-              {
-                "lit": "year"
-              }
-            ],
-            {
-              "lit": 2
-            }
-          ],
-          [
-            "know.num",
-            [
-              "know.lookup",
-              [
-                "transform.nthStr",
-                [
-                  "know.find",
-                  {
-                    "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
-                  },
-                  {
-                    "lit": "year"
-                  }
-                ],
-                {
-                  "lit": 1
-                }
-              ],
-              {
-                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
-              },
-              {
-                "lit": "year"
-              },
-              {
-                "lit": "mean cumulative mass balance"
-              }
-            ]
-          ]
-        ]
-      ],
-      "mem": null,
-      "height": 6,
-      "size": 17,
       "fit": {
         "ok": 2,
         "fired": 2,
@@ -4063,7 +4045,7 @@
       }
     },
     {
-      "id": "n-955b658b",
+      "id": "n-4a1e7639",
       "task": "mean-cumulative-mass-5faa-smaller",
       "gen": 10,
       "parents": [
@@ -4078,12 +4060,15 @@
               "add",
               "compare",
               "discards",
+              "fires",
               "glob",
               "greater",
               "jan",
+              "labor",
               "larger",
+              "makes",
+              "population",
               "rate",
-              "recreational",
               "sum"
             ]
           ]
@@ -4248,11 +4233,10 @@
       }
     },
     {
-      "id": "n-fc12b987",
+      "id": "n-cee670a1",
       "task": "mean-cumulative-mass-5faa-smaller",
       "gen": 10,
       "parents": [
-        "n-1cdf70cf",
         "n-1d2a6adc"
       ],
       "guard": [
@@ -4264,14 +4248,15 @@
               "add",
               "compare",
               "discards",
-              "equally",
               "feb",
               "glob",
               "greater",
               "jan",
+              "labor",
               "larger",
+              "number",
+              "population",
               "rate",
-              "recreational",
               "sum"
             ]
           ]
@@ -7226,11 +7211,11 @@
       }
     },
     {
-      "id": "n-4dea315c",
+      "id": "n-692e4926",
       "task": "mean-cumulative-mass-5faa-smaller",
       "gen": 10,
       "parents": [
-        "n-e2baa0a8"
+        "n-a09ed85c"
       ],
       "guard": [
         [
@@ -7238,16 +7223,18 @@
           [
             "hasAny",
             [
-              "1962dec",
-              "add",
-              "bound",
+              "burned",
               "compare",
+              "csiro",
               "discards",
+              "gmsl",
               "greater",
               "larger",
-              "loa",
+              "lesser",
               "makes",
-              "smaller",
+              "number",
+              "rate",
+              "recreational",
               "sum"
             ]
           ]
@@ -7256,7 +7243,7 @@
       "pyramid": [
         "render.str",
         [
-          "transform.caesar",
+          "transform.norm",
           [
             "transform.nthStr",
             [
@@ -7273,7 +7260,7 @@
             }
           ],
           [
-            "series.next",
+            "series.prev",
             [
               "transform.nthStr",
               [
@@ -7392,11 +7379,11 @@
       }
     },
     {
-      "id": "n-cbf48a27",
+      "id": "n-cbd157f1",
       "task": "mean-cumulative-mass-5faa-smaller",
       "gen": 10,
       "parents": [
-        "n-a09ed85c"
+        "n-e2baa0a8"
       ],
       "guard": [
         [
@@ -7404,17 +7391,19 @@
           [
             "hasAny",
             [
-              "adjusted",
+              "1962dec",
+              "add",
+              "bound",
+              "co2",
               "compare",
               "discards",
-              "feb",
-              "gmsl",
-              "jan",
+              "fires",
+              "greater",
+              "labor",
               "larger",
               "makes",
-              "observations",
-              "rate",
-              "recreational",
+              "population",
+              "smaller",
               "sum"
             ]
           ]
@@ -7423,7 +7412,7 @@
       "pyramid": [
         "render.str",
         [
-          "transform.norm",
+          "transform.caesar",
           [
             "transform.nthStr",
             [
@@ -7440,7 +7429,7 @@
             }
           ],
           [
-            "series.prev",
+            "series.next",
             [
               "transform.nthStr",
               [
@@ -8355,6 +8344,334 @@
       }
     },
     {
+      "id": "n-6482ee39",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [
+        "n-367751b1"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "adjusted",
+              "bound",
+              "burned",
+              "feb",
+              "fires",
+              "glob",
+              "gmsl",
+              "increase",
+              "labor",
+              "larger",
+              "population",
+              "rate"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            {
+              "slot": 0
+            },
+            " has the smaller ",
+            {
+              "slot": 1
+            },
+            " ",
+            {
+              "slot": 2
+            },
+            " mass balance (",
+            {
+              "slot": 3
+            },
+            ".489 against ",
+            {
+              "slot": 4
+            },
+            ")."
+          ]
+        },
+        [
+          "render.listNums",
+          [
+            "transform.takeNums",
+            [
+              "sense.listNums"
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ],
+        [
+          "transform.pascal",
+          [
+            "sense.wordAt",
+            {
+              "lit": 2
+            }
+          ]
+        ],
+        [
+          "transform.pascal",
+          [
+            "sense.wordAt",
+            {
+              "lit": 3
+            }
+          ]
+        ],
+        [
+          "render.number",
+          [
+            "transform.round",
+            [
+              "series.prev",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                  },
+                  {
+                    "lit": "year"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              },
+              {
+                "lit": "mean cumulative mass balance"
+              }
+            ]
+          ]
+        ],
+        [
+          "render.number",
+          [
+            "transform.reverseDigits",
+            [
+              "know.num",
+              [
+                "know.lookup",
+                [
+                  "transform.nthStr",
+                  [
+                    "know.find",
+                    {
+                      "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                    },
+                    {
+                      "lit": "year"
+                    }
+                  ],
+                  {
+                    "lit": 2
+                  }
+                ],
+                {
+                  "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                },
+                {
+                  "lit": "year"
+                },
+                {
+                  "lit": "mean cumulative mass balance"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 7,
+      "size": 35,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-68146ee3",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [
+        "n-7ee7e49b"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "adjusted",
+              "bound",
+              "burned",
+              "feb",
+              "fires",
+              "glob",
+              "gmsl",
+              "increase",
+              "labor",
+              "larger",
+              "population",
+              "rate"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            {
+              "slot": 0
+            },
+            " has the smaller ",
+            {
+              "slot": 1
+            },
+            " ",
+            {
+              "slot": 2
+            },
+            " mass balance (",
+            {
+              "slot": 3
+            },
+            ".489 against ",
+            {
+              "slot": 4
+            },
+            ")."
+          ]
+        },
+        [
+          "render.listNums",
+          [
+            "transform.takeNums",
+            [
+              "sense.listNums"
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ],
+        [
+          "transform.pascal",
+          [
+            "sense.wordAt",
+            {
+              "lit": 2
+            }
+          ]
+        ],
+        [
+          "transform.pascal",
+          [
+            "sense.wordAt",
+            {
+              "lit": 3
+            }
+          ]
+        ],
+        [
+          "render.number",
+          [
+            "transform.round",
+            [
+              "series.prev",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                  },
+                  {
+                    "lit": "year"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              },
+              {
+                "lit": "mean cumulative mass balance"
+              }
+            ]
+          ]
+        ],
+        [
+          "render.plain",
+          [
+            "transform.reverseDigits",
+            [
+              "know.num",
+              [
+                "know.lookup",
+                [
+                  "transform.nthStr",
+                  [
+                    "know.find",
+                    {
+                      "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                    },
+                    {
+                      "lit": "year"
+                    }
+                  ],
+                  {
+                    "lit": 2
+                  }
+                ],
+                {
+                  "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                },
+                {
+                  "lit": "year"
+                },
+                {
+                  "lit": "mean cumulative mass balance"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 7,
+      "size": 35,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 100
+      }
+    },
+    {
       "id": "n-7ee7e49b",
       "task": "mean-cumulative-mass-5faa-smaller",
       "gen": 10,
@@ -8479,324 +8796,6 @@
         ],
         [
           "render.plain",
-          [
-            "transform.reverseDigits",
-            [
-              "know.num",
-              [
-                "know.lookup",
-                [
-                  "transform.nthStr",
-                  [
-                    "know.find",
-                    {
-                      "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
-                    },
-                    {
-                      "lit": "year"
-                    }
-                  ],
-                  {
-                    "lit": 2
-                  }
-                ],
-                {
-                  "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
-                },
-                {
-                  "lit": "year"
-                },
-                {
-                  "lit": "mean cumulative mass balance"
-                }
-              ]
-            ]
-          ]
-        ]
-      ],
-      "mem": null,
-      "height": 7,
-      "size": 35,
-      "fit": {
-        "ok": 1,
-        "fired": 1,
-        "rows": 100
-      }
-    },
-    {
-      "id": "n-f38d4717",
-      "task": "mean-cumulative-mass-5faa-smaller",
-      "gen": 10,
-      "parents": [
-        "n-7ee7e49b"
-      ],
-      "guard": [
-        [
-          "not",
-          [
-            "hasAny",
-            [
-              "bound",
-              "feb",
-              "glob",
-              "gmsl",
-              "increase",
-              "larger",
-              "rate"
-            ]
-          ]
-        ]
-      ],
-      "pyramid": [
-        "render.template",
-        {
-          "lit": [
-            {
-              "slot": 0
-            },
-            " has the smaller ",
-            {
-              "slot": 1
-            },
-            " ",
-            {
-              "slot": 2
-            },
-            " mass balance (",
-            {
-              "slot": 3
-            },
-            ".489 against ",
-            {
-              "slot": 4
-            },
-            ")."
-          ]
-        },
-        [
-          "render.listNums",
-          [
-            "transform.takeNums",
-            [
-              "sense.listNums"
-            ],
-            {
-              "lit": 1
-            }
-          ]
-        ],
-        [
-          "transform.pascal",
-          [
-            "sense.wordAt",
-            {
-              "lit": 2
-            }
-          ]
-        ],
-        [
-          "transform.pascal",
-          [
-            "sense.wordAt",
-            {
-              "lit": 3
-            }
-          ]
-        ],
-        [
-          "render.number",
-          [
-            "transform.round",
-            [
-              "series.prev",
-              [
-                "transform.nthStr",
-                [
-                  "know.find",
-                  {
-                    "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
-                  },
-                  {
-                    "lit": "year"
-                  }
-                ],
-                {
-                  "lit": 1
-                }
-              ],
-              {
-                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
-              },
-              {
-                "lit": "year"
-              },
-              {
-                "lit": "mean cumulative mass balance"
-              }
-            ]
-          ]
-        ],
-        [
-          "render.plain",
-          [
-            "transform.reverseDigits",
-            [
-              "know.num",
-              [
-                "know.lookup",
-                [
-                  "transform.nthStr",
-                  [
-                    "know.find",
-                    {
-                      "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
-                    },
-                    {
-                      "lit": "year"
-                    }
-                  ],
-                  {
-                    "lit": 2
-                  }
-                ],
-                {
-                  "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
-                },
-                {
-                  "lit": "year"
-                },
-                {
-                  "lit": "mean cumulative mass balance"
-                }
-              ]
-            ]
-          ]
-        ]
-      ],
-      "mem": null,
-      "height": 7,
-      "size": 35,
-      "fit": {
-        "ok": 1,
-        "fired": 1,
-        "rows": 100
-      }
-    },
-    {
-      "id": "n-fbd51c0a",
-      "task": "mean-cumulative-mass-5faa-smaller",
-      "gen": 10,
-      "parents": [
-        "n-367751b1"
-      ],
-      "guard": [
-        [
-          "not",
-          [
-            "hasAny",
-            [
-              "bound",
-              "feb",
-              "glob",
-              "gmsl",
-              "increase",
-              "larger",
-              "rate"
-            ]
-          ]
-        ]
-      ],
-      "pyramid": [
-        "render.template",
-        {
-          "lit": [
-            {
-              "slot": 0
-            },
-            " has the smaller ",
-            {
-              "slot": 1
-            },
-            " ",
-            {
-              "slot": 2
-            },
-            " mass balance (",
-            {
-              "slot": 3
-            },
-            ".489 against ",
-            {
-              "slot": 4
-            },
-            ")."
-          ]
-        },
-        [
-          "render.listNums",
-          [
-            "transform.takeNums",
-            [
-              "sense.listNums"
-            ],
-            {
-              "lit": 1
-            }
-          ]
-        ],
-        [
-          "transform.pascal",
-          [
-            "sense.wordAt",
-            {
-              "lit": 2
-            }
-          ]
-        ],
-        [
-          "transform.pascal",
-          [
-            "sense.wordAt",
-            {
-              "lit": 3
-            }
-          ]
-        ],
-        [
-          "render.number",
-          [
-            "transform.round",
-            [
-              "series.prev",
-              [
-                "transform.nthStr",
-                [
-                  "know.find",
-                  {
-                    "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
-                  },
-                  {
-                    "lit": "year"
-                  }
-                ],
-                {
-                  "lit": 1
-                }
-              ],
-              {
-                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
-              },
-              {
-                "lit": "year"
-              },
-              {
-                "lit": "mean cumulative mass balance"
-              }
-            ]
-          ]
-        ],
-        [
-          "render.number",
           [
             "transform.reverseDigits",
             [
@@ -13214,6 +13213,1354 @@
       }
     },
     {
+      "id": "n-6fce61ab",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "above",
+            "balance",
+            "bigger than",
+            "greater than",
+            "more than"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "of"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "larger"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "compare"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "greater"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.listNums",
+        [
+          "transform.above",
+          [
+            "sense.numbers"
+          ],
+          [
+            "sense.first"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 4,
+      "fit": {
+        "ok": 51,
+        "fired": 51,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-b5764621",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "above",
+            "balance",
+            "bigger than",
+            "greater than",
+            "more than"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "of"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "larger"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "greater"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "compare"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.listNums",
+        [
+          "transform.above",
+          [
+            "sense.numbers"
+          ],
+          [
+            "sense.second"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 4,
+      "fit": {
+        "ok": 49,
+        "fired": 49,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-44148705",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [
+        "n-28bf298e"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "add",
+              "bound",
+              "compare",
+              "discards",
+              "feb",
+              "glob",
+              "gmsl",
+              "greater",
+              "increase",
+              "jan",
+              "larger",
+              "loa",
+              "makes",
+              "nhem",
+              "observations",
+              "rate",
+              "recreational",
+              "sum"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "transform.caesar",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          [
+            "know.num",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                  },
+                  {
+                    "lit": "year"
+                  }
+                ],
+                {
+                  "lit": 2
+                }
+              ],
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              },
+              {
+                "lit": "mean cumulative mass balance"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 17,
+      "fit": {
+        "ok": 4,
+        "fired": 4,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-f4a341a4",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [
+        "n-fad835ec"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "1963jun",
+              "add",
+              "compare",
+              "discards",
+              "dividend",
+              "feb",
+              "glob",
+              "greater",
+              "increase",
+              "jan",
+              "larger",
+              "loa",
+              "makes",
+              "nhem",
+              "number",
+              "rate",
+              "recreational",
+              "sp500",
+              "sum"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "transform.caesar",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ],
+          [
+            "know.num",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                  },
+                  {
+                    "lit": "year"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              },
+              {
+                "lit": "mean cumulative mass balance"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 17,
+      "fit": {
+        "ok": 4,
+        "fired": 4,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-e833454e",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [
+        "n-8d330bcb"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "add",
+              "adjusted",
+              "bound",
+              "compare",
+              "discards",
+              "feb",
+              "glob",
+              "gmsl",
+              "greater",
+              "increase",
+              "larger",
+              "lesser",
+              "loa",
+              "makes",
+              "observations",
+              "rate",
+              "recreational",
+              "sum",
+              "uncertainty"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "transform.caesar",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ],
+          [
+            "series.prev",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                },
+                {
+                  "lit": "year"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+            },
+            {
+              "lit": "year"
+            },
+            {
+              "lit": "mean cumulative mass balance"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 16,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-09d3201f",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [
+        "n-01afb248"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "1958oct",
+              "add",
+              "adjusted",
+              "bound",
+              "compare",
+              "date",
+              "discards",
+              "dividend",
+              "extremes",
+              "feb",
+              "glob",
+              "greater",
+              "increase",
+              "jan",
+              "larger",
+              "loa",
+              "makes",
+              "name",
+              "nationality",
+              "nhem",
+              "observations",
+              "player",
+              "price",
+              "rank",
+              "rate",
+              "recreational",
+              "solid",
+              "sp500",
+              "sum",
+              "total",
+              "uncertainty"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "transform.roundTo",
+          [
+            "sense.second"
+          ],
+          [
+            "series.prev",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                },
+                {
+                  "lit": "year"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+            },
+            {
+              "lit": "year"
+            },
+            {
+              "lit": "number of observations"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 12,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-a91e3659",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [
+        "n-1e39e10e"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "add",
+              "bound",
+              "compare",
+              "discards",
+              "dividend",
+              "feb",
+              "glob",
+              "gmsl",
+              "greater",
+              "jan",
+              "larger",
+              "makes",
+              "number",
+              "price",
+              "rate",
+              "recreational",
+              "solid",
+              "sp500",
+              "sum"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "transform.roundTo",
+          [
+            "sense.first"
+          ],
+          [
+            "know.num",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                  },
+                  {
+                    "lit": "year"
+                  }
+                ],
+                {
+                  "lit": 2
+                }
+              ],
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              },
+              {
+                "lit": "number of observations"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-1cdf70cf",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [
+        "n-1d2a6adc"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "9th",
+              "add",
+              "compare",
+              "discards",
+              "feb",
+              "glob",
+              "greater",
+              "jan",
+              "larger",
+              "rate",
+              "recreational",
+              "sum"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "transform.norm",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ],
+          [
+            "know.num",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                  },
+                  {
+                    "lit": "year"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              },
+              {
+                "lit": "mean cumulative mass balance"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 17,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-955b658b",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [
+        "n-a9b18c80"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "add",
+              "compare",
+              "discards",
+              "glob",
+              "greater",
+              "jan",
+              "larger",
+              "rate",
+              "recreational",
+              "sum"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "transform.norm",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ],
+          [
+            "know.num",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                  },
+                  {
+                    "lit": "year"
+                  }
+                ],
+                {
+                  "lit": 2
+                }
+              ],
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              },
+              {
+                "lit": "mean cumulative mass balance"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 17,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-fc12b987",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [
+        "n-1cdf70cf",
+        "n-1d2a6adc"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "add",
+              "compare",
+              "discards",
+              "equally",
+              "feb",
+              "glob",
+              "greater",
+              "jan",
+              "larger",
+              "rate",
+              "recreational",
+              "sum"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "transform.norm",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ],
+          [
+            "know.num",
+            [
+              "know.lookup",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                  },
+                  {
+                    "lit": "year"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              },
+              {
+                "lit": "mean cumulative mass balance"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 6,
+      "size": 17,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-4dea315c",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [
+        "n-e2baa0a8"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "1962dec",
+              "add",
+              "bound",
+              "compare",
+              "discards",
+              "greater",
+              "larger",
+              "loa",
+              "makes",
+              "smaller",
+              "sum"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "transform.caesar",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ],
+          [
+            "series.next",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                },
+                {
+                  "lit": "year"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+            },
+            {
+              "lit": "year"
+            },
+            {
+              "lit": "mean cumulative mass balance"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 16,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-cbf48a27",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [
+        "n-a09ed85c"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "adjusted",
+              "compare",
+              "discards",
+              "feb",
+              "gmsl",
+              "jan",
+              "larger",
+              "makes",
+              "observations",
+              "rate",
+              "recreational",
+              "sum"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "transform.norm",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ],
+          [
+            "series.prev",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                },
+                {
+                  "lit": "year"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+            },
+            {
+              "lit": "year"
+            },
+            {
+              "lit": "mean cumulative mass balance"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 16,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-f38d4717",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [
+        "n-7ee7e49b"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "bound",
+              "feb",
+              "glob",
+              "gmsl",
+              "increase",
+              "larger",
+              "rate"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            {
+              "slot": 0
+            },
+            " has the smaller ",
+            {
+              "slot": 1
+            },
+            " ",
+            {
+              "slot": 2
+            },
+            " mass balance (",
+            {
+              "slot": 3
+            },
+            ".489 against ",
+            {
+              "slot": 4
+            },
+            ")."
+          ]
+        },
+        [
+          "render.listNums",
+          [
+            "transform.takeNums",
+            [
+              "sense.listNums"
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ],
+        [
+          "transform.pascal",
+          [
+            "sense.wordAt",
+            {
+              "lit": 2
+            }
+          ]
+        ],
+        [
+          "transform.pascal",
+          [
+            "sense.wordAt",
+            {
+              "lit": 3
+            }
+          ]
+        ],
+        [
+          "render.number",
+          [
+            "transform.round",
+            [
+              "series.prev",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                  },
+                  {
+                    "lit": "year"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              },
+              {
+                "lit": "mean cumulative mass balance"
+              }
+            ]
+          ]
+        ],
+        [
+          "render.plain",
+          [
+            "transform.reverseDigits",
+            [
+              "know.num",
+              [
+                "know.lookup",
+                [
+                  "transform.nthStr",
+                  [
+                    "know.find",
+                    {
+                      "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                    },
+                    {
+                      "lit": "year"
+                    }
+                  ],
+                  {
+                    "lit": 2
+                  }
+                ],
+                {
+                  "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                },
+                {
+                  "lit": "year"
+                },
+                {
+                  "lit": "mean cumulative mass balance"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 7,
+      "size": 35,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-fbd51c0a",
+      "task": "mean-cumulative-mass-5faa-smaller",
+      "gen": 10,
+      "parents": [
+        "n-367751b1"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "bound",
+              "feb",
+              "glob",
+              "gmsl",
+              "increase",
+              "larger",
+              "rate"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            {
+              "slot": 0
+            },
+            " has the smaller ",
+            {
+              "slot": 1
+            },
+            " ",
+            {
+              "slot": 2
+            },
+            " mass balance (",
+            {
+              "slot": 3
+            },
+            ".489 against ",
+            {
+              "slot": 4
+            },
+            ")."
+          ]
+        },
+        [
+          "render.listNums",
+          [
+            "transform.takeNums",
+            [
+              "sense.listNums"
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ],
+        [
+          "transform.pascal",
+          [
+            "sense.wordAt",
+            {
+              "lit": 2
+            }
+          ]
+        ],
+        [
+          "transform.pascal",
+          [
+            "sense.wordAt",
+            {
+              "lit": 3
+            }
+          ]
+        ],
+        [
+          "render.number",
+          [
+            "transform.round",
+            [
+              "series.prev",
+              [
+                "transform.nthStr",
+                [
+                  "know.find",
+                  {
+                    "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                  },
+                  {
+                    "lit": "year"
+                  }
+                ],
+                {
+                  "lit": 1
+                }
+              ],
+              {
+                "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+              },
+              {
+                "lit": "year"
+              },
+              {
+                "lit": "mean cumulative mass balance"
+              }
+            ]
+          ]
+        ],
+        [
+          "render.number",
+          [
+            "transform.reverseDigits",
+            [
+              "know.num",
+              [
+                "know.lookup",
+                [
+                  "transform.nthStr",
+                  [
+                    "know.find",
+                    {
+                      "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                    },
+                    {
+                      "lit": "year"
+                    }
+                  ],
+                  {
+                    "lit": 2
+                  }
+                ],
+                {
+                  "lit": "fr-glacier-mass-balance-glaciers-86f5e7"
+                },
+                {
+                  "lit": "year"
+                },
+                {
+                  "lit": "mean cumulative mass balance"
+                }
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 7,
+      "size": 35,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 100
+      }
+    },
+    {
       "id": "n-cca3cef2",
       "task": "mean-cumulative-mass-5faa-smaller",
       "gen": 10,
@@ -13923,6 +15270,7 @@
     "f1ace1826679beee70debb8df32e754a6d49696b536bc780fd435815c51e9595",
     "a5f0b4b9de2bdfde1d06499bd7316b006fcf3e52cd79579bc71c71e45423b035",
     "bd614062c4fecdf8e2ee335b7c05f41b9218be74dad3bf0847ef46df9651f557",
-    "236932da98187b0ebc4a569b9f7a9067d2e8580c9013451602d25a82418e4636"
+    "236932da98187b0ebc4a569b9f7a9067d2e8580c9013451602d25a82418e4636",
+    "5e6d5dc776f29f7f1bd9611f01ab3f597724e6af526f35288f1656aa67045fe9"
   ]
 }
