@@ -2,27 +2,28 @@
   "task": "fr-co2-ppm-co2-annmean-gl-eec28d-m-42a1c1",
   "generation": 10,
   "kernel": 2,
-  "at": "2026-12-22T08:37:11.880Z",
+  "at": "2026-12-23T23:40:03.886Z",
   "stats": {
     "generated": 160110,
-    "distinct": 105343,
-    "kept": 110,
-    "know": 75,
+    "distinct": 94729,
+    "kept": 112,
+    "know": 77,
     "byFamily": {
       "memory": 35,
       "know": 8,
       "sense": 3,
       "transform": 51,
-      "compute": 13
+      "compute": 15
     },
     "bySource": {
-      "parent": 110
+      "parent": 110,
+      "enum": 2
     },
     "maxHeight": 7,
     "devOk": 31,
     "devN": 31,
-    "ms": 225885,
-    "cellsPerSecond": 709,
+    "ms": 229624,
+    "cellsPerSecond": 697,
     "capped": null,
     "packs": [
       "crypto-tickers",
@@ -32,12 +33,12 @@
     "cursor": {
       "v": 1,
       "basis": "93441a89de6cb0cc9ef181cde90d211526e7d2ac8cf32844a4b4f4bd6e9076b8",
-      "round": 2,
-      "at": 379660,
+      "round": 3,
+      "at": 527079,
       "maxCost": 7,
       "done": false,
       "cost": 6,
-      "prim": "aggregate.variance",
+      "prim": "compute.choose",
       "tpl": 4029
     }
   },
@@ -6525,6 +6526,76 @@
       }
     },
     {
+      "id": "n-275f2bcd",
+      "task": "fr-co2-ppm-co2-annmean-gl-eec28d-m-42a1c1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "as a percentage",
+            "at which position",
+            "index of",
+            "item number",
+            "name",
+            "nth",
+            "percent is",
+            "position",
+            "position of",
+            "what percent",
+            "what percentage"
+          ]
+        ],
+        [
+          "has",
+          "uncertainty"
+        ],
+        [
+          "words<=",
+          5
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.asPercent",
+          [
+            "aggregate.indexOf",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                },
+                {
+                  "lit": "n total"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "sense.lastWord"
+            ]
+          ],
+          {
+            "lit": 1000
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 10,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 31
+      }
+    },
+    {
       "id": "n-c8b033e6",
       "task": "fr-co2-ppm-co2-annmean-gl-eec28d-m-42a1c1",
       "gen": 10,
@@ -6664,6 +6735,88 @@
         {
           "lit": 2
         }
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 14,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 31
+      }
+    },
+    {
+      "id": "n-7f52ce72",
+      "task": "fr-co2-ppm-co2-annmean-gl-eec28d-m-42a1c1",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "as a percentage",
+            "at which position",
+            "index of",
+            "item number",
+            "name",
+            "nth",
+            "percent is",
+            "position",
+            "position of",
+            "what percent",
+            "what percentage"
+          ]
+        ],
+        [
+          "has",
+          "uncertainty"
+        ],
+        [
+          "words<=",
+          5
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.asPercent",
+          [
+            "aggregate.indexOf",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                },
+                {
+                  "lit": "n total"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-internal-calls-10b0d2"
+                },
+                {
+                  "lit": "n unique"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ],
+          {
+            "lit": 1000
+          }
+        ]
       ],
       "mem": null,
       "height": 5,
@@ -8375,6 +8528,7 @@
     "addf7663d510c6714a67167165872e09de9bc8ed79dc9497cb4bdb38dd876005",
     "39c8ee7cc1fb9575a7b30b17f3ae68f631f2ec9664e9867b175e886a195332f0",
     "d871ed294a67c3772480ee7b425a17c6f73d2a3d3543f65c80ffb0d567b5d81f",
-    "f39cf2bc7b01c4ab29b78aedd6fb0c890859755de2c55e2715e9429afbf0710c"
+    "f39cf2bc7b01c4ab29b78aedd6fb0c890859755de2c55e2715e9429afbf0710c",
+    "922d4334ebd613e5ccb465a91d53733b198073c19f03e30554c3617a119fecd9"
   ]
 }
