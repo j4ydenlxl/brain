@@ -2,14 +2,14 @@
   "task": "fr-energy-data-owid-energy-codeboo-b00041",
   "generation": 10,
   "kernel": 2,
-  "at": "2026-12-21T18:57:52.529Z",
+  "at": "2026-12-23T08:34:21.761Z",
   "stats": {
-    "generated": 160913,
-    "distinct": 138741,
-    "kept": 787,
-    "know": 555,
+    "generated": 160910,
+    "distinct": 221253,
+    "kept": 834,
+    "know": 589,
     "byFamily": {
-      "transform": 610,
+      "transform": 657,
       "memory": 72,
       "sense": 22,
       "aggregate": 49,
@@ -17,15 +17,14 @@
       "know": 5
     },
     "bySource": {
-      "parent": 401,
-      "enum": 255,
-      "template": 131
+      "parent": 787,
+      "template": 47
     },
     "maxHeight": 6,
     "devOk": 40,
     "devN": 40,
-    "ms": 236555,
-    "cellsPerSecond": 680,
+    "ms": 219978,
+    "cellsPerSecond": 731,
     "capped": null,
     "packs": [
       "crypto-tickers",
@@ -35,13 +34,13 @@
     "cursor": {
       "v": 1,
       "basis": "c04510bc2dfbef117e940039d27dfdb34cfa70bce515a44ceec4d53dbc330c6a",
-      "round": 1,
-      "at": 164180,
+      "round": 2,
+      "at": 212089,
       "maxCost": 7,
       "done": false,
       "cost": 6,
       "prim": "compute.percentChange",
-      "tpl": 6000
+      "tpl": 6545
     }
   },
   "cells": [
@@ -10741,6 +10740,1004 @@
       }
     },
     {
+      "id": "n-378a4329",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuel",
+            "biofuels",
+            "capitalise",
+            "capitalize",
+            "capitalize each word",
+            "demand",
+            "element",
+            "invert case",
+            "item number",
+            "me",
+            "nth",
+            "position",
+            "swap case",
+            "title case",
+            "toggle case"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "title"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "for"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "wind"
+          ]
+        ],
+        [
+          "words>=",
+          9
+        ],
+        [
+          "not",
+          [
+            "has",
+            "emissions"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "excluding"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.words"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.title",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 18,
+      "fit": {
+        "ok": 15,
+        "fired": 15,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-390a7ffd",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuel",
+            "biofuels",
+            "demand",
+            "element",
+            "invert case",
+            "item number",
+            "me",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "title"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "for"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "wind"
+          ]
+        ],
+        [
+          "words>=",
+          9
+        ],
+        [
+          "not",
+          [
+            "has",
+            "emissions"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "excluding"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 1
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 18,
+      "fit": {
+        "ok": 15,
+        "fired": 15,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-62f45083",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuel",
+            "biofuels",
+            "demand",
+            "element",
+            "invert case",
+            "item number",
+            "me",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "title"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "for"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "wind"
+          ]
+        ],
+        [
+          "words>=",
+          9
+        ],
+        [
+          "not",
+          [
+            "has",
+            "emissions"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "excluding"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.words"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 18,
+      "fit": {
+        "ok": 15,
+        "fired": 15,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-b9a696af",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuel",
+            "biofuels",
+            "capitalise",
+            "capitalize",
+            "capitalize each word",
+            "demand",
+            "element",
+            "invert case",
+            "item number",
+            "me",
+            "nth",
+            "position",
+            "swap case",
+            "title case",
+            "toggle case"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "title"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "for"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "wind"
+          ]
+        ],
+        [
+          "words>=",
+          9
+        ],
+        [
+          "not",
+          [
+            "has",
+            "emissions"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "excluding"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.words"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "transform.title",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 18,
+      "fit": {
+        "ok": 15,
+        "fired": 15,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-bb3673de",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "all caps",
+            "biofuel",
+            "biofuels",
+            "capital letters",
+            "capitals",
+            "demand",
+            "element",
+            "invert case",
+            "item number",
+            "me",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case",
+            "upper case",
+            "uppercase"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "title"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "for"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "wind"
+          ]
+        ],
+        [
+          "words>=",
+          9
+        ],
+        [
+          "not",
+          [
+            "has",
+            "emissions"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "excluding"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.words"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "transform.upper",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 18,
+      "fit": {
+        "ok": 15,
+        "fired": 15,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-551ef11d",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuel",
+            "biofuels",
+            "demand",
+            "element",
+            "first n",
+            "invert case",
+            "item number",
+            "me",
+            "nth",
+            "position",
+            "swap case",
+            "take",
+            "toggle case",
+            "top"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "title"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "for"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "wind"
+          ]
+        ],
+        [
+          "words>=",
+          9
+        ],
+        [
+          "not",
+          [
+            "has",
+            "emissions"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "excluding"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "render.and",
+          [
+            "transform.takeStrs",
+            [
+              "sense.content"
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 19,
+      "fit": {
+        "ok": 15,
+        "fired": 15,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-b79777bf",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuel",
+            "biofuels",
+            "demand",
+            "element",
+            "first n",
+            "invert case",
+            "item number",
+            "me",
+            "nth",
+            "position",
+            "swap case",
+            "take",
+            "toggle case",
+            "top"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "title"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "for"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "wind"
+          ]
+        ],
+        [
+          "words>=",
+          9
+        ],
+        [
+          "not",
+          [
+            "has",
+            "emissions"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "excluding"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "render.list",
+          [
+            "transform.takeStrs",
+            [
+              "sense.content"
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 19,
+      "fit": {
+        "ok": 15,
+        "fired": 15,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-35941348",
       "task": "fr-energy-data-owid-energy-codeboo-b00041",
       "gen": 10,
@@ -15664,6 +16661,843 @@
       "mem": null,
       "height": 4,
       "size": 17,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-1745a38f",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "capitalise",
+            "capitalize",
+            "capitalize each word",
+            "element",
+            "invert case",
+            "item number",
+            "name",
+            "nth",
+            "position",
+            "swap case",
+            "title case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "of"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.title",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 18,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-2f3b8347",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "invert case",
+            "item number",
+            "name",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "of"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 18,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-582844d1",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "invert case",
+            "item number",
+            "name",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "of"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.swapCase",
+          [
+            "sense.wordAt",
+            {
+              "lit": 3
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 18,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-6c4807a3",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "all caps",
+            "capital letters",
+            "capitals",
+            "element",
+            "invert case",
+            "item number",
+            "name",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case",
+            "upper case",
+            "uppercase"
+          ]
+        ],
+        [
+          "has",
+          "of"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.upper",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 18,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-ab487f97",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "class name",
+            "element",
+            "invert case",
+            "item number",
+            "name",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "swap case",
+            "toggle case",
+            "upper camel case"
+          ]
+        ],
+        [
+          "has",
+          "of"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.pascal",
+          [
+            "sense.wordAt",
+            {
+              "lit": 3
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 18,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-fef1723c",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "capitalise",
+            "capitalize",
+            "capitalize each word",
+            "element",
+            "invert case",
+            "item number",
+            "name",
+            "nth",
+            "position",
+            "swap case",
+            "title case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "of"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.title",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 18,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-8ab4f1fa",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "each word",
+            "element",
+            "invert case",
+            "item number",
+            "name",
+            "nth",
+            "position",
+            "split into words",
+            "swap case",
+            "toggle case",
+            "words"
+          ]
+        ],
+        [
+          "has",
+          "of"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "render.and",
+          [
+            "transform.words",
+            [
+              "sense.wordAt",
+              {
+                "lit": 3
+              }
+            ]
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 19,
+      "fit": {
+        "ok": 13,
+        "fired": 13,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d1381d2e",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "each word",
+            "element",
+            "invert case",
+            "item number",
+            "name",
+            "nth",
+            "position",
+            "split into words",
+            "swap case",
+            "toggle case",
+            "words"
+          ]
+        ],
+        [
+          "has",
+          "of"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "render.list",
+          [
+            "transform.words",
+            [
+              "sense.wordAt",
+              {
+                "lit": 3
+              }
+            ]
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 19,
       "fit": {
         "ok": 13,
         "fired": 13,
@@ -21808,6 +23642,671 @@
       }
     },
     {
+      "id": "n-0f218aa2",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuel",
+            "biofuels",
+            "capitalise",
+            "capitalize",
+            "capitalize each word",
+            "class name",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "swap case",
+            "title case",
+            "toggle case",
+            "upper camel case"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.pascal",
+          [
+            "aggregate.shortest",
+            [
+              "sense.content"
+            ]
+          ]
+        ],
+        [
+          "transform.title",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 18,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-83a62fe0",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "all caps",
+            "biofuel",
+            "biofuels",
+            "capital letters",
+            "capitals",
+            "class name",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "swap case",
+            "toggle case",
+            "upper camel case",
+            "upper case",
+            "uppercase"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.pascal",
+          [
+            "aggregate.shortest",
+            [
+              "sense.content"
+            ]
+          ]
+        ],
+        [
+          "transform.upper",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 18,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-ad40bbae",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuel",
+            "biofuels",
+            "capitalise",
+            "capitalize",
+            "capitalize each word",
+            "class name",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "swap case",
+            "title case",
+            "toggle case",
+            "upper camel case"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.pascal",
+          [
+            "aggregate.shortest",
+            [
+              "sense.content"
+            ]
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.title",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 18,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-cce1aa4e",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuel",
+            "biofuels",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.swapCase",
+          [
+            "aggregate.shortest",
+            [
+              "sense.content"
+            ]
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 18,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-e7558932",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuel",
+            "biofuels",
+            "class name",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "swap case",
+            "toggle case",
+            "upper camel case"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.pascal",
+          [
+            "aggregate.shortest",
+            [
+              "sense.content"
+            ]
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 18,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-1e52c5e8",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuel",
+            "biofuels",
+            "each word",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split into words",
+            "swap case",
+            "toggle case",
+            "words"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "render.and",
+          [
+            "transform.words",
+            [
+              "aggregate.shortest",
+              [
+                "sense.content"
+              ]
+            ]
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 19,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-336c9fec",
       "task": "fr-energy-data-owid-energy-codeboo-b00041",
       "gen": 10,
@@ -21915,6 +24414,117 @@
                 "lit": 1
               }
             ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 19,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-944133d3",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuel",
+            "biofuels",
+            "each word",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split into words",
+            "swap case",
+            "toggle case",
+            "words"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "render.list",
+          [
+            "transform.words",
+            [
+              "aggregate.shortest",
+              [
+                "sense.content"
+              ]
+            ]
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
           ]
         ]
       ],
@@ -42682,6 +45292,101 @@
       }
     },
     {
+      "id": "n-0d39908d",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "production",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "column"
+        ],
+        [
+          "has",
+          "what"
+        ],
+        [
+          "has",
+          "oil"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " of Oil production per capita is ",
+            {
+              "slot": 1
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.words"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 15,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-1a7e1528",
       "task": "fr-energy-data-owid-energy-codeboo-b00041",
       "gen": 10,
@@ -42886,6 +45591,97 @@
                 "lit": 1
               }
             ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 15,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-44428e14",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "including",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "column"
+        ],
+        [
+          "has",
+          "share"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " of Share of electricity generated by other renewables, including bioenergy is ",
+            {
+              "slot": 1
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.words"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
           ]
         ]
       ],
@@ -43623,6 +46419,566 @@
       }
     },
     {
+      "id": "n-899e7051",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "class name",
+            "invert case",
+            "item number",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "swap case",
+            "toggle case",
+            "upper camel case"
+          ]
+        ],
+        [
+          "has",
+          "column"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " of Primary energy consumption from biofuels is ",
+            {
+              "slot": 1
+            },
+            "."
+          ]
+        },
+        [
+          "transform.pascal",
+          [
+            "aggregate.shortest",
+            [
+              "sense.content"
+            ]
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 15,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-8aa53938",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "domestic",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " of Gross domestic product (GDP) is ",
+            {
+              "slot": 1
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 15,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-96c7ad0f",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "demand",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "column"
+        ],
+        [
+          "has",
+          "total"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "title"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " of Total electricity demand per person is ",
+            {
+              "slot": 1
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.words"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 15,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-99e5b83f",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuel",
+            "class name",
+            "invert case",
+            "item number",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "swap case",
+            "toggle case",
+            "upper camel case"
+          ]
+        ],
+        [
+          "has",
+          "column"
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " of Annual change in biofuel consumption is ",
+            {
+              "slot": 1
+            },
+            "."
+          ]
+        },
+        [
+          "transform.pascal",
+          [
+            "aggregate.shortest",
+            [
+              "sense.content"
+            ]
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 15,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9bc05af9",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "delete",
+            "domestic",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "remove",
+            "strip out",
+            "swap case",
+            "toggle case",
+            "without"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.remove",
+          [
+            "sense.lastWord"
+          ],
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-energy-data-owid-energy-codebook-18744a"
+              },
+              {
+                "lit": "column"
+              }
+            ],
+            {
+              "lit": 1
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 15,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-a0e97af7",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case",
+            "wind"
+          ]
+        ],
+        [
+          "words<=",
+          9
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " of Electricity generation from wind power is ",
+            {
+              "slot": 1
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 15,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-ac3aca87",
       "task": "fr-energy-data-owid-energy-codeboo-b00041",
       "gen": 10,
@@ -43816,6 +47172,188 @@
                 "lit": 1
               }
             ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 15,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d0c81036",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "solar",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "percentage"
+        ],
+        [
+          "has",
+          "tell"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " of Annual percentage change in solar power consumption is ",
+            {
+              "slot": 1
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.words"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 15,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f26643fb",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "carbon",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "has",
+          "column"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " of Lifecycle carbon intensity of electricity generation is ",
+            {
+              "slot": 1
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-energy-data-owid-energy-codebook-18744a"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "column"
+            }
           ]
         ]
       ],
@@ -44034,6 +47572,194 @@
       "mem": null,
       "height": 5,
       "size": 15,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-1ab4a0e6",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "domestic",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "separate by",
+            "split",
+            "split by",
+            "swap case",
+            "toggle case"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "render.list",
+          [
+            "transform.split",
+            [
+              "sense.lastWord"
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "column"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 16,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-e793fb4e",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "domestic",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "separate by",
+            "split",
+            "split by",
+            "swap case",
+            "toggle case"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "render.and",
+          [
+            "transform.split",
+            [
+              "sense.lastWord"
+            ],
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-energy-data-owid-energy-codebook-18744a"
+                },
+                {
+                  "lit": "column"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 16,
       "fit": {
         "ok": 1,
         "fired": 1,
@@ -56352,6 +60078,73 @@
       }
     },
     {
+      "id": "n-08c989ac",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "including",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "generated"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is other_renewables_share_elec."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.words"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-18391ff5",
       "task": "fr-energy-data-owid-energy-codeboo-b00041",
       "gen": 10,
@@ -56467,6 +60260,213 @@
         ],
         [
           "sense.lastWord"
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-1de9d809",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuels",
+            "class name",
+            "invert case",
+            "pascal case",
+            "pascalcase",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "swap case",
+            "toggle case",
+            "upper camel case"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is biofuel_consumption."
+          ]
+        },
+        [
+          "transform.pascal",
+          [
+            "aggregate.shortest",
+            [
+              "sense.content"
+            ]
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-1fc229db",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "demand",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "total"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "title"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is electricity_demand_per_capita."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.words"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-23584845",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case",
+            "wind"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is wind_electricity."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
         ]
       ],
       "mem": null,
@@ -56955,6 +60955,73 @@
       }
     },
     {
+      "id": "n-7206e008",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "carbon",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is carbon_intensity_elec."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-7f126120",
       "task": "fr-energy-data-owid-energy-codeboo-b00041",
       "gen": 10,
@@ -57229,6 +61296,147 @@
       }
     },
     {
+      "id": "n-94ba7dec",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "production",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ],
+        [
+          "has",
+          "oil"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is oil_prod_per_capita."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.words"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9e8d818b",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "biofuel",
+            "class name",
+            "invert case",
+            "pascal case",
+            "pascalcase",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "swap case",
+            "toggle case",
+            "upper camel case"
+          ]
+        ],
+        [
+          "has",
+          "what"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is biofuel_cons_change_twh."
+          ]
+        },
+        [
+          "transform.pascal",
+          [
+            "aggregate.shortest",
+            [
+              "sense.content"
+            ]
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-bc1cb696",
       "task": "fr-energy-data-owid-energy-codeboo-b00041",
       "gen": 10,
@@ -57346,6 +61554,140 @@
           "transform.pascal",
           [
             "sense.lastWord"
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-c690dfb8",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "domestic",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "swap case",
+            "toggle case"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is gdp."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 3,
+      "size": 8,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-dca65412",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "solar",
+            "swap case",
+            "toggle case"
+          ]
+        ],
+        [
+          "has",
+          "tell"
+        ],
+        [
+          "has",
+          "annual"
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is solar_cons_change_pct."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.words"
+          ],
+          {
+            "lit": 4
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
           ]
         ]
       ],
@@ -58469,6 +62811,168 @@
       }
     },
     {
+      "id": "n-398917da",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "class name",
+            "domestic",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "pascal case",
+            "pascalcase",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "swap case",
+            "toggle case",
+            "upper camel case"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.pascal",
+          [
+            "aggregate.shortest",
+            [
+              "sense.content"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 11,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-47251f99",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "domestic",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "swap case",
+            "toggle case"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "transform.swapCase",
+          [
+            "aggregate.shortest",
+            [
+              "sense.content"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 11,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-56a2afef",
       "task": "fr-energy-data-owid-energy-codeboo-b00041",
       "gen": 10,
@@ -58553,6 +63057,176 @@
       "mem": null,
       "height": 4,
       "size": 11,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-553956a6",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "domestic",
+            "each word",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split into words",
+            "swap case",
+            "toggle case",
+            "words"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "render.list",
+          [
+            "transform.words",
+            [
+              "aggregate.shortest",
+              [
+                "sense.content"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 12,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-feecad92",
+      "task": "fr-energy-data-owid-energy-codeboo-b00041",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "domestic",
+            "each word",
+            "element",
+            "invert case",
+            "item number",
+            "nth",
+            "position",
+            "shortest",
+            "shortest one",
+            "shortest word",
+            "split into words",
+            "swap case",
+            "toggle case",
+            "words"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.template",
+        {
+          "lit": [
+            "The ",
+            {
+              "slot": 0
+            },
+            " ",
+            {
+              "slot": 1
+            },
+            " is ",
+            {
+              "slot": 2
+            },
+            "."
+          ]
+        },
+        [
+          "transform.nthStr",
+          [
+            "sense.content"
+          ],
+          {
+            "lit": 2
+          }
+        ],
+        [
+          "transform.swapCase",
+          [
+            "sense.after",
+            {
+              "lit": "column"
+            }
+          ]
+        ],
+        [
+          "render.and",
+          [
+            "transform.words",
+            [
+              "aggregate.shortest",
+              [
+                "sense.content"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 12,
       "fit": {
         "ok": 1,
         "fired": 1,
@@ -60455,6 +65129,7 @@
     "619c1fa3329c0dca760db2f2f62fd604a7df57cf5092840f592bcd0e2e353277",
     "694cf61047006e947a0144c8a271844a521e2274ab2b9e8bf1bd6fa01b4ea8e7",
     "54d4daacb71a4fbff2958bab9a7b1240b9fe78af57e7410376cd13318c63ca22",
-    "269509dfe99c3461f3076e0a0dee9b525908485ff1b65c77ba93de1e5307b867"
+    "269509dfe99c3461f3076e0a0dee9b525908485ff1b65c77ba93de1e5307b867",
+    "134b64678e3c991beaee0b3a381a2afae3082160eb2838bb2ded38ea8d974d6d"
   ]
 }
