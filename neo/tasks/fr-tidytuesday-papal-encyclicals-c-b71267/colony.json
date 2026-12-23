@@ -2,27 +2,29 @@
   "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
   "generation": 10,
   "kernel": 2,
-  "at": "2026-12-21T22:30:31.188Z",
+  "at": "2026-12-23T04:26:29.674Z",
   "stats": {
     "generated": 160277,
-    "distinct": 151871,
-    "kept": 259,
-    "know": 148,
+    "distinct": 221409,
+    "kept": 370,
+    "know": 247,
     "byFamily": {
       "know": 15,
       "transform": 127,
       "sense": 17,
       "memory": 85,
+      "iterate": 111,
       "aggregate": 15
     },
     "bySource": {
-      "parent": 259
+      "parent": 259,
+      "enum": 111
     },
     "maxHeight": 6,
     "devOk": 40,
     "devN": 40,
-    "ms": 213703,
-    "cellsPerSecond": 750,
+    "ms": 237423,
+    "cellsPerSecond": 675,
     "capped": null,
     "packs": [
       "crypto-tickers",
@@ -32,12 +34,12 @@
     "cursor": {
       "v": 1,
       "basis": "350b2e3e8fe5e4afa94edc4d4ba187068d4ad64bec3bf59cbe56fef74467b8ff",
-      "round": 2,
-      "at": 346447,
+      "round": 3,
+      "at": 422763,
       "maxCost": 7,
       "done": false,
       "cost": 6,
-      "prim": "compute.percentChange",
+      "prim": "transform.caesar",
       "tpl": 2421
     }
   },
@@ -3655,6 +3657,363 @@
       }
     },
     {
+      "id": "n-416fad55",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "admodum",
+            "aeterni",
+            "afflictisque",
+            "amplissimo",
+            "anni",
+            "anniversarius",
+            "annum",
+            "arcanum",
+            "auspicato",
+            "caritatis",
+            "christi",
+            "communi",
+            "count",
+            "diuturnum",
+            "dives",
+            "divinum",
+            "e",
+            "element",
+            "fermo",
+            "fidei",
+            "genus",
+            "how many",
+            "how many items",
+            "item number",
+            "maeroris",
+            "mens",
+            "mense",
+            "miranda",
+            "multum",
+            "nostri",
+            "nth",
+            "number of items",
+            "officii",
+            "optatissima",
+            "pacem",
+            "position",
+            "propediem",
+            "spesse"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 15,
+      "fit": {
+        "ok": 31,
+        "fired": 31,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-829de4fc",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "admodum",
+            "aeterni",
+            "afflictisque",
+            "amplissimo",
+            "anni",
+            "anniversarius",
+            "annum",
+            "arcanum",
+            "auspicato",
+            "caritatis",
+            "christi",
+            "communi",
+            "count",
+            "diuturnum",
+            "dives",
+            "divinum",
+            "e",
+            "element",
+            "fermo",
+            "fidei",
+            "genus",
+            "how many",
+            "how many items",
+            "item number",
+            "maeroris",
+            "mens",
+            "mense",
+            "miranda",
+            "multum",
+            "nostri",
+            "nth",
+            "number of items",
+            "officii",
+            "optatissima",
+            "pacem",
+            "position",
+            "propediem",
+            "spesse"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 15,
+      "fit": {
+        "ok": 31,
+        "fired": 31,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-b8e5d667",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "admodum",
+            "aeterni",
+            "afflictisque",
+            "amplissimo",
+            "anni",
+            "anniversarius",
+            "annum",
+            "arcanum",
+            "auspicato",
+            "caritatis",
+            "christi",
+            "communi",
+            "count",
+            "diuturnum",
+            "dives",
+            "divinum",
+            "e",
+            "element",
+            "fermo",
+            "fidei",
+            "genus",
+            "how many",
+            "how many items",
+            "item number",
+            "maeroris",
+            "mens",
+            "mense",
+            "miranda",
+            "multum",
+            "nostri",
+            "nth",
+            "number of items",
+            "officii",
+            "optatissima",
+            "pacem",
+            "position",
+            "propediem",
+            "spesse"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 15,
+      "fit": {
+        "ok": 31,
+        "fired": 31,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-9a937c49",
       "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
       "gen": 10,
@@ -5581,6 +5940,213 @@
       }
     },
     {
+      "id": "n-55e150db",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "aeterni",
+            "amplissimo",
+            "anniversarius",
+            "annum",
+            "arcanum",
+            "auspicato",
+            "caritatis",
+            "communi",
+            "diuturnum",
+            "divinum",
+            "genus",
+            "mense",
+            "multum",
+            "number of items",
+            "officii",
+            "spesse"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 15,
+        "fired": 15,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-55fc2e0e",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "aeterni",
+            "amplissimo",
+            "anniversarius",
+            "annum",
+            "arcanum",
+            "auspicato",
+            "caritatis",
+            "communi",
+            "diuturnum",
+            "divinum",
+            "genus",
+            "mense",
+            "multum",
+            "number of items",
+            "officii",
+            "spesse"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 15,
+        "fired": 15,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-6538e57f",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "aeterni",
+            "amplissimo",
+            "anniversarius",
+            "annum",
+            "arcanum",
+            "auspicato",
+            "caritatis",
+            "communi",
+            "diuturnum",
+            "divinum",
+            "genus",
+            "mense",
+            "multum",
+            "number of items",
+            "officii",
+            "spesse"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 15,
+        "fired": 15,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-01b5efdc",
       "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
       "gen": 10,
@@ -6091,6 +6657,570 @@
       }
     },
     {
+      "id": "n-5122746e",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "dominum",
+            "element",
+            "how many vowels",
+            "inimica",
+            "item number",
+            "nos",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 7,
+        "fired": 7,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-6a427ed3",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "dominum",
+            "element",
+            "how many vowels",
+            "inimica",
+            "item number",
+            "nos",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 7,
+        "fired": 7,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-865c52ff",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "dominum",
+            "element",
+            "how many vowels",
+            "inimica",
+            "item number",
+            "nos",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 7,
+        "fired": 7,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-de99a4f7",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "dominum",
+            "element",
+            "how many vowels",
+            "inimica",
+            "item number",
+            "nos",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 7,
+        "fired": 7,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-e9a2db04",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "dominum",
+            "element",
+            "how many vowels",
+            "inimica",
+            "item number",
+            "nos",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 7,
+        "fired": 7,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-ffabecd3",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "dominum",
+            "element",
+            "how many vowels",
+            "inimica",
+            "item number",
+            "nos",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 7,
+        "fired": 7,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-4324837b",
       "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
       "gen": 10,
@@ -6206,6 +7336,177 @@
       }
     },
     {
+      "id": "n-9ad679af",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "admodum",
+            "anni",
+            "donum",
+            "maeroris",
+            "miranda",
+            "number of items",
+            "optatissima"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 6,
+        "fired": 6,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9c4ff768",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "admodum",
+            "anni",
+            "donum",
+            "maeroris",
+            "miranda",
+            "number of items",
+            "optatissima"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 6,
+        "fired": 6,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-bedb616a",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "admodum",
+            "anni",
+            "donum",
+            "maeroris",
+            "miranda",
+            "number of items",
+            "optatissima"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 6,
+        "fired": 6,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-73f28c60",
       "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
       "gen": 10,
@@ -6273,6 +7574,88 @@
       "mem": null,
       "height": 5,
       "size": 12,
+      "fit": {
+        "ok": 6,
+        "fired": 6,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-3be85172",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "communi",
+            "element",
+            "how many vowels",
+            "inimica",
+            "item number",
+            "nos",
+            "nth",
+            "number of vowels",
+            "optatissima",
+            "position",
+            "vowel count"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.vowels",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 13,
       "fit": {
         "ok": 6,
         "fired": 6,
@@ -6358,6 +7741,170 @@
       }
     },
     {
+      "id": "n-65f2b2d4",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "communi",
+            "element",
+            "how many vowels",
+            "inimica",
+            "item number",
+            "nos",
+            "nth",
+            "number of vowels",
+            "optatissima",
+            "position",
+            "vowel count"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.vowels",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 13,
+      "fit": {
+        "ok": 6,
+        "fired": 6,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-c1380a41",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "communi",
+            "element",
+            "how many vowels",
+            "inimica",
+            "item number",
+            "nos",
+            "nth",
+            "number of vowels",
+            "optatissima",
+            "position",
+            "vowel count"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.vowels",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 13,
+      "fit": {
+        "ok": 6,
+        "fired": 6,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-cc0b8dc4",
       "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
       "gen": 10,
@@ -6432,6 +7979,540 @@
       "fit": {
         "ok": 6,
         "fired": 6,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-5afe338c",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "consonant count",
+            "dei",
+            "diu",
+            "dominum",
+            "element",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 5,
+        "fired": 5,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-67537977",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "consonant count",
+            "dei",
+            "diu",
+            "dominum",
+            "element",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 5,
+        "fired": 5,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-74f44ca4",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "consonant count",
+            "dei",
+            "diu",
+            "dominum",
+            "element",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 5,
+        "fired": 5,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-77310371",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "consonant count",
+            "dei",
+            "diu",
+            "dominum",
+            "element",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 5,
+        "fired": 5,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-89642cd2",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "consonant count",
+            "dei",
+            "diu",
+            "dominum",
+            "element",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 5,
+        "fired": 5,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9f1dc10c",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "consonant count",
+            "dei",
+            "diu",
+            "dominum",
+            "element",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants",
+            "position"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 5,
+        "fired": 5,
         "rows": 40
       }
     },
@@ -7943,6 +10024,471 @@
       }
     },
     {
+      "id": "n-5c26096d",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "communi",
+            "how many vowels",
+            "inimica",
+            "number of vowels",
+            "permoti",
+            "saepe",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 4,
+        "fired": 4,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-7958dab5",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "communi",
+            "how many vowels",
+            "inimica",
+            "number of vowels",
+            "permoti",
+            "saepe",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 4,
+        "fired": 4,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-a23aa4a1",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "communi",
+            "how many vowels",
+            "inimica",
+            "number of vowels",
+            "permoti",
+            "saepe",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 4,
+        "fired": 4,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-0e5eb308",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "how many vowels",
+            "inimica",
+            "item number",
+            "nth",
+            "number of vowels",
+            "permoti",
+            "saepe",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-4017e043",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "how many vowels",
+            "inimica",
+            "item number",
+            "nth",
+            "number of vowels",
+            "permoti",
+            "saepe",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-7914341d",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "how many vowels",
+            "inimica",
+            "item number",
+            "nth",
+            "number of vowels",
+            "permoti",
+            "saepe",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-7e886c6b",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "how many vowels",
+            "inimica",
+            "item number",
+            "nth",
+            "number of vowels",
+            "permoti",
+            "saepe",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-aa25172e",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "how many vowels",
+            "inimica",
+            "item number",
+            "nth",
+            "number of vowels",
+            "permoti",
+            "saepe",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-b72c83fa",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "how many vowels",
+            "inimica",
+            "item number",
+            "nth",
+            "number of vowels",
+            "permoti",
+            "saepe",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-d2463ae9",
       "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
       "gen": 10,
@@ -8009,6 +10555,279 @@
       "mem": null,
       "height": 5,
       "size": 13,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-4a6365f6",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "how many vowels",
+            "item number",
+            "nos",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "cryptocurrency"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-85a2a036",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "how many vowels",
+            "item number",
+            "nos",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "cryptocurrency"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-b608f7f4",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "element",
+            "how many vowels",
+            "item number",
+            "nos",
+            "nth",
+            "number of vowels",
+            "position",
+            "vowel count"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "cryptocurrency"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
       "fit": {
         "ok": 3,
         "fired": 3,
@@ -8116,6 +10935,627 @@
       }
     },
     {
+      "id": "n-1086d69a",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "afflictisque",
+            "mens",
+            "number of items"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Achille Ratti"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-1226ce46",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "afflictisque",
+            "mens",
+            "number of items"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Achille Ratti"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-15f77ef7",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "nostri",
+            "number of items",
+            "pacem"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Angelo Giuseppe Roncalli"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-52edc905",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "e",
+            "fermo",
+            "number of items"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giuseppe Melchiorre Sarto"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-69ba5b15",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "e",
+            "fermo",
+            "number of items"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giuseppe Melchiorre Sarto"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-6afc7da8",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "afflictisque",
+            "mens",
+            "number of items"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Achille Ratti"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-6fed3858",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "e",
+            "fermo",
+            "number of items"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giuseppe Melchiorre Sarto"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-84256a06",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christi",
+            "mysterium",
+            "number of items"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giovanni Battista Montini"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d0db74ea",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "nostri",
+            "number of items",
+            "pacem"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Angelo Giuseppe Roncalli"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-deafa42d",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christi",
+            "mysterium",
+            "number of items"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giovanni Battista Montini"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f026e460",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "christi",
+            "mysterium",
+            "number of items"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "not",
+          [
+            "has",
+            "country"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giovanni Battista Montini"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-ffb40851",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "nostri",
+            "number of items",
+            "pacem"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Angelo Giuseppe Roncalli"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-103af8a7",
       "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
       "gen": 10,
@@ -8215,6 +11655,894 @@
       "mem": null,
       "height": 4,
       "size": 8,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-05407a74",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "how many vowels",
+            "item number",
+            "nth",
+            "number of vowels",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-1cb5a144",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "consonant count",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-43e7c694",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "how many vowels",
+            "item number",
+            "nth",
+            "number of vowels",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-5913248b",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "how many vowels",
+            "item number",
+            "nth",
+            "number of vowels",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-708ff29e",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "consonant count",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-8d96d202",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "how many vowels",
+            "item number",
+            "nth",
+            "number of vowels",
+            "permoti",
+            "position",
+            "saepe",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "cryptocurrency"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-8de65d01",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "consonant count",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-aa02368e",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "how many vowels",
+            "item number",
+            "nth",
+            "number of vowels",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-ac5c148e",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "how many vowels",
+            "item number",
+            "nth",
+            "number of vowels",
+            "permoti",
+            "position",
+            "saepe",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "cryptocurrency"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-ace4793f",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "consonant count",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-b88e5a92",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "consonant count",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-c1c647b0",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "how many vowels",
+            "item number",
+            "nth",
+            "number of vowels",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d0670df8",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "how many vowels",
+            "item number",
+            "nth",
+            "number of vowels",
+            "vowel count"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d2de4365",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "how many vowels",
+            "item number",
+            "nth",
+            "number of vowels",
+            "permoti",
+            "position",
+            "saepe",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "cryptocurrency"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-dc30936f",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "ad",
+            "consonant count",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
       "fit": {
         "ok": 2,
         "fired": 2,
@@ -8429,6 +12757,75 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-38272740",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "communi",
+            "consonant count",
+            "diu",
+            "element",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants",
+            "position"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.consonants",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 13,
       "fit": {
         "ok": 2,
@@ -8795,6 +13192,75 @@
       }
     },
     {
+      "id": "n-c49b22e1",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "communi",
+            "consonant count",
+            "diu",
+            "element",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants",
+            "position"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.consonants",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-e8045955",
       "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
       "gen": 10,
@@ -8864,6 +13330,75 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f6389e47",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "communi",
+            "consonant count",
+            "diu",
+            "element",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants",
+            "position"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.consonants",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 13,
       "fit": {
         "ok": 2,
@@ -9584,6 +14119,270 @@
       }
     },
     {
+      "id": "n-3b7dd729",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "dives",
+            "number of items"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Karol Jozef Wojtyla"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-6d01dbcb",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "dives",
+            "number of items"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Karol Jozef Wojtyla"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-7c90d779",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "number of items",
+            "propediem"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giacomo della Chiesa"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9cbc0fce",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "number of items",
+            "propediem"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giacomo della Chiesa"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-cd18ebb8",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "dives",
+            "number of items"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Karol Jozef Wojtyla"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-cf1d51a5",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "number of items",
+            "propediem"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giacomo della Chiesa"
+          },
+          [
+            "aggregate.countStrs",
+            [
+              "know.find",
+              {
+                "lit": "crypto-tickers"
+              },
+              {
+                "lit": "crypto ticker"
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 7,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-5d929be4",
       "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
       "gen": 10,
@@ -9739,6 +14538,1306 @@
       }
     },
     {
+      "id": "n-0e065e83",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "dominum",
+            "how many vowels",
+            "item number",
+            "nth",
+            "number of vowels",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Karol Jozef Wojtyla"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-121d3f19",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "dominum",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Karol Jozef Wojtyla"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-35027e2c",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "dei",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-389dfc04",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "diu",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giacomo della Chiesa"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-3c841412",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "dominum",
+            "how many vowels",
+            "item number",
+            "nth",
+            "number of vowels",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Karol Jozef Wojtyla"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-400b9ced",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "dominum",
+            "how many vowels",
+            "item number",
+            "nth",
+            "number of vowels",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Karol Jozef Wojtyla"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-59fcb634",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "diu",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giacomo della Chiesa"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-5d28b2cf",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "diuturnum",
+            "element",
+            "how many words",
+            "item number",
+            "nth",
+            "number of words",
+            "position",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.words",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-7916fe95",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "diu",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giacomo della Chiesa"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-7b562576",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "dominum",
+            "how many vowels",
+            "item number",
+            "nth",
+            "number of vowels",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Karol Jozef Wojtyla"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-7d8c7006",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "dei",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "magnae"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-878dfd85",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "dominum",
+            "how many vowels",
+            "item number",
+            "nth",
+            "number of vowels",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Karol Jozef Wojtyla"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-881b2134",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "dominum",
+            "how many vowels",
+            "item number",
+            "nth",
+            "number of vowels",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Karol Jozef Wojtyla"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-9687993b",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "dei",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "magnae"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-bfea7df9",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "dominum",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Karol Jozef Wojtyla"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-c8271128",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "diu",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giacomo della Chiesa"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-ca63e759",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "dei",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d0e86970",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "diu",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giacomo della Chiesa"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d170ca1b",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "dominum",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Karol Jozef Wojtyla"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d74741f1",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "diuturnum",
+            "element",
+            "how many words",
+            "item number",
+            "nth",
+            "number of words",
+            "position",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.words",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-daafd07f",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "dei",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "birth"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-e816045f",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "dominum",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Karol Jozef Wojtyla"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-e9e974f7",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "diuturnum",
+            "element",
+            "how many words",
+            "item number",
+            "nth",
+            "number of words",
+            "position",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.words",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-f43d2b4a",
       "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
       "gen": 10,
@@ -9792,6 +15891,230 @@
       ],
       "mem": null,
       "height": 4,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-f817d12b",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "dominum",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Karol Jozef Wojtyla"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-fa877bb1",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "dei",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "magnae"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-fb8921e6",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "dominum",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Karol Jozef Wojtyla"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": 2
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 9,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-ff2e22fe",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "diu",
+            "how many consonants",
+            "item number",
+            "nth",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giacomo della Chiesa"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "crypto-tickers"
+                },
+                {
+                  "lit": "crypto ticker"
+                }
+              ],
+              {
+                "lit": -1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
       "size": 9,
       "fit": {
         "ok": 1,
@@ -13082,6 +19405,258 @@
       }
     },
     {
+      "id": "n-09ed904c",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "diuturnum",
+            "element",
+            "how many words",
+            "item number",
+            "nth",
+            "number of words",
+            "position",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.words",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-3d88a82f",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "diuturnum",
+            "element",
+            "how many words",
+            "item number",
+            "nth",
+            "number of words",
+            "position",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.words",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-54dffff0",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "diuturnum",
+            "element",
+            "how many words",
+            "item number",
+            "nth",
+            "number of words",
+            "position",
+            "word count"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          [
+            "know.lookup",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+            },
+            {
+              "lit": "title"
+            },
+            {
+              "lit": "birth name"
+            }
+          ],
+          [
+            "aggregate.words",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-tidytuesday-papal-encyclicals-c12192"
+                },
+                {
+                  "lit": "title"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 17,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-68f18023",
       "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
       "gen": 10,
@@ -14780,6 +21355,210 @@
       }
     },
     {
+      "id": "n-05897d72",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "how many vowels",
+            "number of vowels",
+            "optatissima",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-100d7fc5",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "diu",
+            "how many consonants",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giacomo della Chiesa"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-1f0ee07d",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "communi",
+            "consonant count",
+            "how many consonants",
+            "number of consonants"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-33cb6584",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "how many vowels",
+            "number of vowels",
+            "optatissima",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-3b3d3f08",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "how many vowels",
+            "number of vowels",
+            "optatissima",
+            "vowel count"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Eugenio Maria Giuseppe Pacelli"
+          },
+          [
+            "aggregate.vowels",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
       "id": "n-4c50a594",
       "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
       "gen": 10,
@@ -14896,6 +21675,174 @@
       ],
       "mem": null,
       "height": 3,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-ad8a9636",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "communi",
+            "consonant count",
+            "how many consonants",
+            "number of consonants"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-b2848546",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "communi",
+            "consonant count",
+            "how many consonants",
+            "number of consonants"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.list",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Vincenzo Gioacchino Pecci"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-c548c127",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "diu",
+            "how many consonants",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.and",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giacomo della Chiesa"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 40
+      }
+    },
+    {
+      "id": "n-d8880142",
+      "task": "fr-tidytuesday-papal-encyclicals-c-b71267",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "consonant count",
+            "diu",
+            "how many consonants",
+            "number of consonants"
+          ]
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "pyramid": [
+        "render.lines",
+        [
+          "iterate.repeat",
+          {
+            "lit": "Giacomo della Chiesa"
+          },
+          [
+            "aggregate.consonants",
+            [
+              "sense.lastWord"
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
       "size": 5,
       "fit": {
         "ok": 1,
@@ -17637,6 +24584,7 @@
     "e3d0361e7f2fa4a3dbe970f4b3e1a78a766d973e095a0205983eb08ac80949d9",
     "d091f02f7647d04aba5954ba60cc525ad1bbd65b6fbca8d6c0c9eee357913e90",
     "d6d6281a63c91fa53506cbc7b0ec3e045e0c169ce1e73a559ef6de4a55ee1d6e",
-    "419df870efa5fb8738598bacf401408cdc178586009212e627cf3517f6027526"
+    "419df870efa5fb8738598bacf401408cdc178586009212e627cf3517f6027526",
+    "0a200f7bf8d47c037dc7365961748e91e0ddb0114d7831f3837df3c85fbd4f6b"
   ]
 }
