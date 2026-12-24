@@ -2,10 +2,10 @@
   "task": "az-phoenix-of-date-5d33-larger",
   "generation": 10,
   "kernel": 2,
-  "at": "2026-11-26T06:26:32.902Z",
+  "at": "2026-12-24T03:18:28.530Z",
   "stats": {
-    "generated": 95741,
-    "distinct": 55723,
+    "generated": 200128,
+    "distinct": 66512,
     "kept": 104,
     "know": 2,
     "byFamily": {
@@ -13,27 +13,28 @@
       "transform": 2
     },
     "bySource": {
-      "parent": 104
+      "parent": 103,
+      "open": 1
     },
     "maxHeight": 5,
     "devOk": 100,
     "devN": 100,
-    "ms": 75505,
-    "cellsPerSecond": 1268,
-    "capped": "ms",
+    "ms": 176557,
+    "cellsPerSecond": 1134,
+    "capped": null,
     "packs": [
       "fr-house-prices-us-cities-month-sa-f121c3"
     ],
     "cursor": {
       "v": 1,
-      "basis": "5d8b18d501f0797b799fb2889fdf0c52f687e667b6ecc90861f82fe4ce465811",
-      "round": 1,
-      "at": 199487,
+      "basis": "3e6fceac4dba72b8f9c531b94c0aa6b8979fed22f292af7e1a2d4088989a0b6c",
+      "round": 0,
+      "at": 119744,
       "maxCost": 7,
       "done": false,
-      "cost": 6,
-      "prim": "iterate.rangeFrom",
-      "tpl": 2649
+      "cost": 5,
+      "prim": "compute.fraction",
+      "tpl": 3000
     }
   },
   "cells": [
@@ -320,7 +321,7 @@
       }
     },
     {
-      "id": "n-a2287c59",
+      "id": "n-e088bdd2",
       "task": "az-phoenix-of-date-5d33-larger",
       "gen": 10,
       "parents": [
@@ -333,12 +334,14 @@
             "hasAny",
             [
               "angeles",
+              "co2",
               "compare",
               "cpi",
+              "indicator",
               "lesser",
               "national",
               "price",
-              "rate"
+              "smaller"
             ]
           ]
         ]
@@ -4199,6 +4202,87 @@
         "fired": 1,
         "rows": 100
       }
+    },
+    {
+      "id": "n-a2287c59",
+      "task": "az-phoenix-of-date-5d33-larger",
+      "gen": 10,
+      "parents": [
+        "n-1ff5f53b"
+      ],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "angeles",
+              "compare",
+              "cpi",
+              "lesser",
+              "national",
+              "price",
+              "rate"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "transform.caesar",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-house-prices-us-cities-month-sa-f121c3"
+              },
+              {
+                "lit": "date"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ],
+          [
+            "series.step",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-house-prices-us-cities-month-sa-f121c3"
+                },
+                {
+                  "lit": "date"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-house-prices-us-cities-month-sa-f121c3"
+            },
+            {
+              "lit": "date"
+            },
+            {
+              "lit": "ca los angeles"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 16,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 100
+      }
     }
   ],
   "stages": [
@@ -4207,6 +4291,7 @@
     "56f78573c2fef0ba3f84dd4934febdb2333928cdedc324dca6e5f814c936fea5",
     "81b95754d775da9178a57e3f77356f75a783dee1504c6e25a97867e0762b2eb4",
     "bf60872f90f9df0d984935647d9989628332819ca470116f934b479598530c1b",
-    "b86d44a763f929b734c3831f5708784138c8d60f2d2cf57dcdf1de71b9204500"
+    "b86d44a763f929b734c3831f5708784138c8d60f2d2cf57dcdf1de71b9204500",
+    "63b58e08d9b0d53ef3a5d9eff58bfbf2b8125b3801c0a6857bba22d6897fa3ae"
   ]
 }

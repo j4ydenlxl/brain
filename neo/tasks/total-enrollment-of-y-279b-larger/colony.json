@@ -2,42 +2,43 @@
   "task": "total-enrollment-of-y-279b-larger",
   "generation": 10,
   "kernel": 2,
-  "at": "2026-11-22T12:19:03.950Z",
+  "at": "2026-12-24T03:03:21.802Z",
   "stats": {
-    "generated": 66426,
-    "distinct": 32592,
-    "kept": 107,
+    "generated": 200079,
+    "distinct": 60078,
+    "kept": 111,
     "know": 3,
     "byFamily": {
       "route": 1,
       "transform": 1,
       "compare": 1,
       "memory": 102,
-      "aggregate": 2
+      "aggregate": 4,
+      "compute": 2
     },
     "bySource": {
-      "parent": 106,
-      "enum": 1
+      "enum": 7,
+      "parent": 104
     },
     "maxHeight": 8,
     "devOk": 100,
     "devN": 100,
-    "ms": 74124,
-    "cellsPerSecond": 896,
-    "capped": "ms",
+    "ms": 186998,
+    "cellsPerSecond": 1070,
+    "capped": null,
     "packs": [
       "fr-tidytuesday-hbcu-all-31e5d4"
     ],
     "cursor": {
       "v": 1,
-      "basis": "3598c62cc33c8cf4326ffb5c72433828eddb56ebe9f23d1be76db9980f4d5146",
-      "round": 1,
-      "at": 113683,
+      "basis": "69c9b92c6e933c1893e85a18c50d2b365df0533230e3cc97bef48483255ec099",
+      "round": 0,
+      "at": 124209,
       "maxCost": 7,
       "done": false,
-      "cost": 6,
-      "prim": "compare.between",
-      "tpl": 2610
+      "cost": 5,
+      "prim": "compute.gcd",
+      "tpl": 3000
     }
   },
   "cells": [
@@ -1027,6 +1028,62 @@
       }
     },
     {
+      "id": "n-d45b30ba",
+      "task": "total-enrollment-of-y-279b-larger",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "appears most often",
+            "biggest",
+            "enrollment",
+            "greatest",
+            "highest",
+            "largest",
+            "maximum",
+            "mode",
+            "most common",
+            "most frequent"
+          ]
+        ],
+        [
+          "not",
+          [
+            "has",
+            "compare"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "aggregate.mode",
+          [
+            "iterate.rangeFrom",
+            {
+              "lit": 2009
+            },
+            [
+              "aggregate.max",
+              [
+                "sense.numbers"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 8,
+        "fired": 8,
+        "rows": 100
+      }
+    },
+    {
       "id": "n-4dea4166",
       "task": "total-enrollment-of-y-279b-larger",
       "gen": 10,
@@ -1119,6 +1176,55 @@
       "fit": {
         "ok": 4,
         "fired": 4,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-977f3f27",
+      "task": "total-enrollment-of-y-279b-larger",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "appears most often",
+            "biggest",
+            "enrollment",
+            "greatest",
+            "highest",
+            "largest",
+            "maximum",
+            "mode",
+            "most common",
+            "most frequent"
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "aggregate.mode",
+          [
+            "iterate.rangeFrom",
+            {
+              "lit": 2009
+            },
+            [
+              "aggregate.max",
+              [
+                "sense.listNums"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 6,
+      "fit": {
+        "ok": 3,
+        "fired": 3,
         "rows": 100
       }
     },
@@ -4921,6 +5027,112 @@
         "fired": 1,
         "rows": 100
       }
+    },
+    {
+      "id": "n-424fb426",
+      "task": "total-enrollment-of-y-279b-larger",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "enrollment",
+            "least",
+            "lowest",
+            "min",
+            "minimum",
+            "n choose k",
+            "smallest",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "larger"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          [
+            "aggregate.min",
+            [
+              "sense.listNums"
+            ]
+          ],
+          {
+            "lit": 2009
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-f0826945",
+      "task": "total-enrollment-of-y-279b-larger",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "hasAny",
+          [
+            "binomial coefficient",
+            "choose",
+            "combinations",
+            "is",
+            "least",
+            "lowest",
+            "min",
+            "minimum",
+            "n choose k",
+            "smallest",
+            "ways to choose"
+          ]
+        ],
+        [
+          "has",
+          "enrollment"
+        ],
+        [
+          "has",
+          "larger"
+        ]
+      ],
+      "pyramid": [
+        "render.number",
+        [
+          "compute.choose",
+          [
+            "aggregate.min",
+            [
+              "sense.numbers"
+            ]
+          ],
+          {
+            "lit": 2009
+          }
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 5,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 100
+      }
     }
   ],
   "stages": [
@@ -4928,6 +5140,7 @@
     "4a917654d7df82d76a6744c049da81027092c8d50e117040e7b1e1f86b7f7c35",
     "c7673f436fa8cbdf61ed8d774af9d23234aaf986fe5f43865088ff1c40d7373a",
     "4567fa9a4ec1231ce92339a8b930fc762dbdd3b8e1cff55323715c3209c518c5",
-    "cb05f8c2a24f4db8a780f847da4cba619b9b87cf74560f489584d7e501244377"
+    "cb05f8c2a24f4db8a780f847da4cba619b9b87cf74560f489584d7e501244377",
+    "ad4499a95310eac2f7d16f8ce7aafaf0316f24074fdf7cb6f9a4c467b2c1f108"
   ]
 }
