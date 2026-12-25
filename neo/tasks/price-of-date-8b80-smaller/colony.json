@@ -2,10 +2,10 @@
   "task": "price-of-date-8b80-smaller",
   "generation": 10,
   "kernel": 2,
-  "at": "2026-11-18T19:07:44.050Z",
+  "at": "2026-12-25T17:58:01.429Z",
   "stats": {
-    "generated": 160108,
-    "distinct": 73888,
+    "generated": 200810,
+    "distinct": 84348,
     "kept": 104,
     "know": 2,
     "byFamily": {
@@ -13,27 +13,28 @@
       "transform": 2
     },
     "bySource": {
-      "parent": 104
+      "parent": 102,
+      "open": 2
     },
     "maxHeight": 5,
     "devOk": 100,
     "devN": 100,
-    "ms": 67531,
-    "cellsPerSecond": 2371,
+    "ms": 202194,
+    "cellsPerSecond": 993,
     "capped": null,
     "packs": [
       "fr-gold-prices-monthly-processed-29ea8c"
     ],
     "cursor": {
       "v": 1,
-      "basis": "705d217beb9d973781f719bd4934e093c211262add326c144f2aec0db5ffc191",
-      "round": 1,
-      "at": 237703,
+      "basis": "afd570e50d564936f5961bde213b75331b61d53a9046f6b5a20c2c63167c0757",
+      "round": 0,
+      "at": 102802,
       "maxCost": 7,
       "done": false,
-      "cost": 6,
-      "prim": "transform.sub",
-      "tpl": 2896
+      "cost": 5,
+      "prim": "aggregate.sampleStdev",
+      "tpl": 3000
     }
   },
   "cells": [
@@ -238,7 +239,7 @@
       }
     },
     {
-      "id": "n-9984ba20",
+      "id": "n-4cc21e33",
       "task": "price-of-date-8b80-smaller",
       "gen": 10,
       "parents": [],
@@ -255,15 +256,22 @@
               "20030201",
               "20190501",
               "angeles",
-              "az",
-              "compare",
+              "co2",
               "cpi",
+              "current",
+              "destination",
               "dividend",
+              "indicator",
               "larger",
               "national",
+              "ncumul",
+              "nonfarm",
               "open",
+              "origin",
+              "phoenix",
               "rate",
-              "sp500"
+              "sp500",
+              "versus"
             ]
           ]
         ]
@@ -314,7 +322,7 @@
       }
     },
     {
-      "id": "n-7c3f5173",
+      "id": "n-808c345f",
       "task": "price-of-date-8b80-smaller",
       "gen": 10,
       "parents": [],
@@ -324,17 +332,21 @@
           [
             "hasAny",
             [
+              "20000301",
               "20001101",
-              "20230801",
               "20260401",
+              "20261101",
               "angeles",
-              "az",
               "compare",
               "dividend",
+              "indicator",
               "lesser",
               "makes",
               "national",
-              "sp500"
+              "other",
+              "phoenix",
+              "sp500",
+              "wounds"
             ]
           ]
         ]
@@ -4088,6 +4100,156 @@
       }
     },
     {
+      "id": "n-9984ba20",
+      "task": "price-of-date-8b80-smaller",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "19981101",
+              "19990301",
+              "20020301",
+              "20021101",
+              "20030201",
+              "20190501",
+              "angeles",
+              "az",
+              "compare",
+              "cpi",
+              "dividend",
+              "larger",
+              "national",
+              "open",
+              "rate",
+              "sp500"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "transform.nthStr",
+          [
+            "sense.list"
+          ],
+          [
+            "series.step",
+            [
+              "transform.nthStr",
+              [
+                "know.find",
+                {
+                  "lit": "fr-gold-prices-monthly-processed-29ea8c"
+                },
+                {
+                  "lit": "date"
+                }
+              ],
+              {
+                "lit": 1
+              }
+            ],
+            {
+              "lit": "fr-gold-prices-monthly-processed-29ea8c"
+            },
+            {
+              "lit": "date"
+            },
+            {
+              "lit": "price"
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 5,
+      "size": 12,
+      "fit": {
+        "ok": 2,
+        "fired": 2,
+        "rows": 100
+      }
+    },
+    {
+      "id": "n-7c3f5173",
+      "task": "price-of-date-8b80-smaller",
+      "gen": 10,
+      "parents": [],
+      "guard": [
+        [
+          "not",
+          [
+            "hasAny",
+            [
+              "20001101",
+              "20230801",
+              "20260401",
+              "angeles",
+              "az",
+              "compare",
+              "dividend",
+              "lesser",
+              "makes",
+              "national",
+              "sp500"
+            ]
+          ]
+        ]
+      ],
+      "pyramid": [
+        "render.str",
+        [
+          "transform.padStart",
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-gold-prices-monthly-processed-29ea8c"
+              },
+              {
+                "lit": "date"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ],
+          [
+            "sense.second"
+          ],
+          [
+            "transform.nthStr",
+            [
+              "know.find",
+              {
+                "lit": "fr-gold-prices-monthly-processed-29ea8c"
+              },
+              {
+                "lit": "price"
+              }
+            ],
+            {
+              "lit": 2
+            }
+          ]
+        ]
+      ],
+      "mem": null,
+      "height": 4,
+      "size": 13,
+      "fit": {
+        "ok": 1,
+        "fired": 1,
+        "rows": 100
+      }
+    },
+    {
       "id": "n-079645de",
       "task": "price-of-date-8b80-smaller",
       "gen": 10,
@@ -4393,6 +4555,7 @@
     "ccfd20bf8d49144f7aefdf2e92bc01304ee35b46b0d90e5d5e8dc9c232c22f2a",
     "18486e6bbec0d3921b191b8d5f2fec9e6fb6a8a8b13e4ba947ff737ae687cd1c",
     "c59ab7577d344fd788694233d4885ecc5ed736b8bb20f4712e07c8af9ff3de47",
-    "f26bea701e749ab8a2a1e9bbacb305aa0e88e6c9ecdb7c5f8c28d769e7dcb4a8"
+    "f26bea701e749ab8a2a1e9bbacb305aa0e88e6c9ecdb7c5f8c28d769e7dcb4a8",
+    "a0956f1883b04a4cfa049b90f86f47f0886d8b79a5f4dbaabae30a793e67ff33"
   ]
 }
